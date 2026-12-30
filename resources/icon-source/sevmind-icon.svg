@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <!-- Deep obsidian midnight base -->
+    <linearGradient id="bgGrad" x1="120" y1="100" x2="904" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="52%" stop-color="#11152A"/>
+      <stop offset="100%" stop-color="#1B122B"/>
+    </linearGradient>
+
+    <!-- Subtle ambient nebula glows -->
+    <radialGradient id="glowCool" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(275 265) rotate(45) scale(460)">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowWarm" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(760 765) rotate(45) scale(470)">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22"/>
+      <stop offset="52%" stop-color="#EC4899" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="centerAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(512 512) scale(240)">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Glass inner bevel border -->
+    <linearGradient id="rimGrad" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="28%" stop-color="#93C5FD" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <!-- Seamless continuous S ribbon gradient: cyan -> cobalt -> violet -> magenta -> amber -->
+    <linearGradient id="ribbonGrad" x1="650" y1="225" x2="375" y2="795" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="24%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="76%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+
+    <!-- Continuous inner specular ridge highlight -->
+    <linearGradient id="ribbonHighlight" x1="640" y1="240" x2="380" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="30%" stop-color="#BAE6FD" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#F5D0FE" stop-opacity="0.28"/>
+      <stop offset="75%" stop-color="#FBCFE8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FEF3C7" stop-opacity="0.58"/>
+    </linearGradient>
+
+    <!-- Mind spark core gradient -->
+    <linearGradient id="sparkGrad" x1="452" y1="452" x2="572" y2="572" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#F0F9FF"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+
+    <!-- Subtle neural orbit ring gradient -->
+    <linearGradient id="orbitGrad" x1="220" y1="220" x2="804" y2="804" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <clipPath id="squircleClip">
+      <rect x="100" y="100" width="824" height="824" rx="186"/>
+    </clipPath>
+
+    <filter id="cardShadow" x="56" y="72" width="912" height="920" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#020617" flood-opacity="0.48"/>
+    </filter>
+
+    <filter id="ribbonShadow" x="200" y="160" width="624" height="704" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#030712" flood-opacity="0.56"/>
+    </filter>
+
+    <filter id="sparkGlow" x="392" y="392" width="240" height="240" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- macOS App Tile (824x824 centered in 1024x1024) -->
+  <g filter="url(#cardShadow)">
+    <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bgGrad)"/>
+  </g>
+
+  <g clip-path="url(#squircleClip)">
+    <!-- Ambient nebula layers -->
+    <rect x="100" y="100" width="824" height="824" fill="url(#glowCool)"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#glowWarm)"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#centerAura)"/>
+
+    <!-- Fine neural orbital rings -->
+    <circle cx="512" cy="512" r="298" stroke="url(#orbitGrad)" stroke-width="2" stroke-dasharray="10 14"/>
+    <circle cx="512" cy="512" r="228" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>
+
+    <!-- Top glass sheen -->
+    <ellipse cx="512" cy="112" rx="340" ry="70" fill="#FFFFFF" fill-opacity="0.06"/>
+
+    <!-- Seamless single-path SevMind S ribbon -->
+    <g filter="url(#ribbonShadow)">
+      <path
+        d="M 688 326
+           C 658 276 598 238 514 238
+           C 412 238 336 292 336 378
+           C 336 456 398 498 512 512
+           C 626 526 688 568 688 646
+           C 688 732 612 786 510 786
+           C 426 786 366 748 336 698"
+        stroke="url(#ribbonGrad)"
+        stroke-width="90"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <!-- Continuous specular highlight ridge -->
+      <path
+        d="M 684 324
+           C 654 276 596 242 514 242
+           C 416 242 342 294 342 378
+           C 342 452 402 494 512 508
+           C 622 522 682 566 682 644
+           C 682 728 608 780 510 780
+           C 428 780 370 744 340 696"
+        stroke="url(#ribbonHighlight)"
+        stroke-width="18"
+        stroke-linecap="round"
+        opacity="0.58"
+      />
+    </g>
+
+    <!-- Synapse accent nodes inside the S curves -->
+    <circle cx="516" cy="368" r="20" fill="#38BDF8" fill-opacity="0.24"/>
+    <circle cx="516" cy="368" r="10" fill="#7DD3FC"/>
+    <circle cx="508" cy="656" r="20" fill="#F59E0B" fill-opacity="0.24"/>
+    <circle cx="508" cy="656" r="10" fill="#FDE68A"/>
+
+    <!-- Central Mind Spark (enhanced 4-point diamond star for small-size clarity) -->
+    <g filter="url(#sparkGlow)">
+      <path
+        d="M 512 446
+           C 517 490 534 507 578 512
+           C 534 517 517 534 512 578
+           C 507 534 490 517 446 512
+           C 490 507 507 490 512 446 Z"
+        fill="url(#sparkGrad)"
+      />
+    </g>
+    <circle cx="512" cy="512" r="12" fill="#FFFFFF"/>
+
+    <!-- Glass inner border -->
+    <rect x="102" y="102" width="820" height="820" rx="184" stroke="url(#rimGrad)" stroke-width="3.5"/>
+  </g>
+</svg>

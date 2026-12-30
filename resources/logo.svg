@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="smGrad" x1="184" y1="22" x2="72" y2="234" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="28%" stop-color="#3B82F6"/>
+      <stop offset="52%" stop-color="#8B5CF6"/>
+      <stop offset="76%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <path
+    d="M 192 60
+       C 181 42 159 28 128 28
+       C 91 28 64 48 64 80
+       C 64 108 87 123 128 128
+       C 169 133 192 148 192 176
+       C 192 208 165 228 128 228
+       C 97 228 75 214 64 196"
+    stroke="url(#smGrad)"
+    stroke-width="34"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 128 100
+       C 130 118 138 126 156 128
+       C 138 130 130 138 128 156
+       C 126 138 118 130 100 128
+       C 118 126 126 118 128 100 Z"
+    fill="#FFFFFF"
+  />
+</svg>

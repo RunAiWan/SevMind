@@ -1,0 +1,264 @@
+name: Release SevMind
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0; defaults to v<package.json version>)'
+        required: false
+        type: string
+      prerelease:
+        description: 'Mark GitHub Release as prerelease'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sevmind-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+      version: ${{ steps.meta.outputs.version }}
+      prerelease: ${{ steps.meta.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: meta
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.tag }}" ]; then
+            TAG="${{ inputs.tag }}"
+          elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+          else
+            PKG_VER=$(node -p "require('./package.json').version")
+            TAG="v${PKG_VER}"
+          fi
+          VERSION="${TAG#v}"
+          PRERELEASE="false"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.prerelease }}" = "true" ]; then
+            PRERELEASE="true"
+          elif [[ "${VERSION}" == *-* ]]; then
+            PRERELEASE="true"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "prerelease=${PRERELEASE}" >> "$GITHUB_OUTPUT"
+
+  build-macos:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-14
+          - arch: x64
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Sync version from release tag
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            pkg.version = '${{ needs.prepare.outputs.version }}';
+            fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
+          "
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --cpu=${{ matrix.arch }} --os=darwin
+
+      - name: Build desktop bundles
+        run: |
+          pnpm run build:packages
+          pnpm run build:cli
+          pnpm run build:electron-vite:parallel
+          pnpm run ensure:electron-runtime
+
+      - name: Package macOS (${{ matrix.arch }})
+        env:
+          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          pnpm exec electron-builder \
+            --config config/electron-builder.sevmind.cjs \
+            --mac dmg zip \
+            --${{ matrix.arch }} \
+            --publish never
+          mkdir -p release-artifacts
+          cp dist/*.dmg dist/*.zip dist/*.blockmap release-artifacts/ 2>/dev/null || true
+          if [ -f dist/latest-mac.yml ]; then
+            cp dist/latest-mac.yml "release-artifacts/latest-mac-${{ matrix.arch }}.yml"
+          fi
+          ls -la release-artifacts
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sevmind-macos-${{ matrix.arch }}
+          path: release-artifacts/*
+          if-no-files-found: error
+
+  build-windows:
+    needs: prepare
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Sync version from release tag
+        shell: pwsh
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            pkg.version = '${{ needs.prepare.outputs.version }}';
+            fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
+          "
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --cpu=x64 --os=win32
+
+      - name: Build desktop bundles
+        run: |
+          pnpm run build:packages
+          pnpm run build:cli
+          pnpm run build:electron-vite:parallel
+          pnpm run ensure:electron-runtime
+
+      - name: Package Windows (x64)
+        shell: pwsh
+        env:
+          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: |
+          pnpm exec electron-builder `
+            --config config/electron-builder.sevmind.cjs `
+            --win nsis `
+            --x64 `
+            --publish never
+          New-Item -ItemType Directory -Force -Path release-artifacts | Out-Null
+          Get-ChildItem dist -Include *.exe,*.blockmap,latest.yml -Recurse -File | Copy-Item -Destination release-artifacts
+          Get-ChildItem release-artifacts
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sevmind-windows-x64
+          path: release-artifacts/*
+          if-no-files-found: error
+
+  publish-release:
+    needs: [prepare, build-macos, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: all-artifacts
+          merge-multiple: true
+
+      - name: Merge macOS multi-arch latest-mac.yml
+        run: |
+          node - << 'EOF'
+          const fs = require('node:fs');
+          const path = require('node:path');
+
+          const dir = path.resolve('all-artifacts');
+          const armPath = path.join(dir, 'latest-mac-arm64.yml');
+          const x64Path = path.join(dir, 'latest-mac-x64.yml');
+          const outPath = path.join(dir, 'latest-mac.yml');
+
+          const readYml = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null);
+          const armYml = readYml(armPath);
+          const x64Yml = readYml(x64Path);
+
+          if (armYml && x64Yml) {
+            const extractFiles = (yml) => {
+              const m = yml.match(/^files:\n([\s\S]*?)\npath:/m);
+              return m ? m[1] : '';
+            };
+            const armFiles = extractFiles(armYml);
+            const x64Files = extractFiles(x64Yml);
+            const merged = armYml.replace(
+              /^files:\n[\s\S]*?\npath:/m,
+              `files:\n${armFiles}\n${x64Files}\npath:`
+            );
+            fs.writeFileSync(outPath, merged, 'utf8');
+            fs.rmSync(armPath, { force: true });
+            fs.rmSync(x64Path, { force: true });
+          } else if (armYml) {
+            fs.renameSync(armPath, outPath);
+          } else if (x64Yml) {
+            fs.renameSync(x64Path, outPath);
+          }
+          console.log('Final release artifacts:', fs.readdirSync(dir));
+          EOF
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
+        run: |
+          cat > release-notes.md << EOF
+          ## SevMind ${TAG}
+
+          ### 下载安装包
+          - **macOS (Apple Silicon / M1–M4)**：\`SevMind-${VERSION}-mac-arm64.dmg\`
+          - **macOS (Intel)**：\`SevMind-${VERSION}-mac-x64.dmg\`
+          - **Windows (x64)**：\`SevMind-${VERSION}-win-x64-setup.exe\`
+
+          > **首次打开提示**：若当前版本未配置付费签名证书，macOS 首次打开请右键应用选择「打开」（或在终端执行 \`xattr -dr com.apple.quarantine /Applications/SevMind.app\`）；Windows SmartScreen 请点击「更多信息 → 仍要运行」。
+
+          ### 自动更新
+          已同步发布 \`latest-mac.yml\`（双架构）与 \`latest.yml\`，已安装的 SevMind 客户端支持通过「检查更新」自动拉取后续新版本。
+          EOF
+
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" all-artifacts/* --clobber
+            gh release edit "${TAG}" --title "SevMind ${TAG}" --notes-file release-notes.md
+          else
+            EXTRA_FLAGS=""
+            if [ "${PRERELEASE}" = "true" ]; then
+              EXTRA_FLAGS="--prerelease"
+            fi
+            gh release create "${TAG}" all-artifacts/* \
+              --title "SevMind ${TAG}" \
+              --notes-file release-notes.md \
+              ${EXTRA_FLAGS}
+          fi

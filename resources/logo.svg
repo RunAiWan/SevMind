@@ -1,32 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
   <defs>
-    <linearGradient id="smGrad" x1="184" y1="22" x2="72" y2="234" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#22D3EE"/>
-      <stop offset="28%" stop-color="#3B82F6"/>
-      <stop offset="52%" stop-color="#8B5CF6"/>
-      <stop offset="76%" stop-color="#EC4899"/>
-      <stop offset="100%" stop-color="#F59E0B"/>
+    <linearGradient id="c7Bg" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#060B16"/>
     </linearGradient>
+    <linearGradient id="c7Stroke" x1="48" y1="36" x2="208" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="48%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <radialGradient id="c7Glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(152 178) scale(76)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
   </defs>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#c7Bg)" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="4"/>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#c7Glow)"/>
+  <!-- Circuit 7 outer silhouette -->
   <path
-    d="M 192 60
-       C 181 42 159 28 128 28
-       C 91 28 64 48 64 80
-       C 64 108 87 123 128 128
-       C 169 133 192 148 192 176
-       C 192 208 165 228 128 228
-       C 97 228 75 214 64 196"
-    stroke="url(#smGrad)"
-    stroke-width="34"
-    stroke-linecap="round"
+    d="M 62 56 H 192 L 106 206 H 74 L 154 78 H 62 Z"
+    fill="#1D4ED8"
+    fill-opacity="0.16"
+    stroke="url(#c7Stroke)"
+    stroke-width="9"
     stroke-linejoin="round"
   />
-  <path
-    d="M 128 100
-       C 130 118 138 126 156 128
-       C 138 130 130 138 128 156
-       C 126 138 118 130 100 128
-       C 118 126 126 118 128 100 Z"
-    fill="#FFFFFF"
-  />
+  <!-- Inner circuit traces -->
+  <path d="M 74 67 H 168 L 96 192" stroke="#93C5FD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hexagonal neural cluster at bottom-right -->
+  <g stroke="#60A5FA" stroke-width="4.5" stroke-linejoin="round" fill="#0F172A" fill-opacity="0.72">
+    <polygon points="154,154 170,145 186,154 186,172 170,181 154,172"/>
+    <polygon points="130,174 146,165 162,174 162,192 146,201 130,192"/>
+    <polygon points="168,180 184,171 200,180 200,198 184,207 168,198"/>
+  </g>
+  <!-- Glowing nodes -->
+  <circle cx="62" cy="56" r="7" fill="#BAE6FD"/>
+  <circle cx="192" cy="56" r="7" fill="#BAE6FD"/>
+  <circle cx="78" cy="204" r="7" fill="#60A5FA"/>
+  <circle cx="162" cy="174" r="6" fill="#E0F2FE"/>
 </svg>

@@ -15,9 +15,15 @@ on:
         required: false
         default: false
         type: boolean
+      from_run_id:
+        description: 'Optional existing workflow run ID to publish artifacts from without rebuilding'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: sevmind-release-${{ github.ref }}
@@ -56,6 +62,7 @@ jobs:
 
   build-macos:
     needs: prepare
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.from_run_id == '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -123,6 +130,7 @@ jobs:
 
   build-windows:
     needs: prepare
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.from_run_id == '' }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -178,6 +186,7 @@ jobs:
 
   publish-release:
     needs: [prepare, build-macos, build-windows]
+    if: ${{ always() && needs.prepare.result == 'success' && ((github.event_name == 'workflow_dispatch' && inputs.from_run_id != '') || needs.build-macos.result == 'success' || needs.build-windows.result == 'success') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -186,13 +195,35 @@ jobs:
         with:
           node-version: 24
 
-      - uses: actions/download-artifact@v4
+      - name: Download artifacts from current run
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.from_run_id == '' }}
+        uses: actions/download-artifact@v4
         with:
           path: all-artifacts
           merge-multiple: true
 
-      - name: Merge macOS multi-arch latest-mac.yml
+      - name: Download artifacts from specified run
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.from_run_id != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          mkdir -p downloaded all-artifacts
+          gh run download "${{ inputs.from_run_id }}" --repo "${{ github.repository }}" --dir downloaded
+          find downloaded -type f -exec mv -f {} all-artifacts/ \;
+          ls -la all-artifacts
+
+      - name: Merge macOS multi-arch latest-mac.yml
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          mkdir -p all-artifacts
+          if [ ! -f all-artifacts/latest-mac-arm64.yml ]; then
+            gh release download "${TAG}" -p "latest-mac-arm64.yml" -D all-artifacts 2>/dev/null || true
+          fi
+          if [ ! -f all-artifacts/latest-mac-x64.yml ]; then
+            gh release download "${TAG}" -p "latest-mac-x64.yml" -D all-artifacts 2>/dev/null || true
+          fi
           node - << 'EOF'
           const fs = require('node:fs');
           const path = require('node:path');
@@ -252,6 +283,8 @@ jobs:
           if gh release view "${TAG}" >/dev/null 2>&1; then
             gh release upload "${TAG}" all-artifacts/* --clobber
             gh release edit "${TAG}" --title "SevMind ${TAG}" --notes-file release-notes.md
+            gh release delete-asset "${TAG}" latest-mac-arm64.yml --yes 2>/dev/null || true
+            gh release delete-asset "${TAG}" latest-mac-x64.yml --yes 2>/dev/null || true
           else
             EXTRA_FLAGS=""
             if [ "${PRERELEASE}" = "true" ]; then

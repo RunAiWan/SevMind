@@ -206,10 +206,15 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.from_run_id != '' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_IDS: ${{ inputs.from_run_id }}
         run: |
-          mkdir -p downloaded all-artifacts
-          gh run download "${{ inputs.from_run_id }}" --repo "${{ github.repository }}" --dir downloaded
-          find downloaded -type f -exec mv -f {} all-artifacts/ \;
+          mkdir -p all-artifacts
+          for RID in $(echo "${RUN_IDS}" | tr ',' ' '); do
+            echo "Downloading artifacts from run ${RID}..."
+            rm -rf downloaded && mkdir -p downloaded
+            gh run download "${RID}" --repo "${{ github.repository }}" --dir downloaded
+            find downloaded -type f -exec mv -f {} all-artifacts/ \;
+          done
           ls -la all-artifacts
 
       - name: Merge macOS multi-arch latest-mac.yml

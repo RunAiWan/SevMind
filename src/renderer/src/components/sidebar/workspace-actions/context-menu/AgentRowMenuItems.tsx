@@ -96,7 +96,14 @@ function AgentRowMenuItems({
   )
   const [thread] = useState(() => {
     const state = useUnifiedThreads.getState()
-    const row = openThreadIndex(state.threads).get(agent.paneKey)
+    const pick = (rows: readonly (typeof state.threads)[number][]) =>
+      rows.find((row) => row.paneKey === agent.paneKey)
+    const row =
+      openThreadIndex(state.threads).get(agent.paneKey) ??
+      pick(state.archived) ??
+      pick(state.closed) ??
+      pick(state.terminals) ??
+      pick(state.snoozed.map((entry) => entry.thread))
     return row ? state.present(row) : undefined
   })
   // Only rows that can show unread emphasis get the toggle; sub-agent and turnless rows never do.

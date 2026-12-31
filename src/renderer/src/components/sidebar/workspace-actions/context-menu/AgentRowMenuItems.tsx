@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bell, BellOff, Check, Folder, SquareArrowOutUpRight } from 'lucide-react'
+import { Bell, BellOff, Check, Folder, SquareArrowOutUpRight, Trash2 } from 'lucide-react'
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -15,6 +15,10 @@ import { useTranslate } from '@/i18n/use-translate'
 import { isAgentRowUnvisited } from '@/components/sidebar/workspace-card/activity/worktree-card-agent-ack-inputs'
 import { CopyTabIdMenuItem } from '@/components/tab-bar/pane-actions/CopyTabIdMenuItem'
 import { resolveAgentRowMenuTab, type AgentRowMenuTarget } from './agent-row-menu-target'
+import {
+  openThreadIndex,
+  useUnifiedThreads
+} from '@/components/sidebar/threads/unified/unified-threads-store'
 
 export function AgentRowAwareMenuContent({
   agentRow,
@@ -90,6 +94,11 @@ function AgentRowMenuItems({
       useAppStore.getState().acknowledgedAgentsByPaneKey[agent.paneKey] ?? 0
     )
   )
+  const [thread] = useState(() => {
+    const state = useUnifiedThreads.getState()
+    const row = openThreadIndex(state.threads).get(agent.paneKey)
+    return row ? state.present(row) : undefined
+  })
   // Only rows that can show unread emphasis get the toggle; sub-agent and turnless rows never do.
   const markable = isAgentRowUnvisited(agent, 0)
   const { dismissAs, onArchive } = useRowArchive(agent.paneKey)
@@ -128,6 +137,15 @@ function AgentRowMenuItems({
           {running ? (
             <span className="ml-auto pl-4 text-xs">{t('threads.running', 'Running')}</span>
           ) : null}
+        </DropdownMenuItem>
+      ) : null}
+      {thread && !thread.plainTerminal ? (
+        <DropdownMenuItem
+          variant="destructive"
+          onSelect={select(() => useUnifiedThreads.getState().actions?.remove(thread))}
+        >
+          <Trash2 className="size-3.5" />
+          {t('threads.delete', 'Delete thread')}
         </DropdownMenuItem>
       ) : null}
     </>

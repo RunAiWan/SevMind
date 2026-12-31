@@ -1,5 +1,5 @@
 import React from 'react'
-import { Blocks, CircleHelp, Plug, Settings, UserCog } from 'lucide-react'
+import { Blocks, CircleHelp, LogIn, LogOut, Plug, Settings, UserCog } from 'lucide-react'
 import { appStoreActions } from '@/store/actions'
 import { useAppStore } from '@/store/index'
 import { useTranslate } from '@/i18n/use-translate'
@@ -7,6 +7,8 @@ import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import {
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuSub,
   DropdownMenuSubContent,
@@ -35,10 +37,12 @@ export type AppRailAccountMenuContentProps = {
 }
 
 export function AppRailAccountMenuContent({
+  account,
   help,
   settingsActive,
   settingsLabel,
   onOpenSettings,
+  onRequestSignOut,
   triggerRef,
   viewAtOpenRef
 }: AppRailAccountMenuContentProps): React.JSX.Element {
@@ -66,6 +70,31 @@ export function AppRailAccountMenuContent({
         refocusTriggerIfFocusLost(triggerRef.current)
       }}
     >
+      {account ? (
+        <>
+          <DropdownMenuLabel className="flex flex-col gap-0.5 py-1.5">
+            <span className="truncate text-xs font-medium text-foreground">{account.name}</span>
+            {account.email ? (
+              <span className="truncate text-[11px] font-normal text-muted-foreground">
+                {account.email}
+              </span>
+            ) : null}
+          </DropdownMenuLabel>
+          <DropdownMenuItem className={ACCOUNT_ACTION_ROW_CLASS} onSelect={onRequestSignOut}>
+            <LogOut className="size-3.5" />
+            {t('auto.components.settings.orcaAccount.signOut', 'Sign out')}
+          </DropdownMenuItem>
+        </>
+      ) : (
+        <DropdownMenuItem
+          className={ACCOUNT_ACTION_ROW_CLASS}
+          onSelect={() => void appStoreActions.connectCurrentOrcaProfile()}
+        >
+          <LogIn className="size-3.5" />
+          {t('auto.components.settings.orcaAccount.signIn', 'Sign in to SevMind')}
+        </DropdownMenuItem>
+      )}
+      <DropdownMenuSeparator />
       <DropdownMenuItem
         className={ACCOUNT_ACTION_ROW_CLASS}
         onSelect={() => openSettingsTarget('accounts')}

@@ -1,6 +1,7 @@
 import React, { useId, useRef, useState } from 'react'
 import { Settings } from 'lucide-react'
 import { useAppStore } from '@/store/index'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import type { OrcaProfileCloudSummary } from '../../../../shared/orca-profiles/orca-profiles'
 import { useTranslate } from '@/i18n/use-translate'
@@ -67,7 +68,11 @@ export function AppRailAccountMenu({
   tabStop: boolean
 }): React.JSX.Element {
   const t = useTranslate()
-  const account = null as AppRailAccount | null
+  const authStatus = useAppStoreKey('orcaProfileAuthStatus')
+  const account =
+    authStatus?.state === 'connected' && authStatus.cloud
+      ? appRailAccount(authStatus.cloud, t('appRail.account', 'Account'))
+      : null
   const setupDescriptionId = useId()
   // The sign-out dialog opens from a menu row, so it has no trigger of its own to hand focus back to.
   const triggerRef = useRef<HTMLButtonElement | null>(null)

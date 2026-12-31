@@ -221,7 +221,7 @@ function verifySkillsCliRuntime(outDir, artifactRoot = dirname(outDir), options 
   const topicNames = new Set(list.topics?.map((topic) => topic.name))
   for (const [topic, heading] of [
     ['orca-cli', '# Orca CLI'],
-    ['orca-computer-use', '# Orca Computer Use']
+    ['orca-computer-use', '# SevMind Computer Use']
   ]) {
     if (!topicNames.has(topic)) {
       throw new Error(`[verify-skills-cli-runtime] skills list omitted ${topic}`)

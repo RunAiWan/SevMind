@@ -21,7 +21,7 @@ if (process.platform !== 'darwin') {
 }
 
 const args = process.argv.slice(2)
-const bundleId = readArg('--bundle-id') ?? 'com.stablyai.orca'
+const bundleId = readArg('--bundle-id') ?? 'com.runaiwan.sevmind'
 const outputPath = readArg('--output') ?? defaultOutputPath
 // Why: dev launches only need the host architecture; release builds ship a
 // universal binary matching the app's x64 + arm64 targets.
@@ -83,7 +83,7 @@ function embeddedInfoPlist(identifier) {
   <key>CFBundleIdentifier</key>
   <string>${identifier}</string>
   <key>CFBundleName</key>
-  <string>orca-notification-status</string>
+  <string>sevmind-notification-status</string>
 </dict>
 </plist>
 `

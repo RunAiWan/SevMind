@@ -1546,7 +1546,7 @@
       },
       "customCli": {
         "hookHintOsc": "Emit OSC 7501 with app={{id}} to report live working/idle status to SevMind.",
-        "hookHintHttpStatus": "POST JSON { \"paneKey\": \"$ORCA_PANE_KEY\", \"status\": \"working\" | \"waiting\" | \"done\" | \"stopped\" | \"error\" } to http://127.0.0.1:$ORCA_AGENT_HOOK_PORT$ORCA_CUSTOM_HOOK_PATH with header X-Orca-Agent-Hook-Token: $ORCA_AGENT_HOOK_TOKEN.",
+        "hookHintHttpStatus": "POST JSON { \"paneKey\": \"$ORCA_PANE_KEY\", \"status\": \"working\" | \"waiting\" | \"done\" | \"stopped\" | \"error\" } to http://127.0.0.1:$ORCA_AGENT_HOOK_PORT$ORCA_CUSTOM_HOOK_PATH with header X-SevMind-Agent-Hook-Token: $ORCA_AGENT_HOOK_TOKEN.",
         "hookHintClaude": "SevMind injects its Claude-compatible hook plugin and routes /hook/custom/claude/{{id}}.",
         "hookHintPi": "SevMind installs its Pi status extension into PI_CODING_AGENT_DIR and routes /hook/custom/pi/{{id}}.",
         "hookPresetLabel": "Status hooks",
@@ -10221,7 +10221,7 @@
           "showWorktree": "Show {{value0}} at {{value1}}"
         },
         "WorktreeVisibilityDialog": {
-          "83a5ba8dd1": "Non-Orca worktrees",
+          "83a5ba8dd1": "Non-SevMind worktrees",
           "a3f19c07d2": "Checking…",
           "b8d24e61f5": "Could not list this repo's worktrees.",
           "c5e70a93b1": "Try again",
@@ -14947,7 +14947,7 @@
                 "options": {
                   "commitMessage": "Generate the commit message from staged changes.",
                   "pullRequest": "Generate the hosted review title and description.",
-                  "branchName": "Rename Orca-created branches from the initial agent task.",
+                  "branchName": "Rename SevMind-created branches from the initial agent task.",
                   "fixCommitFailure": "Start an agent when a commit hook or git commit fails.",
                   "fixChecks": "Start an agent from failed hosted-review checks.",
                   "resolveConflicts": "Start an agent for local or hosted-review merge conflicts.",

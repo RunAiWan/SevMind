@@ -9,6 +9,13 @@ export type LogStreamChild = ChildProcessByStdio<Writable, Readable, Readable>
 
 // TCC can attribute terminal access to the detached helper independently of the main app.
 const ORCA_RESPONSIBLE_IDENTIFIERS = new Set([
+  'com.runaiwan.sevmind',
+  'com.runaiwan.sevmind.helper',
+  'com.runaiwan.sevmind.dev',
+  'com.runaiwan.sevmind.dev.helper',
+  'com.runaiwan.sevmind.local',
+  'com.runaiwan.sevmind.local.helper',
+  'com.runaiwan.sevmind.computer-use',
   'com.stablyai.orca',
   'com.stablyai.orca.helper',
   'com.stablyai.orca.dev',

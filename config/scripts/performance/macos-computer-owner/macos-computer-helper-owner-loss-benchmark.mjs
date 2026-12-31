@@ -54,9 +54,9 @@ const helperAppPath = path.join(
   'computer-use-macos',
   '.build',
   'release',
-  'Orca Computer Use.app'
+  'SevMind Computer Use.app'
 )
-const helperPath = path.join(helperAppPath, 'Contents', 'MacOS', 'orca-computer-use-macos')
+const helperPath = path.join(helperAppPath, 'Contents', 'MacOS', 'sevmind-computer-use-macos')
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms))

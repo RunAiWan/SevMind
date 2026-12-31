@@ -14,10 +14,10 @@ export function spawnMenuBarChild(
         dirname(process.execPath),
         '..',
         'Resources',
-        'Orca Menu Bar.app',
+        'SevMind Menu Bar.app',
         'Contents',
         'MacOS',
-        'orca-menu-bar'
+        'sevmind-menu-bar'
       ),
     args: qa ? ['--qa'] : [],
     stdio: 'pipe'

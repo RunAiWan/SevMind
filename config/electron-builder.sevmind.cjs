@@ -452,8 +452,8 @@ module.exports = {
         filter: ['orca-worktree-cow-clone']
       },
       ...createPlatformRustHelperResources('darwin'),
-      ...existingResource('native/computer-use-macos/.build/release/Orca Computer Use.app', 'Orca Computer Use.app'),
-      ...existingResource('native/menu-bar-macos/.build/release/Orca Menu Bar.app', 'Orca Menu Bar.app'),
+      ...existingResource('native/computer-use-macos/.build/release/SevMind Computer Use.app', 'SevMind Computer Use.app'),
+      ...existingResource('native/menu-bar-macos/.build/release/SevMind Menu Bar.app', 'SevMind Menu Bar.app'),
       ...existingResource('resources/build/Assets.car', 'Assets.car'),
       ...createPackagedRuntimeNodeModuleResources('darwin'),
       ...existingResource('resources/darwin/bin/orca', 'bin/orca'),

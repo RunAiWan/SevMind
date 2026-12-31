@@ -15,8 +15,8 @@ const MACOS_HOST_FAT_RESOURCE_BINARIES = [
   join('..', 'MacOS', 'orca-keyboard-layout'),
   join('..', 'MacOS', 'orca-process-footprint'),
   join('..', 'MacOS', 'orca-socket-owner'),
-  join('Orca Menu Bar.app', 'Contents', 'MacOS', 'orca-menu-bar'),
-  join('Orca Computer Use.app', 'Contents', 'MacOS', 'orca-computer-use-macos'),
+  join('SevMind Menu Bar.app', 'Contents', 'MacOS', 'sevmind-menu-bar'),
+  join('SevMind Computer Use.app', 'Contents', 'MacOS', 'sevmind-computer-use-macos'),
   join('node_modules', 'serve-sim', 'dist', 'native', 'serve-sim-native.node'),
   join('node_modules', 'serve-sim', 'dist', 'simduo', 'serve-sim-duo-render'),
   join('node_modules', 'serve-sim', 'dist', 'simcam', 'serve-sim-camera-helper')

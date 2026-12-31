@@ -23,7 +23,7 @@ export function json(value: unknown): string {
   return `${JSON.stringify(value, null, 2)}\n`
 }
 
-/** `engine`: a newer `engines.orca` floor, for templates that use newer fields. */
+/** `engine`: a newer `engines.sevmind` floor, for templates that use newer fields. */
 export function manifest(
   input: PluginTemplateInput,
   description: string,
@@ -37,7 +37,7 @@ export function manifest(
     name: input.name,
     version: '0.1.0',
     description,
-    engines: { orca: engine },
+    engines: { sevmind: engine },
     ...fields
   })
 }

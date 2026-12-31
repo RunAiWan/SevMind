@@ -23,14 +23,14 @@ export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
     path: ['computer', 'capabilities'],
     summary: 'Show computer-use provider capabilities',
     rootHelp: { section: 'Computer Use', order: -1 },
-    usage: 'orca computer capabilities [--json]',
+    usage: 'sevmind computer capabilities [--json]',
     allowedFlags: [...GLOBAL_FLAGS]
   },
   {
     path: ['computer', 'list-apps'],
     summary: 'List running apps available to computer-use',
     rootHelp: { section: 'Computer Use' },
-    usage: 'orca computer list-apps [--json]',
+    usage: 'sevmind computer list-apps [--json]',
     allowedFlags: [...GLOBAL_FLAGS]
   },
   {
@@ -41,14 +41,14 @@ export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
       order: -1,
       summary: 'Show or open computer-use permission setup'
     },
-    usage: 'orca computer permissions [--id <accessibility|screenshots>] [--json]',
+    usage: 'sevmind computer permissions [--id <accessibility|screenshots>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'id']
   },
   {
     path: ['computer', 'launch-app'],
     summary: 'Start a closed app without taking the foreground',
     rootHelp: { section: 'Computer Use' },
-    usage: 'orca computer launch-app <name|bundle|path> [--activate] [--json]',
+    usage: 'sevmind computer launch-app <name|bundle|path> [--activate] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'app', 'activate'],
     positionalArgs: ['app'],
     notes: [
@@ -61,7 +61,7 @@ export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
     path: ['computer', 'list-windows'],
     summary: 'List windows for an app available to computer-use',
     rootHelp: { section: 'Computer Use', summary: 'List visible windows for a target app' },
-    usage: 'orca computer list-windows --app <name|bundle|pid:N> [--json]',
+    usage: 'sevmind computer list-windows --app <name|bundle|pid:N> [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'app']
   },
   {
@@ -69,7 +69,7 @@ export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
     summary: 'Capture a compact accessibility snapshot of an app',
     rootHelp: { section: 'Computer Use' },
     usage:
-      'orca computer get-app-state --app <name|bundle|pid:N> [--window-id <id> | --window-index <n>] [--worktree <selector> | --session <id>] [--element-index <n>] [--query <text>] [--max-elements <n>] [--restore-window] [--no-screenshot] [--screenshot-format <png|jpeg>] [--screenshot-scale <n>] [--screenshot-max-edge <px>] [--json]',
+      'sevmind computer get-app-state --app <name|bundle|pid:N> [--window-id <id> | --window-index <n>] [--worktree <selector> | --session <id>] [--element-index <n>] [--query <text>] [--max-elements <n>] [--restore-window] [--no-screenshot] [--screenshot-format <png|jpeg>] [--screenshot-scale <n>] [--screenshot-max-edge <px>] [--json]',
     allowedFlags: [...COMPUTER_OBSERVE_FLAGS, 'element-index', 'query', 'max-elements']
   },
   {
@@ -77,7 +77,7 @@ export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
     summary: 'Wait until an app shows text, enables a control, or opens a window',
     rootHelp: { section: 'Computer Use' },
     usage:
-      'orca computer wait --app <name|bundle|pid:N> (--text <text> | --enabled <text> | --window-title <text>) [--timeout <ms>] [--window-id <id> | --window-index <n>] [--worktree <selector> | --session <id>] [--json]',
+      'sevmind computer wait --app <name|bundle|pid:N> (--text <text> | --enabled <text> | --window-title <text>) [--timeout <ms>] [--window-id <id> | --window-index <n>] [--worktree <selector> | --session <id>] [--json]',
     allowedFlags: [
       ...COMPUTER_FLAGS,
       ...COMPUTER_WINDOW_TARGET_FLAGS,
@@ -97,7 +97,7 @@ export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
     summary: 'Click an app element or window coordinate, optionally with modifiers',
     rootHelp: { section: 'Computer Use', summary: 'Click an app element or window coordinate' },
     usage:
-      'orca computer click --app <app> (--element-index <n> | --x <x> --y <y>) [--window-id <id> | --window-index <n>] [--click-count <n>] [--mouse-button <left|right|middle>] [--modifiers <modifier-chord>] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
+      'sevmind computer click --app <app> (--element-index <n> | --x <x> --y <y>) [--window-id <id> | --window-index <n>] [--click-count <n>] [--mouse-button <left|right|middle>] [--modifiers <modifier-chord>] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
     allowedFlags: [
       ...COMPUTER_ACTION_FLAGS,
       'element-index',
@@ -113,7 +113,7 @@ export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
     summary: 'Perform an advertised secondary accessibility action',
     rootHelp: { section: 'Computer Use', summary: 'Run an advertised accessibility action' },
     usage:
-      'orca computer perform-secondary-action --app <app> --element-index <n> --action <name> [--window-id <id> | --window-index <n>] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
+      'sevmind computer perform-secondary-action --app <app> --element-index <n> --action <name> [--window-id <id> | --window-index <n>] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
     allowedFlags: [...COMPUTER_ACTION_FLAGS, 'element-index', 'action']
   },
   {
@@ -121,7 +121,7 @@ export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
     summary: 'Scroll an app element or window coordinate',
     rootHelp: { section: 'Computer Use', summary: 'Scroll an app element' },
     usage:
-      'orca computer scroll --app <app> (--element-index <n> | --x <x> --y <y>) --direction <up|down|left|right> [--window-id <id> | --window-index <n>] [--pages <n>] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
+      'sevmind computer scroll --app <app> (--element-index <n> | --x <x> --y <y>) --direction <up|down|left|right> [--window-id <id> | --window-index <n>] [--pages <n>] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
     allowedFlags: [...COMPUTER_ACTION_FLAGS, 'element-index', 'x', 'y', 'direction', 'pages']
   },
   {
@@ -129,7 +129,7 @@ export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
     summary: 'Drag between app elements or window coordinates',
     rootHelp: { section: 'Computer Use' },
     usage:
-      'orca computer drag --app <app> (--from-element-index <n> --to-element-index <n> | --from-x <x> --from-y <y> --to-x <x> --to-y <y>) [--window-id <id> | --window-index <n>] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
+      'sevmind computer drag --app <app> (--from-element-index <n> --to-element-index <n> | --from-x <x> --from-y <y> --to-x <x> --to-y <y>) [--window-id <id> | --window-index <n>] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
     allowedFlags: [
       ...COMPUTER_ACTION_FLAGS,
       'from-element-index',
@@ -145,7 +145,7 @@ export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
     summary: 'Type literal text at the current app focus or into an element',
     rootHelp: { section: 'Computer Use' },
     usage:
-      'orca computer type-text --app <app> (--text <text> | --text-stdin) [--element-index <n>] [--window-id <id> | --window-index <n>] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
+      'sevmind computer type-text --app <app> (--text <text> | --text-stdin) [--element-index <n>] [--window-id <id> | --window-index <n>] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
     allowedFlags: [...COMPUTER_ACTION_FLAGS, 'element-index', 'text', 'text-stdin']
   },
   {
@@ -153,7 +153,7 @@ export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
     summary: 'Press a single key such as Return or Escape',
     rootHelp: { section: 'Computer Use' },
     usage:
-      'orca computer press-key --app <app> --key <key> [--window-id <id> | --window-index <n>] [--allow-system-shortcut] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
+      'sevmind computer press-key --app <app> --key <key> [--window-id <id> | --window-index <n>] [--allow-system-shortcut] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
     allowedFlags: [...COMPUTER_ACTION_FLAGS, 'key', 'allow-system-shortcut']
   },
   {
@@ -164,7 +164,7 @@ export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
       summary: 'Press a shortcut combination such as CmdOrCtrl+A'
     },
     usage:
-      'orca computer hotkey --app <app> --key <key-combo> [--window-id <id> | --window-index <n>] [--allow-system-shortcut] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
+      'sevmind computer hotkey --app <app> --key <key-combo> [--window-id <id> | --window-index <n>] [--allow-system-shortcut] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
     allowedFlags: [...COMPUTER_ACTION_FLAGS, 'key', 'allow-system-shortcut']
   },
   {
@@ -172,7 +172,7 @@ export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
     summary: 'Paste exact text at the current app focus',
     rootHelp: { section: 'Computer Use', summary: 'Paste text through the native clipboard path' },
     usage:
-      'orca computer paste-text --app <app> (--text <text> | --text-stdin) [--window-id <id> | --window-index <n>] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
+      'sevmind computer paste-text --app <app> (--text <text> | --text-stdin) [--window-id <id> | --window-index <n>] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
     allowedFlags: [...COMPUTER_ACTION_FLAGS, 'text', 'text-stdin']
   },
   {
@@ -180,7 +180,7 @@ export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
     summary: 'Set the value of a settable app element',
     rootHelp: { section: 'Computer Use' },
     usage:
-      'orca computer set-value --app <app> --element-index <n> (--value <text> | --value-stdin) [--window-id <id> | --window-index <n>] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
+      'sevmind computer set-value --app <app> --element-index <n> (--value <text> | --value-stdin) [--window-id <id> | --window-index <n>] [--restore-window] [--no-screenshot] [--full-tree] [--json]',
     allowedFlags: [...COMPUTER_ACTION_FLAGS, 'element-index', 'value', 'value-stdin']
   }
 ]

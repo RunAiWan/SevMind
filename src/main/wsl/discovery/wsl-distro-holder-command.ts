@@ -33,7 +33,7 @@ export const WSL_DISTRO_HOLDER_BLOCKED_NAMES_MAX = 5
 
 // Why short sleeps: busybox `sleep` (Alpine) rejects `infinity`. Why `rm` without -f: it claims the
 // request atomically, so an orcad that starts and clears it first keeps the holder (and the distro).
-// `~/.orca` is the WSL host's data root (orcad-remote-context); without HOME the path never exists.
+// `~/.sevmind` is the WSL host's data root (orcad-remote-context); without HOME the path never exists.
 export function buildWslDistroHolderScript(
   pollSeconds = WSL_DISTRO_HOLDER_POLL_SECONDS,
   procRoot = '/proc'

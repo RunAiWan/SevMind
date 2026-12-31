@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
+  PLUGIN_MANIFEST_FILENAMES,
   PLUGIN_MANIFEST_FILENAME,
   isQualifiedPluginKey,
   type PluginManifest
@@ -51,7 +52,7 @@ export async function installPluginFromLocalPath(input: {
   blockedPluginReason?: (pluginKey: string) => string | null
 }): Promise<PluginInstallResult> {
   return serializePluginMutation(input.pluginsDir, async () => {
-    if (!existsSync(join(input.sourcePath, PLUGIN_MANIFEST_FILENAME))) {
+    if (!PLUGIN_MANIFEST_FILENAMES.some((name) => existsSync(join(input.sourcePath, name)))) {
       return { ok: false, error: `no ${PLUGIN_MANIFEST_FILENAME} found in ${input.sourcePath}` }
     }
     const reinstall = await installedPublisherFor(

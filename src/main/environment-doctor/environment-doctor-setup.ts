@@ -25,13 +25,14 @@ export async function checkSetup(
     readRepoFile: (relativePath: string) => Promise<string | null>
   }
 ): Promise<EnvironmentDoctorCheck[]> {
-  const yaml = await context.readRepoFile('orca.yaml')
+  const yaml =
+    (await context.readRepoFile('sevmind.yaml')) ?? (await context.readRepoFile('orca.yaml'))
   const script = yaml ? parseOrcaYaml(yaml)?.scripts.setup?.trim() : undefined
   if (!script) {
     return [
       context.impliesInstall
-        ? check('setup', 'setup.script', 'warn', 'orca.yaml has no setup script.', {
-            remediation: 'Add scripts.setup to orca.yaml so new workspaces install dependencies.'
+        ? check('setup', 'setup.script', 'warn', 'sevmind.yaml has no setup script.', {
+            remediation: 'Add scripts.setup to sevmind.yaml so new workspaces install dependencies.'
           })
         : check('setup', 'setup.script', 'pass', 'No setup script is configured.')
     ]
@@ -60,7 +61,7 @@ export async function checkSetup(
         result.timedOut
           ? 'Setup script did not finish in time.'
           : `Setup script exited with code ${result.code ?? 'unknown'}.`,
-        { remediation: withOutputTail('Fix scripts.setup in orca.yaml, then re-run.', result) }
+        { remediation: withOutputTail('Fix scripts.setup in sevmind.yaml, then re-run.', result) }
       )
     ]
   }

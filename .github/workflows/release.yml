@@ -100,6 +100,7 @@ jobs:
           pnpm run build:cli
           pnpm run build:electron-vite:parallel
           pnpm run ensure:electron-runtime
+          pnpm run build:native
 
       - name: Package macOS (${{ matrix.arch }})
         env:
@@ -161,6 +162,7 @@ jobs:
           pnpm run build:cli
           pnpm run build:electron-vite:parallel
           pnpm run ensure:electron-runtime
+          pnpm run build:native
 
       - name: Package Windows (x64)
         shell: pwsh

@@ -66,7 +66,7 @@ export function prepareLocalCreateSetup(
       defaultTabs: resolveDefaultTabs(create, checkout, yamlHooks, setupDecision, isUnapproved),
       trustMismatch,
       approvalWarning: lacksApproval
-        ? 'orca.yaml setup skipped because it was not approved; approve it in Orca or pass --setup run to run it.'
+        ? 'sevmind.yaml setup skipped because it was not approved; approve it in Orca or pass --setup run to run it.'
         : undefined,
       companionWarnings: []
     }
@@ -156,7 +156,7 @@ async function createSetupRunner(
     : { steps: [] }
   if (companionSetup.unapprovedMembers?.length) {
     companionWarnings.push(
-      `Skipped unapproved orca.yaml setup for ${companionSetup.unapprovedMembers.join(', ')}. Review setup in each linked repository before running it.`
+      `Skipped unapproved sevmind.yaml setup for ${companionSetup.unapprovedMembers.join(', ')}. Review setup in each linked repository before running it.`
     )
   }
   if (companionSetup.skippedByPolicy?.length) {

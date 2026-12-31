@@ -642,7 +642,7 @@ describe('fillMonorepoReleaseImages validation', () => {
     const validIconPng = makePngBytes(128, 128)
     const makeReader = (manifestObj: Record<string, unknown>, iconBytes: Buffer) => {
       const files = new Map<string, Buffer>([
-        ['plugins/demo/orca-plugin.json', Buffer.from(JSON.stringify(manifestObj), 'utf8')],
+        ['plugins/demo/sevmind-plugin.json', Buffer.from(JSON.stringify(manifestObj), 'utf8')],
         ['plugins/demo/icon.png', iconBytes]
       ])
       return async (path: string) => files.get(path) ?? null

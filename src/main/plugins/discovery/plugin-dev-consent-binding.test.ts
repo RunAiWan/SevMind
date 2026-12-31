@@ -14,7 +14,7 @@ const manifest = (key: string) => ({
   publisher: 'acme',
   name: 'Demo',
   version: '0.1.0',
-  engines: { orca: '>=1.4.246' },
+  engines: { sevmind: '>=1.4.246' },
   execution: 'trusted-worker',
   pluginApi: 1,
   main: 'worker.js',
@@ -42,7 +42,7 @@ beforeEach(async () => {
   root = await mkdtemp(join(tmpdir(), 'orca-dev-consent-'))
   dir = join(root, 'plugin')
   await mkdir(join(dir, 'recipes'), { recursive: true })
-  await writeFile(join(dir, 'orca-plugin.json'), JSON.stringify(manifest('CmdOrCtrl+Shift+9')))
+  await writeFile(join(dir, 'sevmind-plugin.json'), JSON.stringify(manifest('CmdOrCtrl+Shift+9')))
   await writeFile(join(dir, 'worker.js'), 'export function activate() {}\n')
   await writeFile(join(dir, 'recipes', 'vm.json'), '{"create":"a"}')
 })
@@ -60,7 +60,7 @@ it('binds a dev folder approval to its shortcuts and recipes but not its worker 
   const recipeEdited = await consentFingerprint()
   expect(recipeEdited).not.toBe(approved)
 
-  await writeFile(join(dir, 'orca-plugin.json'), JSON.stringify(manifest('CmdOrCtrl+Shift+8')))
+  await writeFile(join(dir, 'sevmind-plugin.json'), JSON.stringify(manifest('CmdOrCtrl+Shift+8')))
   expect(await consentFingerprint()).not.toBe(recipeEdited)
 })
 
@@ -68,7 +68,7 @@ it('keeps worktrees that hold a worker, panel or recipe bound to the approval an
   const base = manifest('CmdOrCtrl+Shift+9')
   const panels = [{ id: 'demo', title: 'Demo', entry: 'panel/index.html' }]
   await writeFile(
-    join(dir, 'orca-plugin.json'),
+    join(dir, 'sevmind-plugin.json'),
     JSON.stringify({
       ...base,
       main: 'worker/index.js',

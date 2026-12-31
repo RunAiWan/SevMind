@@ -109,7 +109,7 @@ export function resolveArchiveHookWarningCopy(
     return {
       message: translate(
         'worktree.archiveWarning.checkoutOnly',
-        "Archive script didn't run: only the deleted checkout's orca.yaml had it."
+        "Archive script didn't run: only the deleted checkout's sevmind.yaml had it."
       ),
       description: translate(
         'worktree.archiveWarning.checkoutOnlyHowToRun',
@@ -145,7 +145,7 @@ export function resolveArchiveHookWarningCopy(
       return {
         message: translate(
           'worktree.archiveWarning.unapproved',
-          "Archive script didn't run: orca.yaml hasn't been approved."
+          "Archive script didn't run: sevmind.yaml hasn't been approved."
         ),
         description: input.onReviewAndApprove
           ? translate(
@@ -159,7 +159,7 @@ export function resolveArchiveHookWarningCopy(
       return {
         message: translate(
           'worktree.archiveWarning.trustCheckFailed',
-          "Archive script didn't run: Orca couldn't verify orca.yaml trust before deletion."
+          "Archive script didn't run: Orca couldn't verify sevmind.yaml trust before deletion."
         ),
         description: manualHowToRun()
       }

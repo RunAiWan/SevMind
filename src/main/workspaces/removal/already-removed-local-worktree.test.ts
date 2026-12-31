@@ -55,7 +55,7 @@ beforeEach(async () => {
   await writeFile(join(repoPath, 'seed.txt'), 'seed\n')
   await git(['add', '-A'], repoPath)
   await git(['commit', '-qm', 'seed'], repoPath)
-  await writeFile(join(repoPath, 'orca.yaml'), 'scripts:\n  archive: teardown\n')
+  await writeFile(join(repoPath, 'sevmind.yaml'), 'scripts:\n  archive: teardown\n')
   await git(['worktree', 'add', '-q', worktreePath, '-b', 'feature'], repoPath)
 })
 

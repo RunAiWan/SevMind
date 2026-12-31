@@ -6,6 +6,7 @@ import {
   type PluginMarketplace
 } from '#shared/plugins/catalog/plugin-marketplace'
 import {
+  LEGACY_PLUGIN_CATALOG_FILENAME,
   parsePluginCatalogAsync,
   PLUGIN_CATALOG_FILENAME,
   pluginCatalogSchema,
@@ -54,7 +55,11 @@ import type {
 const MARKETPLACE_INDEX_MAX_BYTES = 16 * 1024 * 1024
 // Why its own cap: a catalog repository may hold far more than one plugin, and only its index is read.
 const MARKETPLACE_DOWNLOAD_MAX_BYTES = 512 * 1024 * 1024
-const CATALOG_INDEX_FILENAMES = [PLUGIN_CATALOG_FILENAME, PLUGIN_MARKETPLACE_FILENAME]
+const CATALOG_INDEX_FILENAMES = [
+  PLUGIN_CATALOG_FILENAME,
+  LEGACY_PLUGIN_CATALOG_FILENAME,
+  PLUGIN_MARKETPLACE_FILENAME
+]
 
 export type PluginMarketplaceFetchResult = {
   marketplaceCommit: string
@@ -113,7 +118,7 @@ export async function fetchPluginMarketplace(
 }
 
 /** Reads only the catalog index blobs, so the rest of the repository is never written out.
- *  Prefers orca-catalog.json; repositories that only publish the frozen v1 file still load. */
+ *  Prefers sevmind-catalog.json; repositories that only publish the frozen v1 file still load. */
 async function readMarketplaceAtCommit(
   repository: string,
   commit: string,
@@ -124,7 +129,9 @@ async function readMarketplaceAtCommit(
   const indexes = await listCatalogObjects(repository, commit, CATALOG_INDEX_FILENAMES)
   const filename = indexes.get(PLUGIN_CATALOG_FILENAME)
     ? PLUGIN_CATALOG_FILENAME
-    : PLUGIN_MARKETPLACE_FILENAME
+    : indexes.get(LEGACY_PLUGIN_CATALOG_FILENAME)
+      ? LEGACY_PLUGIN_CATALOG_FILENAME
+      : PLUGIN_MARKETPLACE_FILENAME
   const object = indexes.get(filename)
   if (!object) {
     throw new Error(`${PLUGIN_MARKETPLACE_FILENAME} not found`)
@@ -197,7 +204,7 @@ function parseMarketplaceIndexJson(filename: string, bytes: Buffer): unknown {
 
 export function parsePluginMarketplaceIndex(filename: string, bytes: Buffer): PluginMarketplace {
   const raw = parseMarketplaceIndexJson(filename, bytes)
-  if (filename === PLUGIN_CATALOG_FILENAME) {
+  if (filename === PLUGIN_CATALOG_FILENAME || filename === LEGACY_PLUGIN_CATALOG_FILENAME) {
     const tooNew = pluginCatalogVersionError(raw)
     if (tooNew) {
       throw new Error(`${filename} ${tooNew}`)
@@ -223,7 +230,7 @@ export async function parsePluginMarketplaceIndexAsync(
   const raw = parseMarketplaceIndexJson(filename, bytes)
   // Separate JSON.parse from the first validation slice so neither stacks on one event-loop turn.
   await yieldToEventLoop()
-  if (filename === PLUGIN_CATALOG_FILENAME) {
+  if (filename === PLUGIN_CATALOG_FILENAME || filename === LEGACY_PLUGIN_CATALOG_FILENAME) {
     const tooNew = pluginCatalogVersionError(raw)
     if (tooNew) {
       throw new Error(`${filename} ${tooNew}`)

@@ -15,7 +15,7 @@ const runtimeAsSibling = {
   name: 'orca-runtime-as-sibling',
   setup(builder) {
     builder.onResolve({ filter: /runtime\/orca-module$/ }, () => ({
-      path: './orca-runtime.mjs',
+      path: './sevmind-runtime.mjs',
       external: true
     }))
   }
@@ -23,7 +23,7 @@ const runtimeAsSibling = {
 
 const BUNDLES = [
   {
-    file: 'orca-runtime.mjs',
+    file: 'sevmind-runtime.mjs',
     entry: path.join(DECLARATIVE, 'runtime', 'orca-module.ts'),
     source: 'src/shared/plugins/declarative/runtime/',
     platform: 'browser'

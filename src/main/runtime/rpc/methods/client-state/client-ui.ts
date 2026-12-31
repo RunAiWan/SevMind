@@ -250,7 +250,7 @@ export const CLIENT_UI_METHODS = [
     // Keep pairing-local keys in the strict schema for older clients, then strip them here instead of rejecting their whole payload.
     handler: async (params, context): Promise<RpcResultByMethod['ui.set']> => {
       if (params.trustedOrcaHooks !== undefined && (context.plugin || !isPersonCaller(context))) {
-        throw new InvalidArgumentError('Only a person can change orca.yaml hook trust.')
+        throw new InvalidArgumentError('Only a person can change sevmind.yaml hook trust.')
       }
       const ownPhoneFilter =
         isHostOwnPhone(context) && params.hideWorkspacesFromOtherDevices !== undefined
@@ -279,7 +279,7 @@ export const CLIENT_UI_METHODS = [
     params: UiMutateOrcaHookTrust,
     handler: async (params, context): Promise<RpcResultByMethod['ui.mutateOrcaHookTrust']> => {
       if (context.plugin || !isPersonCaller(context)) {
-        throw new InvalidArgumentError('Only a person can change orca.yaml hook trust.')
+        throw new InvalidArgumentError('Only a person can change sevmind.yaml hook trust.')
       }
       const persisted = await context.runtime.parts.commands.clientUi.mutateHookTrust(params)
       return { ui: uiForCaller(persisted, context) }

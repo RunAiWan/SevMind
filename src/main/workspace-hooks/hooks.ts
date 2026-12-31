@@ -68,7 +68,7 @@ async function getHookShell(): Promise<string> {
 
 // A UNC drive-mount repo's file opens only through its drive path.
 export function loadHooks(repoPath: string): OrcaHooks | null {
-  // An offline bridge project's orca.yaml is reached only over 9P: it has no hooks now.
+  // An offline bridge project's sevmind.yaml is reached only over 9P: it has no hooks now.
   if (wslBridgeOfflineDistroOfPath(repoPath)) {
     return null
   }
@@ -172,7 +172,7 @@ export async function runHook(
   // Failed hooks without an observed exit are unverifiable to the removal gate (#19334).
 ): Promise<{ success: boolean; output: string; exitCode?: number }> {
   const timeoutMs = options.timeoutMs ?? HOOK_TIMEOUT
-  // A caller that already resolved the hooks passes them, so orca.yaml is read once.
+  // A caller that already resolved the hooks passes them, so sevmind.yaml is read once.
   const hooks = options.hooks ?? (await getEffectiveHooksAsync(repo, hooksPath))
   const script = hooks?.scripts[hookName]
 

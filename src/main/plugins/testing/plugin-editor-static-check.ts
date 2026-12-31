@@ -289,6 +289,6 @@ export async function checkPluginEditorEntry(
     }
   }
 
-  await visit(entryPath, 'orca-plugin.json')
+  await visit(entryPath, 'sevmind-plugin.json')
   return { files: [...seen].sort(), issues, warnings }
 }

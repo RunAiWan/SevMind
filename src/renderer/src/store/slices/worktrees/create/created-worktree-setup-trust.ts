@@ -57,7 +57,7 @@ export function warnSetupNotChecked(
       reason === 'unreadable'
         ? translate(
             'worktree.setupTrust.unreadable',
-            "Setup from orca.yaml didn't run for {{repo}}: the file is broken or can't be read.",
+            "Setup from sevmind.yaml didn't run for {{repo}}: the file is broken or can't be read.",
             { repo }
           )
         : translate(
@@ -125,11 +125,11 @@ function showSetupSkippedToast(
       reason === 'changed-again'
         ? translate(
             'worktree.setupTrust.changedAgain',
-            "Setup didn't run: this workspace's orca.yaml changed again since you reviewed it."
+            "Setup didn't run: this workspace's sevmind.yaml changed again since you reviewed it."
           )
         : translate(
             'worktree.setupTrust.createdBranchSkipped',
-            "Setup didn't run: this workspace's branch has different orca.yaml setup commands than the ones you approved."
+            "Setup didn't run: this workspace's branch has different sevmind.yaml setup commands than the ones you approved."
           ),
     action: {
       label: translate('worktree.setupTrust.reviewAction', 'Review setup'),

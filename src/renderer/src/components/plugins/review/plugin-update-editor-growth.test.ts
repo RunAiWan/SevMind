@@ -41,7 +41,7 @@ const manifest = (editors: Editor[]): PluginManifest =>
     execution: 'sandboxed-ui',
     description: 'Edit sheets.',
     license: 'MIT',
-    engines: { orca: '>=1.4.248' },
+    engines: { sevmind: '>=1.4.248' },
     capabilities: [],
     contributes: {
       customEditors: editors.map((reach) => ({

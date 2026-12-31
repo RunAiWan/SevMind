@@ -118,7 +118,7 @@ export function EphemeralVmSkillExplanation(): React.JSX.Element {
           {setupRepo
             ? t(
                 'auto.components.settings.EphemeralVmsPane.setUpWithAgentHint',
-                'Starts your default agent in {{repo}}. It edits orca.yaml, runs the doctors until they pass, and opens a PR.',
+                'Starts your default agent in {{repo}}. It edits sevmind.yaml, runs the doctors until they pass, and opens a PR.',
                 { repo: setupRepo.displayName }
               )
             : t(

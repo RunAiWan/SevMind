@@ -209,7 +209,7 @@ export function googleStepNotes(
         translate('bots.google.notes.branding.start', 'Click <b>Get started</b>.'),
         translate(
           'bots.google.notes.branding.name',
-          'App name <b>Orca</b>, and your email as the support email.'
+          'App name <b>SevMind</b>, and your email as the support email.'
         ),
         kind === 'personal'
           ? translate('bots.google.notes.branding.external', 'Audience: <b>External</b>.')

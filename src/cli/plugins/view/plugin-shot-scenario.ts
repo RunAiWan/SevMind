@@ -52,11 +52,11 @@ function requireLocal(ctx: HandlerContext): void {
 async function readManifest(dir: string): Promise<PluginManifest> {
   let raw: unknown
   try {
-    raw = parseJsonWithoutByteOrderMark(await readFile(join(dir, 'orca-plugin.json'), 'utf8'))
+    raw = parseJsonWithoutByteOrderMark(await readFile(join(dir, 'sevmind-plugin.json'), 'utf8'))
   } catch (error) {
     throw refuse(
       'invalid_argument',
-      `${dir} has no readable orca-plugin.json: ${errorMessage(error)}`
+      `${dir} has no readable sevmind-plugin.json: ${errorMessage(error)}`
     )
   }
   const parsed = parsePluginManifest(raw)

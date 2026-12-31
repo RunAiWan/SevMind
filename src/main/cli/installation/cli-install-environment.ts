@@ -41,7 +41,7 @@ export function resolveCliInstallEnvironment(options: CliInstallerOptions): CliI
   const candidateMacPath = options.defaultMacCommandPath ?? DEFAULT_MAC_COMMAND_PATH
   const macCommandPath = existsSync(dirname(candidateMacPath))
     ? candidateMacPath
-    : join(homePath, '.local', 'bin', 'orca')
+    : join(homePath, '.local', 'bin', 'sevmind')
   return {
     platform,
     isPackaged,
@@ -67,7 +67,7 @@ function resolveCommandName(
     // Why: development builds must not claim the production shell command.
     return DEV_COMMAND_NAME
   }
-  return platform === 'linux' ? LINUX_CLI_COMMAND_NAME : 'orca'
+  return platform === 'linux' ? LINUX_CLI_COMMAND_NAME : 'sevmind'
 }
 
 /** Packaged Windows ships the command itself, so its registration is only the PATH entry. */

@@ -53,7 +53,7 @@ export function setPluginFrameGuestLogSink(next: PluginFrameLogSink | null): voi
   logSink = next
 }
 
-/** `orca-plugin-frame://<key>/src/panel.tsx?rev=…` becomes `src/panel.tsx`, in stack traces too. */
+/** `sevmind-plugin-frame://<key>/src/panel.tsx?rev=…` becomes `src/panel.tsx`, in stack traces too. */
 export function shortenPluginFrameUrls(text: string, frameKey: string): string {
   const origin = new RegExp(
     `${escapeRegex(pluginFrameOrigin(frameKey))}/([^\\s?#):]*)(?:[?#][^\\s:)]*)?`,
@@ -88,7 +88,7 @@ const ORCA_STACK_FRAME = new RegExp(`^\\s+at (?:.*\\()?${PLUGIN_FRAME_RESERVED_S
 // `at Array.forEach (<anonymous>)`, `at new Promise (<anonymous>)`: engine frames with no source.
 const SOURCELESS_STACK_FRAME = /^\s+at (?:.*\((?:<anonymous>|native)\)|<anonymous>|native)\s*$/
 
-/** Drops stack lines inside Orca's guest runtime (`__orca/orca-runtime.mjs`) and the engine's. */
+/** Drops stack lines inside Orca's guest runtime (`__orca/sevmind-runtime.mjs`) and the engine's. */
 export function withoutOrcaStackFrames(text: string): string {
   return text
     .split('\n')

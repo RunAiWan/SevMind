@@ -38,9 +38,9 @@ describe('refreshWslRuntimeUserHooks', () => {
     const tomlPath = join(runtimeHome, 'config.toml')
 
     const currentSourcePath = '/home/dev/.codex/hooks.json'
-    const currentScriptPath = '/home/dev/.codex/.orca/agent-hooks/codex-hook.sh'
+    const currentScriptPath = '/home/dev/.codex/.sevmind/agent-hooks/codex-hook.sh'
     const staleSourcePath = '/mnt/wsl-old/home/dev/.codex/hooks.json'
-    const staleScriptPath = '/mnt/wsl-old/home/dev/.codex/.orca/agent-hooks/codex-hook.sh'
+    const staleScriptPath = '/mnt/wsl-old/home/dev/.codex/.sevmind/agent-hooks/codex-hook.sh'
 
     const staleKey = `${staleSourcePath}:stop:0:0`
     const currentKey = `${currentSourcePath}:session_start:0:0`

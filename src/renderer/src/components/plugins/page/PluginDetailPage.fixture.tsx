@@ -212,7 +212,7 @@ const ticketBoardManifest = parsePluginManifest({
   name: 'Ticket Board',
   publisher: 'dixitram',
   version: '0.1.1',
-  engines: { orca: '>=1.9.0' },
+  engines: { sevmind: '>=1.9.0' },
   pluginApi: 1,
   main: 'dist/main.js',
   contributes: {

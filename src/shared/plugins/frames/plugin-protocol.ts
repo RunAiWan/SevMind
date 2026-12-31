@@ -5,8 +5,8 @@ import { sliceAtCodeUnitLimit } from '../../text/surrogate-safe-text-slice'
 
 /**
  * The one wire envelope between Orca and plugin code: worker fork channel, panel frames and custom
- * editor frames. It is internal: frames talk through the shell's `window.orca`, workers through the
- * `orca` object handed to `activate`, so the envelope can change without breaking plugins.
+ * editor frames. It is internal: frames talk through the shell's `window.sevmind`, workers through the
+ * `sevmind` object handed to `activate`, so the envelope can change without breaking plugins.
  * Ids are per direction: a `res` answers the other side's `req` with the same id.
  */
 
@@ -85,26 +85,30 @@ export const pluginErrorSchema = lazyZodSchema(() =>
 export const pluginEnvelopeSchema = lazyZodSchema(() =>
   z.discriminatedUnion('kind', [
     z.object({
-      orca: z.literal(PLUGIN_PROTOCOL_VERSION),
+      sevmind: z.literal(PLUGIN_PROTOCOL_VERSION),
       kind: z.literal('req'),
       id: idSchema,
       method: nameSchema,
       params: z.unknown().optional()
     }),
     z.object({
-      orca: z.literal(PLUGIN_PROTOCOL_VERSION),
+      sevmind: z.literal(PLUGIN_PROTOCOL_VERSION),
       kind: z.literal('res'),
       id: idSchema,
       result: z.unknown().optional(),
       error: pluginErrorSchema.optional()
     }),
     z.object({
-      orca: z.literal(PLUGIN_PROTOCOL_VERSION),
+      sevmind: z.literal(PLUGIN_PROTOCOL_VERSION),
       kind: z.literal('evt'),
       event: nameSchema,
       payload: z.unknown().optional()
     }),
-    z.object({ orca: z.literal(PLUGIN_PROTOCOL_VERSION), kind: z.literal('cancel'), id: idSchema })
+    z.object({
+      sevmind: z.literal(PLUGIN_PROTOCOL_VERSION),
+      kind: z.literal('cancel'),
+      id: idSchema
+    })
   ])
 )
 
@@ -126,15 +130,15 @@ export function pluginRequestId(data: unknown): number | null {
 }
 
 export function pluginRequest(id: number, method: string, params?: unknown): PluginRequest {
-  return { orca: PLUGIN_PROTOCOL_VERSION, kind: 'req', id, method, params }
+  return { sevmind: PLUGIN_PROTOCOL_VERSION, kind: 'req', id, method, params }
 }
 
 export function pluginResult(id: number, result: unknown): PluginResponse {
-  return { orca: PLUGIN_PROTOCOL_VERSION, kind: 'res', id, result }
+  return { sevmind: PLUGIN_PROTOCOL_VERSION, kind: 'res', id, result }
 }
 
 export function pluginFailure(id: number, error: PluginError): PluginResponse {
-  return { orca: PLUGIN_PROTOCOL_VERSION, kind: 'res', id, error }
+  return { sevmind: PLUGIN_PROTOCOL_VERSION, kind: 'res', id, error }
 }
 
 export function pluginOutcomeResponse(id: number, outcome: PluginHostCallOutcome): PluginResponse {
@@ -142,9 +146,9 @@ export function pluginOutcomeResponse(id: number, outcome: PluginHostCallOutcome
 }
 
 export function pluginEvent(event: string, payload?: unknown): PluginEvent {
-  return { orca: PLUGIN_PROTOCOL_VERSION, kind: 'evt', event, payload }
+  return { sevmind: PLUGIN_PROTOCOL_VERSION, kind: 'evt', event, payload }
 }
 
 export function pluginCancel(id: number): Extract<PluginEnvelope, { kind: 'cancel' }> {
-  return { orca: PLUGIN_PROTOCOL_VERSION, kind: 'cancel', id }
+  return { sevmind: PLUGIN_PROTOCOL_VERSION, kind: 'cancel', id }
 }

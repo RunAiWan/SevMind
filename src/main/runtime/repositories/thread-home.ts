@@ -98,15 +98,26 @@ export async function createThreadWorkspace(
   }
 }
 
+function matchesThreadFolder(folderPath: string, relativePath: string): boolean {
+  const normalized = normalizeRuntimePathForComparison(folderPath)
+  if (normalized === normalizeRuntimePathForComparison(join(threadFoldersPath(), relativePath))) {
+    return true
+  }
+  // Existing threads created before the .orca -> .sevmind home directory migration.
+  return (
+    normalized ===
+    normalizeRuntimePathForComparison(
+      join(profileStateRoot().replace(/\.sevmind$/, '.orca'), 'threads', relativePath)
+    )
+  )
+}
+
 export function isThreadFolder(workspaceId: string, folderPath: string) {
-  return isThreadWorkspaceId(workspaceId) && folderPath === join(threadFoldersPath(), workspaceId)
+  return isThreadWorkspaceId(workspaceId) && matchesThreadFolder(folderPath, workspaceId)
 }
 
 export function isLegacyThreadHomeFolder(folderPath: string) {
-  return (
-    normalizeRuntimePathForComparison(folderPath) ===
-    normalizeRuntimePathForComparison(join(threadFoldersPath(), 'home'))
-  )
+  return matchesThreadFolder(folderPath, 'home')
 }
 
 async function removeUnreferencedDirectory(store: RuntimeStore, folderPath: string) {

@@ -8,7 +8,7 @@ export const EPHEMERAL_VM_FAILURE_COPY = {
   remoteRepoUnsupported: 'Ephemeral VM recipes run on the local desktop host in v1.',
   recipeNotFound: 'Recipe not found: {{recipeId}}',
   recipeTrustMismatch:
-    'Recipe {{recipeId}} changed in orca.yaml and needs approval before running.',
+    'Recipe {{recipeId}} changed in sevmind.yaml and needs approval before running.',
   runtimeNotFound: 'Unknown ephemeral VM runtime: {{runtimeId}}',
   runtimeRepoMissing: 'Ephemeral VM runtime has no repo id: {{runtimeId}}',
   provisionCancelled: 'Provisioning cancelled.',
@@ -31,7 +31,7 @@ export const EPHEMERAL_VM_FAILURE_COPY = {
   resumeExited: 'Resume exited with code {{exitCode}}.',
   resumeExitedWithoutCode: 'Resume exited with code unknown.',
   recipeTimedOut:
-    'The recipe {{mode}} step did not finish within {{timeout}}, so Orca stopped it. Check the recipe output, or raise timeoutSeconds in orca.yaml if it needs longer.',
+    'The recipe {{mode}} step did not finish within {{timeout}}, so Orca stopped it. Check the recipe output, or raise timeoutSeconds in sevmind.yaml if it needs longer.',
   destroyExited: 'Destroy exited with code {{exitCode}}.',
   destroyExitedWithoutCode: 'Destroy exited with code unknown.',
   destroyFailed: 'Destroy failed.',

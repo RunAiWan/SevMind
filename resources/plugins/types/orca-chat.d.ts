@@ -1,11 +1,11 @@
 // Author typings for a plugin that connects a chat app (`contributes.chatApps`).
-// Type-only: `import type { ChatApp } from 'orca/chat'`; there is no runtime module.
+// Type-only: `import type { ChatApp } from 'sevmind/chat'`; there is no runtime module.
 // A trial, not version 1: only Orca's own test builds read it. All of this can still change, and a
 // plugin written for the trial is refused once the trial is over.
 
 /* oxlint-disable typescript/consistent-type-definitions -- each optional part adds to these interfaces */
 
-declare module 'orca/chat' {
+declare module 'sevmind/chat' {
   /** `orca plugin types` adds this to `OrcaWorkerApi`. */
   export type ChatWorkerApi = {
     readonly chat: {

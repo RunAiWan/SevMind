@@ -7,7 +7,10 @@ import {
   validatePluginInstallContent
 } from '../../../main/plugins/artifacts/plugin-artifact-validation'
 import { validatePluginHostCalls } from '../../../main/plugins/artifacts/plugin-host-call-validation'
-import { PLUGIN_CATALOG_FILENAME } from '../../../shared/plugins/catalog/plugin-catalog'
+import {
+  LEGACY_PLUGIN_CATALOG_FILENAME,
+  PLUGIN_CATALOG_FILENAME
+} from '../../../shared/plugins/catalog/plugin-catalog'
 import {
   pluginApprovalGrants,
   pluginNeedsCliApproval,
@@ -26,6 +29,7 @@ import {
   withPluginPublisher
 } from '../../../shared/plugins/installation/plugin-publisher-derivation'
 import {
+  LEGACY_PLUGIN_MANIFEST_FILENAME,
   PLUGIN_MANIFEST_FILENAME,
   parsePluginManifest,
   qualifiedPluginKey,
@@ -79,7 +83,12 @@ function resolveTargetFile(target: string): string {
   if (!statSync(target).isDirectory()) {
     return target
   }
-  const found = [PLUGIN_MANIFEST_FILENAME, PLUGIN_CATALOG_FILENAME]
+  const found = [
+    PLUGIN_MANIFEST_FILENAME,
+    LEGACY_PLUGIN_MANIFEST_FILENAME,
+    PLUGIN_CATALOG_FILENAME,
+    LEGACY_PLUGIN_CATALOG_FILENAME
+  ]
     .map((name) => join(target, name))
     .find((file) => existsSync(file))
   if (!found) {
@@ -104,7 +113,10 @@ export async function validatePluginTarget(target: string): Promise<PluginValida
   const file = resolveTargetFile(target)
   const root = dirname(file)
   const name = basename(file)
-  const kind = name === PLUGIN_CATALOG_FILENAME ? 'catalog' : 'plugin'
+  const kind =
+    name === PLUGIN_CATALOG_FILENAME || name === LEGACY_PLUGIN_CATALOG_FILENAME
+      ? 'catalog'
+      : 'plugin'
   let raw: unknown
   let encodingErrors: string[]
   try {

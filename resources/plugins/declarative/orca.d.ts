@@ -4,7 +4,7 @@
 // `secrets` to this module. Mirrors src/shared/plugins/declarative/ (checked by
 // plugin-declarative-typings.test.ts); host methods are generated from the host API.
 
-declare module 'orca' {
+declare module 'sevmind' {
   export type OrcaElement = { readonly $$typeof: symbol }
   export type OrcaNode =
     | OrcaElement
@@ -158,9 +158,9 @@ declare module 'orca' {
   }
 }
 
-declare module 'orca/jsx-runtime' {
-  import type { OrcaElement, OrcaNode } from 'orca'
-  export { Fragment } from 'orca'
+declare module 'sevmind/jsx-runtime' {
+  import type { OrcaElement, OrcaNode } from 'sevmind'
+  export { Fragment } from 'sevmind'
   export function jsx(type: unknown, props: object, key?: string | number): OrcaElement
   export function jsxs(type: unknown, props: object, key?: string | number): OrcaElement
   export namespace JSX {
@@ -173,8 +173,8 @@ declare module 'orca/jsx-runtime' {
   }
 }
 
-declare module 'orca/jsx-dev-runtime' {
-  import type { OrcaElement } from 'orca'
-  export { Fragment, JSX } from 'orca/jsx-runtime'
+declare module 'sevmind/jsx-dev-runtime' {
+  import type { OrcaElement } from 'sevmind'
+  export { Fragment, JSX } from 'sevmind/jsx-runtime'
   export function jsxDEV(type: unknown, props: object, key?: string | number): OrcaElement
 }

@@ -59,8 +59,18 @@ function windowsCmdQuote(value: string): string {
 }
 
 async function readCompanionHooks(checkoutPath: string) {
+  const file = await (async () => {
+    for (const name of ['sevmind.yaml', 'orca.yaml']) {
+      const candidate = path.join(checkoutPath, name)
+      try {
+        if ((await fs.lstat(candidate)).isFile()) {
+          return candidate
+        }
+      } catch {}
+    }
+    return path.join(checkoutPath, 'sevmind.yaml')
+  })()
   try {
-    const file = path.join(checkoutPath, 'orca.yaml')
     const entry = await fs.lstat(file)
     if (!entry.isFile()) {
       return null
@@ -76,7 +86,7 @@ async function readCompanionHooks(checkoutPath: string) {
   }
 }
 
-/** Collect trust-checked `orca.yaml` setup scripts for companion primary git members. */
+/** Collect trust-checked `sevmind.yaml` setup scripts for companion primary git members. */
 export async function resolveTrustedCompanionSetupSteps(args: {
   anchorRepo: WorkspaceHookOwner
   anchorCheckoutPath: string

@@ -177,7 +177,7 @@ function repoEvidenceReuse(args: {
         worktree.head,
         worktree.lastActivityAt,
         indexMtime,
-        // orca.yaml shared directories are not keyed; a change there only delays a cleanup.
+        // sevmind.yaml shared directories are not keyed; a change there only delays a cleanup.
         repo.symlinkPaths ?? [],
         // Status reads upstream ahead/behind, and the upstream is usually the same-named remote branch.
         remotes.oidsByBranch.get(branchName) ?? []

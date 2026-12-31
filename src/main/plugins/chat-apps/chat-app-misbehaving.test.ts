@@ -142,7 +142,7 @@ class World {
         id: 'my-app',
         version,
         main: 'main.mjs',
-        engines: { orca: `>=${PLUGIN_CHAT_APPS_SINCE}` },
+        engines: { sevmind: `>=${PLUGIN_CHAT_APPS_SINCE}` },
         contributes: { chatApps: [{ id: 'my-app', name: 'My App', chatApi: 'trial-2', fields }] }
       },
       { 'main.mjs': source }

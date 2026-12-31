@@ -135,7 +135,7 @@ export const PLUGIN_AUTHORING_HANDLERS: Record<string, CommandHandler> = {
       [
         `Wrote Orca plugin typings into ${dir}:`,
         ...files.map((file) => `  ${file}`),
-        'Extend them from tsconfig.json: { "extends": "./.orca/types/tsconfig.json" }'
+        'Extend them from tsconfig.json: { "extends": "./.sevmind/types/tsconfig.json" }'
       ].join('\n')
     )
   },

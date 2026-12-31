@@ -99,7 +99,7 @@ export function EphemeralVmRecipesSection(): React.JSX.Element {
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.settings.EphemeralVmsPane.recipesHelp',
-              'Launch workspaces with recipes from orca.yaml or enabled plugins.'
+              'Launch workspaces with recipes from sevmind.yaml or enabled plugins.'
             )}
           </p>
         </div>

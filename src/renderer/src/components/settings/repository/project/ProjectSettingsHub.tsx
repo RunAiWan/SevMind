@@ -188,7 +188,7 @@ export function ProjectSettingsHub({
               title={t('settings.project.hub.hooks', 'Hooks & cleanup')}
               description={t(
                 'settings.project.hub.hooksDesc',
-                'Setup and archive scripts, orca.yaml, and workspace cleanup'
+                'Setup and archive scripts, sevmind.yaml, and workspace cleanup'
               )}
               onClick={() => onOpenSubpage('hooks')}
             />

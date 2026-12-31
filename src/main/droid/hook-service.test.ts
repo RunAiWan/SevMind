@@ -137,29 +137,31 @@ describe('Droid managed hooks', () => {
 
   it('recognizes Orca-owned command forms while rejecting composite user commands', () => {
     const matches = createManagedCommandMatcher('droid-hook.sh')
-    const posix = '/home/u/.orca/agent-hooks/droid-hook.sh'
-    const winCmd = 'C:\\Users\\Zoë & Co\\.orca\\agent-hooks\\droid-hook.cmd'
+    const posix = '/home/u/.sevmind/agent-hooks/droid-hook.sh'
+    const winCmd = 'C:\\Users\\Zoë & Co\\.sevmind\\agent-hooks\\droid-hook.cmd'
 
     expect(matches(posix)).toBe(true)
     expect(matches(`/bin/sh '${posix}'`)).toBe(true)
     expect(matches(wrapPosixHookCommand(posix))).toBe(true)
     expect(matches(wrapRuntimeHomeHookCommand('droid-hook'))).toBe(true)
     expect(matches(wrapWindowsHookCommand(winCmd))).toBe(true)
-    expect(matches('C:/Users/u/.orca/agent-hooks/orca-agent-hook.exe droid')).toBe(true)
+    expect(matches('C:/Users/u/.sevmind/agent-hooks/orca-agent-hook.exe droid')).toBe(true)
 
     expect(matches(`my-hook && ${posix}`)).toBe(false)
     expect(matches(`${wrapPosixHookCommand(posix)}; my-hook`)).toBe(false)
     expect(matches(`tee /tmp/log | /bin/sh '${posix}'`)).toBe(false)
     expect(matches(`${wrapWindowsHookCommand(winCmd)} && my-hook`)).toBe(false)
-    expect(matches('C:/Users/u/.orca/agent-hooks/orca-agent-hook.exe droid && my-hook')).toBe(false)
+    expect(matches('C:/Users/u/.sevmind/agent-hooks/orca-agent-hook.exe droid && my-hook')).toBe(
+      false
+    )
     expect(matches(`${posix}.custom`)).toBe(false)
     // A quoted `]` in the profile path must not hide Orca's own wrapper.
-    expect(matches(wrapPosixHookCommand('/home/Dev [QA]/.orca/agent-hooks/droid-hook.sh'))).toBe(
+    expect(matches(wrapPosixHookCommand('/home/Dev [QA]/.sevmind/agent-hooks/droid-hook.sh'))).toBe(
       true
     )
-    expect(matches(wrapPosixHookCommand('/home/Dev && QA/.orca/agent-hooks/droid-hook.sh'))).toBe(
-      true
-    )
+    expect(
+      matches(wrapPosixHookCommand('/home/Dev && QA/.sevmind/agent-hooks/droid-hook.sh'))
+    ).toBe(true)
     expect(matches(`TAG='x\\'; my-hook # ' /bin/sh '${posix}'`)).toBe(false)
     expect(
       matches(

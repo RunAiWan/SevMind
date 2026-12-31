@@ -1,6 +1,9 @@
 import { homedir } from 'node:os'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
-import { getDefaultWorkspaceDir } from '../../../shared/orca-profiles/constants'
+import {
+  getDefaultWorkspaceDir,
+  getLegacyOrcaDefaultWorkspaceDir
+} from '../../../shared/orca-profiles/constants'
 import type { OrcaWorkspaceLayout } from '../../../shared/worktree/paths/orca-workspace-layout'
 import { normalizeRuntimePathForComparison } from '../../../shared/file-access/cross-platform-path'
 import { parseAgentCommand } from '../../../shared/agent-launch/startup/agent-command-plan'
@@ -40,7 +43,19 @@ export function normalizeLoadedWorkspaceDirSetting(
   settings: Partial<GlobalSettings>,
   defaults: GlobalSettings
 ): Partial<GlobalSettings> {
-  const normalized = normalizeWorkspaceDirSetting(settings)
+  let normalized = normalizeWorkspaceDirSetting(settings)
+  if (typeof normalized.workspaceDir === 'string') {
+    const legacyDefault = getLegacyOrcaDefaultWorkspaceDir(homedir())
+    if (
+      normalizeRuntimePathForComparison(normalized.workspaceDir) ===
+      normalizeRuntimePathForComparison(legacyDefault)
+    ) {
+      normalized = {
+        ...normalized,
+        workspaceDir: getDefaultWorkspaceDir(homedir())
+      }
+    }
+  }
   if (normalized.workspaceDir === settings.workspaceDir) {
     return normalized
   }

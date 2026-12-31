@@ -32,7 +32,7 @@ export function DeleteWorktreeWarnings({
           <DialogWarning>
             {t(
               'components.workspace.delete.archiveHookOnlyInCheckout',
-              "The archive script won't run: it's in the checkout's orca.yaml, but the project root has no orca.yaml. To run it, save the same command in Project Settings › Hooks first."
+              "The archive script won't run: it's in the checkout's sevmind.yaml, but the project root has no sevmind.yaml. To run it, save the same command in Project Settings › Hooks first."
             )}
           </DialogWarning>
         </div>

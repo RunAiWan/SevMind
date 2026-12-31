@@ -303,7 +303,7 @@ function errorMessage(error) {
 }
 
 // src/shared/plugins/declarative/runtime/declarative-error-location.ts
-var ORCA_RESERVED_PATH_PREFIX = "/__orca/";
+var ORCA_RESERVED_PATH_PREFIX = "/__sevmind/";
 var STACK_FRAME_URL = /([a-z][a-z0-9+.-]*:\/\/[^\s()]+):(\d+):(\d+)\)?\s*$/i;
 var LOCATED_MESSAGE = /^[^\n:]+\.[a-z]+:\d+:\d+: /i;
 function pageBase() {
@@ -767,7 +767,7 @@ function evaluateOrcaTree(component, editsSeen = /* @__PURE__ */ new Map()) {
     } else if (typeof type === "string") {
       out.push(hostNode(type, props, key, parentPath, depth));
     } else {
-      throw new TypeError('invalid element type; import components from "orca"');
+      throw new TypeError('invalid element type; import components from "sevmind"');
     }
   }
   const root = [];
@@ -1500,7 +1500,7 @@ function isOrcaBridge(value) {
 }
 function globalBridge() {
   const scope = globalThis;
-  const candidate = "orca" in scope ? scope.orca : void 0;
+  const candidate = "sevmind" in scope ? scope.sevmind : scope.orca;
   return isOrcaBridge(candidate) ? candidate : null;
 }
 function documentColorScheme() {

@@ -7,7 +7,7 @@ export type OrcaInstallIdentity = {
   installKind: OrcaUninstallInstallKind
   appPath: string | null
   removeAppCommand: string | null
-  /** Another Orca build that runs the same ~/.orca hook scripts. */
+  /** Another Orca build that runs the same ~/.sevmind hook scripts. */
   otherOrcaBuildName: string | null
 }
 

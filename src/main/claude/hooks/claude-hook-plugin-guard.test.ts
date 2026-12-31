@@ -84,13 +84,13 @@ describe("the plugin's copy of Orca's Claude hook", () => {
     const plugin = { CLAUDE_PLUGIN_ROOT: PLUGIN_ROOT }
     expect(await postsFor(plugin)).toBe(1)
 
-    const folder = 'C:\\Users\\u\\.orca\\agent-hooks'
+    const folder = 'C:\\Users\\u\\.sevmind\\agent-hooks'
     for (const command of [
-      getRemoteManagedEventCommand('Stop', '/home/u/.orca/agent-hooks/claude-hook.sh'),
+      getRemoteManagedEventCommand('Stop', '/home/u/.sevmind/agent-hooks/claude-hook.sh'),
       `${folder}\\claude-hook.cmd`,
       `${folder}\\claude-hook.cmd`.replaceAll('\\', '/'),
       `${folder}\\orca-agent-hook.exe`,
-      getWindowsManagedLifecycleHook('C:\\Zoë & Co\\.orca\\agent-hooks\\claude-hook.cmd').command
+      getWindowsManagedLifecycleHook('C:\\Zoë & Co\\.sevmind\\agent-hooks\\claude-hook.cmd').command
     ]) {
       writeFileSync(file, settings(command))
       expect(await postsFor(plugin), command).toBe(0)

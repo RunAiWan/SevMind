@@ -57,7 +57,7 @@ async function configuredDirectories(repoPath: string, purpose: ConfigPurpose | 
       : readSharedDirectoryConfig(repoPath))
     if (purpose === 'stage' && config.unreadable) {
       throw new Error(
-        'Could not read shared directories from orca.yaml. Check the file or stage paths individually.'
+        'Could not read shared directories from sevmind.yaml. Check the file or stage paths individually.'
       )
     }
     const current = config.hooks?.worktree?.sharedDirectories ?? []

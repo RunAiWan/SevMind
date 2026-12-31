@@ -10,7 +10,8 @@ export const GOOGLE_READ_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['gmail', 'search'],
     summary: 'Find mail threads with Gmail search',
-    usage: 'orca gmail search <query> [--limit <n>] [--page <token>] [--account <email>] [--json]',
+    usage:
+      'sevmind gmail search <query> [--limit <n>] [--page <token>] [--account <email>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'query', 'limit', 'page', 'account'],
     positionalArgs: ['query'],
     notes: [
@@ -21,35 +22,35 @@ export const GOOGLE_READ_COMMAND_SPECS: CommandSpec[] = [
       CONTENT
     ],
     examples: [
-      'orca gmail search "from:sam newer_than:7d"',
-      'orca gmail search "is:unread in:inbox"'
+      'sevmind gmail search "from:sam newer_than:7d"',
+      'sevmind gmail search "is:unread in:inbox"'
     ]
   },
   {
     path: ['gmail', 'read'],
     summary: 'Read a mail thread or message as text, or save an attachment',
     usage:
-      'orca gmail read <gmail:thread:…|gmail:msg:…|Gmail link> [--offset <n>] [--account <email>] [--json]  |  orca gmail read --download <gmail:att:…> [--out <path>]',
+      'sevmind gmail read <gmail:thread:…|gmail:msg:…|Gmail link> [--offset <n>] [--account <email>] [--json]  |  sevmind gmail read --download <gmail:att:…> [--out <path>]',
     allowedFlags: [...GLOBAL_FLAGS, 'ref', 'offset', 'download', 'out', 'account'],
     positionalArgs: ['ref'],
     notes: [
       AS_OWNER,
       "A Gmail link with /u/N/ (the browser's account slot) needs --account when more than one Google account is connected.",
-      'A draft is marked as one, with the gmail:draft:… ref that `orca gmail draft --draft` revises.',
+      'A draft is marked as one, with the gmail:draft:… ref that `sevmind gmail draft --draft` revises.',
       'A long thread comes in pages of about 16,000 characters; the last line gives the --offset for the next.',
       'Each message lists its attachments as gmail:att:… refs; --download saves one (up to 25 MB) to --out, or under its own name here (numbered when taken); open the path it prints.',
       CONTENT
     ],
     examples: [
-      'orca gmail read gmail:thread:18c2f0a1b2c3d4e5',
-      'orca gmail read --download gmail:att:18c2f0a1b2c3d4e5:2'
+      'sevmind gmail read gmail:thread:18c2f0a1b2c3d4e5',
+      'sevmind gmail read --download gmail:att:18c2f0a1b2c3d4e5:2'
     ]
   },
   {
     path: ['calendar', 'list'],
     summary: 'List calendar events (today and tomorrow by default), or your calendars',
     usage:
-      'orca calendar list [--from <day|time>] [--to <day|time>] [--calendar <id|name>] [--page <token>] [--account <email>] [--json]  |  orca calendar list --calendars',
+      'sevmind calendar list [--from <day|time>] [--to <day|time>] [--calendar <id|name>] [--page <token>] [--account <email>] [--json]  |  sevmind calendar list --calendars',
     allowedFlags: [...GLOBAL_FLAGS, 'from', 'to', 'calendar', 'calendars', 'page', 'account'],
     booleanFlags: ['calendars'],
     notes: [
@@ -60,9 +61,9 @@ export const GOOGLE_READ_COMMAND_SPECS: CommandSpec[] = [
       CONTENT
     ],
     examples: [
-      'orca calendar list',
-      'orca calendar list --from 2026-11-09 --to 2026-11-13',
-      'orca calendar list --calendars'
+      'sevmind calendar list',
+      'sevmind calendar list --from 2026-11-09 --to 2026-11-13',
+      'sevmind calendar list --calendars'
     ]
   },
   {
@@ -70,23 +71,23 @@ export const GOOGLE_READ_COMMAND_SPECS: CommandSpec[] = [
     aliases: [['calendar', 'show']],
     summary: 'Show one calendar event in full: people and replies, description, Meet link',
     usage:
-      'orca calendar get <calendar:…:event:…> [--calendar <id|name>] [--account <email>] [--json]',
+      'sevmind calendar get <calendar:…:event:…> [--calendar <id|name>] [--account <email>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'ref', 'calendar', 'account'],
     positionalArgs: ['ref'],
     notes: [AS_OWNER, CONTENT],
-    examples: ['orca calendar get calendar:primary:event:7a1b2c3d4e']
+    examples: ['sevmind calendar get calendar:primary:event:7a1b2c3d4e']
   },
   {
     path: ['contacts', 'find'],
     summary: 'Look a person’s email up by name',
     rootHelp: { section: 'Bots', order: 2 },
-    usage: 'orca contacts find <name> [--account <email>] [--json]',
+    usage: 'sevmind contacts find <name> [--account <email>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'query', 'account'],
     positionalArgs: ['query'],
     notes: [
       AS_OWNER,
       'Searches the account’s contacts, people it has emailed, and the company directory, and prints their emails. Several matches: ask which one rather than picking.'
     ],
-    examples: ['orca contacts find "Sam Lee"']
+    examples: ['sevmind contacts find "Sam Lee"']
   }
 ]

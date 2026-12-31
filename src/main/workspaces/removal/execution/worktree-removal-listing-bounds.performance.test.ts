@@ -186,7 +186,7 @@ describe.skipIf(process.platform === 'win32')('worktree removal listing bounds',
     const context = createContext(repo, createMainWindow())
     const nestedChild = join(targetWorktree, 'child')
     const uncommittedFile = join(nestedChild, 'uncommitted.txt')
-    await writeFile(join(repoPath, 'orca.yaml'), 'scripts:\n  archive: echo archive\n')
+    await writeFile(join(repoPath, 'sevmind.yaml'), 'scripts:\n  archive: echo archive\n')
     hookState.onRun = async () => {
       await git(['worktree', 'move', siblingWorktree, nestedChild], repoPath)
       await writeFile(uncommittedFile, 'unsaved data\n')

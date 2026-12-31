@@ -61,7 +61,7 @@ const STANDALONE_COMMON_FILES: readonly string[] = [
   'resources/plugins/declarative/orca-components-data.d.ts',
   'resources/plugins/declarative/orca-components-layout.d.ts',
   'resources/plugins/declarative/orca-components.d.ts',
-  'resources/plugins/declarative/orca-runtime.mjs',
+  'resources/plugins/declarative/sevmind-runtime.mjs',
   'resources/plugins/declarative/orca-test-hooks.mjs',
   'resources/plugins/declarative/orca-test-register.mjs',
   'resources/plugins/declarative/orca-testing.mjs',

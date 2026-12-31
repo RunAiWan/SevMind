@@ -10,18 +10,18 @@ export const VM_COMMAND_SPECS: CommandSpec[] = [
       summary: 'Validate a per-workspace environment recipe'
     },
     usage:
-      'orca vm recipe doctor <recipe-id> [--repo-path <path>] [--provision|--connect] [--json]',
+      'sevmind vm recipe doctor <recipe-id> [--repo-path <path>] [--provision|--connect] [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS, 'recipe-id', 'repo-path', 'provision', 'connect'],
     positionalArgs: ['recipe-id'],
     notes: [
-      'Reads environmentRecipes from orca.yaml in the repo path, validates the selected recipe, and reports agent-friendly checks.',
+      'Reads environmentRecipes from sevmind.yaml in the repo path, validates the selected recipe, and reports agent-friendly checks.',
       'This default mode is non-destructive and does not run the recipe command.',
       'Use --provision or --connect to run the recipe, validate its result, and run cleanup when configured.'
     ],
     examples: [
-      'orca vm recipe doctor cloud-sandbox',
-      'orca vm recipe doctor cloud-sandbox --repo-path /path/to/repo --json',
-      'orca vm recipe doctor cloud-sandbox --provision --json'
+      'sevmind vm recipe doctor cloud-sandbox',
+      'sevmind vm recipe doctor cloud-sandbox --repo-path /path/to/repo --json',
+      'sevmind vm recipe doctor cloud-sandbox --provision --json'
     ]
   }
 ]

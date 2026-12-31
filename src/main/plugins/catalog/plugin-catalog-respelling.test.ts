@@ -162,14 +162,14 @@ describe('plugin catalog re-registered under another URL spelling', () => {
     const nextCommit = 'c'.repeat(40)
     vi.mocked(checkoutPluginGitSource).mockImplementation(async ({ destination }) => {
       await writeFile(
-        join(destination, 'orca-plugin.json'),
+        join(destination, 'sevmind-plugin.json'),
         JSON.stringify({
           manifestVersion: 1,
           id: 'demo',
           publisher: 'acme',
           name: 'Demo',
           version: '1.0.0',
-          engines: { orca: '>=1.0.0' },
+          engines: { sevmind: '>=1.0.0' },
           pluginApi: 1,
           contributes: { panels: [], commands: [], events: [] },
           capabilities: []
@@ -249,14 +249,14 @@ describe('plugin catalog re-registered under another URL spelling', () => {
     // 3. Same catalog, moved plugin repo, checkout matches and succeeds: consent is revoked before publish.
     vi.mocked(checkoutPluginGitSource).mockImplementation(async ({ destination }) => {
       await writeFile(
-        join(destination, 'orca-plugin.json'),
+        join(destination, 'sevmind-plugin.json'),
         JSON.stringify({
           manifestVersion: 1,
           id: 'demo',
           publisher: 'acme',
           name: 'Demo',
           version: '1.0.1',
-          engines: { orca: '>=1.0.0' },
+          engines: { sevmind: '>=1.0.0' },
           pluginApi: 1,
           contributes: { panels: [], commands: [], events: [] },
           capabilities: []
@@ -288,16 +288,16 @@ describe('plugin catalog re-registered under another URL spelling', () => {
       version: '2.0.0',
       execution: 'data',
       license: 'MIT',
-      engines: { orca: '>=1.0.0' },
+      engines: { sevmind: '>=1.0.0' },
       capabilities: [],
       contributes: {}
     })
     vi.mocked(checkoutPluginGitSource).mockImplementation(async ({ destination, ref }) => {
-      await writeFile(join(destination, 'orca-plugin.json'), manifest)
+      await writeFile(join(destination, 'sevmind-plugin.json'), manifest)
       return ref
     })
     const tree = await mkdtemp(join(root, 'tree-'))
-    await writeFile(join(tree, 'orca-plugin.json'), manifest)
+    await writeFile(join(tree, 'sevmind-plugin.json'), manifest)
     const hashed = await hashPluginTree(tree)
     if (!hashed.ok) {
       throw new Error(hashed.error)

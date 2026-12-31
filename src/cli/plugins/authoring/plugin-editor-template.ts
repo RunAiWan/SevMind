@@ -20,7 +20,7 @@ const text = document.createElement('textarea')
 text.spellcheck = false
 text.style.cssText =
   'box-sizing:border-box;width:100%;height:100vh;margin:0;padding:12px;border:0;resize:none;' +
-  'font:13px ui-monospace,monospace;color:var(--orca-foreground);background:var(--orca-background)'
+  'font:13px ui-monospace,monospace;color:var(--sevmind-foreground);background:var(--sevmind-background)'
 document.body.style.margin = '0'
 document.body.append(text)
 
@@ -55,7 +55,7 @@ export function start() {
 }
 `
 
-const SYNC_TEST_TS = `import { assert, mockEditorHost, test } from 'orca/testing'
+const SYNC_TEST_TS = `import { assert, mockEditorHost, test } from 'sevmind/testing'
 import { start } from './sync'
 
 test('merges an outside write that lands while an edit waits', async () => {
@@ -76,7 +76,7 @@ export function editor(input: PluginTemplateInput): PluginTemplate {
     description:
       'Custom editor in TypeScript on the document session, with a Node test (needs --approve to load)',
     files: {
-      'orca-plugin.json': manifest(
+      'sevmind-plugin.json': manifest(
         input,
         `Edits ${extension} files.`,
         {

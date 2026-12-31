@@ -14,7 +14,7 @@ export type RepositoryControls = {
   repositoryIssueCommand: LazyRuntimeRepositoryIssueCommand
 }
 
-/** Wires a repository's hosted reviews, orca.yaml hooks and issue command. */
+/** Wires a repository's hosted reviews, sevmind.yaml hooks and issue command. */
 export function createRepositoryControls(
   { host, catalog, workspaces }: Pick<RuntimeCommandsDeps, 'host' | 'catalog' | 'workspaces'>,
   getPRCache: () => HostPRCache | null

@@ -213,7 +213,7 @@ export const ORCAD_PLUGIN_AUTHORING_ARTIFACTS = [
   'declarative/orca-components.d.ts',
   'declarative/orca-components-layout.d.ts',
   'declarative/orca-components-data.d.ts',
-  'declarative/orca-runtime.mjs',
+  'declarative/sevmind-runtime.mjs',
   'declarative/orca-testing.mjs',
   'declarative/orca-test-hooks.mjs',
   'declarative/orca-test-register.mjs',

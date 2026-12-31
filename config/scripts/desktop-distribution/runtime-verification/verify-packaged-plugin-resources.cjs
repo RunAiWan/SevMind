@@ -95,7 +95,7 @@ function verifyPackagedPluginResources(resourcesDir) {
     if (!fromRoot || fromRoot === '..' || fromRoot.startsWith(`..${sep}`) || isAbsolute(fromRoot)) {
       throw new Error('[verify-packaged-plugin-resources] bundled plugin path escapes launch root')
     }
-    const manifest = readJsonFile(join(pluginRoot, 'orca-plugin.json'), 'plugin manifest')
+    const manifest = readJsonFile(join(pluginRoot, 'sevmind-plugin.json'), 'plugin manifest')
     if (`${manifest.publisher}.${manifest.id}` !== entry.pluginKey) {
       throw new Error(
         `[verify-packaged-plugin-resources] manifest identity does not match ${entry.pluginKey}`

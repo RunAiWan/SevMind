@@ -19,7 +19,7 @@ export function testPluginManifest(manifestFields: TestManifestFields): PluginMa
     publisher: 'samples',
     name: manifestFields.id,
     version: '1.0.0',
-    engines: { orca: '>=1.0.0' },
+    engines: { sevmind: '>=1.0.0' },
     pluginApi: 1,
     capabilities: [],
     ...manifestFields
@@ -37,7 +37,7 @@ export async function installTestPlugin(
   const pluginDir = join(userDataPath, 'plugins', pluginKey)
   await mkdir(pluginDir, { recursive: true })
   const stagingDir = await mkdtemp(join(pluginDir, 'staging-'))
-  await writeFile(join(stagingDir, 'orca-plugin.json'), JSON.stringify(manifest))
+  await writeFile(join(stagingDir, 'sevmind-plugin.json'), JSON.stringify(manifest))
   for (const [name, content] of Object.entries(files)) {
     await writeFile(join(stagingDir, name), content)
   }

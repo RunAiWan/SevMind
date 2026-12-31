@@ -16,7 +16,7 @@ export type RuntimeClientUiHost = {
   getWindowId(): number | null
 }
 
-/** The saved UI state clients read and change, including which orca.yaml hooks a person trusts. */
+/** The saved UI state clients read and change, including which sevmind.yaml hooks a person trusts. */
 export class RuntimeClientUi {
   constructor(private readonly host: RuntimeClientUiHost) {}
 

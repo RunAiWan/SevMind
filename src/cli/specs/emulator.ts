@@ -9,13 +9,13 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
     path: ['emulator', 'list'],
     summary: "List the worktree's attached emulator sessions (iOS and Android)",
     rootHelp: { section: 'Mobile Emulator (iOS Simulator / Android)' },
-    usage: 'orca emulator list [--worktree <selector>] [--json]',
+    usage: 'sevmind emulator list [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'worktree']
   },
   {
     path: ['emulator', 'devices'],
     summary: 'List all emulator devices/AVDs across iOS and Android',
-    usage: 'orca emulator devices [--worktree <selector>] [--json]',
+    usage: 'sevmind emulator devices [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'worktree']
   },
   {
@@ -27,7 +27,7 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
       summary: 'Attach/start helper and make active for the worktree'
     },
     usage:
-      'orca emulator attach [device] [--gpu <avd|auto|host>] [--worktree <selector>] [--focus] [--split [--direction horizontal|vertical] [--terminal <handle>]] [--json]',
+      'sevmind emulator attach [device] [--gpu <avd|auto|host>] [--worktree <selector>] [--focus] [--split [--direction horizontal|vertical] [--terminal <handle>]] [--json]',
     allowedFlags: [
       ...GLOBAL_FLAGS,
       'worktree',
@@ -51,7 +51,7 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
     summary: 'Tap an element by its label, or at normalized 0..1 coords',
     rootHelp: { section: 'Mobile Emulator (iOS Simulator / Android)', args: '<x> <y>' },
     usage:
-      'orca emulator tap <x> <y> [--device <id>] [--worktree <selector>] [--json]\n       orca emulator tap --label <text> [--device <id>] [--worktree <selector>] [--json]',
+      'sevmind emulator tap <x> <y> [--device <id>] [--worktree <selector>] [--json]\n       sevmind emulator tap --label <text> [--device <id>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'device', 'emulator', 'worktree', 'x', 'y', 'label'],
     positionalArgs: ['x', 'y']
   },
@@ -64,7 +64,7 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
       summary: 'Wait until a label is on screen (--gone: until it is not)'
     },
     usage:
-      'orca emulator wait --label <text> [--gone] [--timeout-ms <ms>] [--device <id>] [--worktree <selector>] [--json]',
+      'sevmind emulator wait --label <text> [--gone] [--timeout-ms <ms>] [--device <id>] [--worktree <selector>] [--json]',
     allowedFlags: [
       ...GLOBAL_FLAGS,
       'device',
@@ -81,30 +81,32 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
     summary: 'Type any text (Android without a stream: US ASCII)',
     rootHelp: { section: 'Mobile Emulator (iOS Simulator / Android)', args: '<text>' },
     usage:
-      'orca emulator type (<text> [--device <id>] | --text-stdin --device <udid|serial>) [--worktree <selector>] [--json]',
+      'sevmind emulator type (<text> [--device <id>] | --text-stdin --device <udid|serial>) [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'text', 'text-stdin', 'device', 'emulator', 'worktree'],
     positionalArgs: ['text'],
     notes: [
-      "Use --text-stdin for a password. Orca keeps the text out of process arguments, Orca's own output and logs, and the clipboard. Screenshots, `orca emulator ax` and live viewers still show whatever the field shows.",
+      "Use --text-stdin for a password. SevMind keeps the text out of process arguments, SevMind's own output and logs, and the clipboard. Screenshots, `sevmind emulator ax` and live viewers still show whatever the field shows.",
       '--text-stdin needs the exact UDID or serial of a running device, takes US keyboard text only, and on Android needs a live stream. One trailing newline is dropped.',
-      'Success means the keys were sent, not that a field took them. Check with `orca emulator ax`.'
+      'Success means the keys were sent, not that a field took them. Check with `sevmind emulator ax`.'
     ],
-    examples: ['pass show test-app/login | orca emulator type --text-stdin --device <udid> --json']
+    examples: [
+      'pass show test-app/login | sevmind emulator type --text-stdin --device <udid> --json'
+    ]
   },
   {
     path: ['emulator', 'key'],
     summary: 'Press a keyboard key (Backspace, Enter, Tab, Escape, Delete, arrows)',
     rootHelp: { section: 'Mobile Emulator (iOS Simulator / Android)', args: '<key>' },
-    usage: 'orca emulator key <key> [--device <id>] [--worktree <selector>] [--json]',
+    usage: 'sevmind emulator key <key> [--device <id>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'key', 'device', 'emulator', 'worktree'],
     positionalArgs: ['key'],
     notes: [
       'Supported keys: Backspace, Delete, Enter, Tab, Escape, Space, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Home, End, PageUp, PageDown (case-insensitive; aliases include Return, Esc, Del, Up, Down, Left, Right).',
       'iOS sends a hardware keyboard event over the active stream, so it needs an attached session.',
       'Android sends the key over the live stream when attached, or with adb shell input keyevent.',
-      'Success means the key was sent, not that the app acted on it. Check with `orca emulator ax`.'
+      'Success means the key was sent, not that the app acted on it. Check with `sevmind emulator ax`.'
     ],
-    examples: ['orca emulator key Backspace --json']
+    examples: ['sevmind emulator key Backspace --json']
   },
   {
     path: ['emulator', 'gesture'],
@@ -114,24 +116,24 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
       args: '<json>',
       summary: 'Send begin/move/end touch points'
     },
-    usage: "orca emulator gesture '<json>' [--device <id>] [--worktree <selector>] [--json]",
+    usage: "sevmind emulator gesture '<json>' [--device <id>] [--worktree <selector>] [--json]",
     allowedFlags: [...GLOBAL_FLAGS, 'points', 'device', 'emulator', 'worktree'],
     positionalArgs: ['points'],
     notes: [
       '<json> is an array of 2 to 64 touch points, or {"points":[...]}; one point alone is rejected.',
       'Each point is {"type":"begin"|"move"|"end","x":<0..1>,"y":<0..1>}, top-left origin.',
-      'Send begin, then any move points, then end. Orca paces the points; there is no delay field.',
+      'Send begin, then any move points, then end. SevMind paces the points; there is no delay field.',
       'iOS only: an optional integer "edge" marks a system edge gesture (0 none, 1 left, 2 top, 3 bottom, 4 right).'
     ],
     examples: [
-      'orca emulator gesture \'[{"type":"begin","x":0.5,"y":0.8},{"type":"move","x":0.5,"y":0.4},{"type":"end","x":0.5,"y":0.2}]\' --json'
+      'sevmind emulator gesture \'[{"type":"begin","x":0.5,"y":0.8},{"type":"move","x":0.5,"y":0.4},{"type":"end","x":0.5,"y":0.2}]\' --json'
     ]
   },
   {
     path: ['emulator', 'button'],
     summary: 'Hardware button (home, side_button, etc.)',
     rootHelp: { section: 'Mobile Emulator (iOS Simulator / Android)', args: '<name>' },
-    usage: 'orca emulator button <name> [--device <id>] [--worktree <selector>] [--json]',
+    usage: 'sevmind emulator button <name> [--device <id>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'device', 'emulator', 'worktree', 'name'],
     positionalArgs: ['name']
   },
@@ -143,7 +145,7 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
       args: '<o>',
       summary: 'Rotate device (portrait|landscape_left|...)'
     },
-    usage: 'orca emulator rotate <orientation> [--device <id>] [--worktree <selector>] [--json]',
+    usage: 'sevmind emulator rotate <orientation> [--device <id>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'device', 'emulator', 'worktree', 'orientation'],
     positionalArgs: ['orientation']
   },
@@ -151,20 +153,20 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
     path: ['emulator', 'shake'],
     summary: 'Shake the device (iOS simulators and Android emulators)',
     rootHelp: { section: 'Mobile Emulator (iOS Simulator / Android)', summary: 'Shake the device' },
-    usage: 'orca emulator shake [--device <id>] [--worktree <selector>] [--json]',
+    usage: 'sevmind emulator shake [--device <id>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'device', 'emulator', 'worktree']
   },
   {
     path: ['emulator', 'open-url'],
     summary: 'Open a web link or deep link on the device',
     rootHelp: { section: 'Mobile Emulator (iOS Simulator / Android)', args: '<url>' },
-    usage: 'orca emulator open-url <url> [--device <id>] [--worktree <selector>] [--json]',
+    usage: 'sevmind emulator open-url <url> [--device <id>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'url', 'device', 'emulator', 'worktree'],
     positionalArgs: ['url'],
     notes: [
       'Quote the URL in your shell. Fails with `emulator_url_unhandled` when no app on the device opens it.'
     ],
-    examples: ["orca emulator open-url 'myapp://orders/42?tab=items' --json"]
+    examples: ["sevmind emulator open-url 'myapp://orders/42?tab=items' --json"]
   },
   {
     path: ['emulator', 'screenshot'],
@@ -174,7 +176,7 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
       summary: 'Save a PNG of the device screen and print its path'
     },
     usage:
-      'orca emulator screenshot [--out <path>] [--device <id>] [--worktree <selector>] [--json]',
+      'sevmind emulator screenshot [--out <path>] [--device <id>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'out', 'device', 'emulator', 'worktree'],
     notes: [
       'The file is saved on the computer running this command, also when the device is on a paired server.',
@@ -184,13 +186,13 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['emulator', 'exec'],
     summary:
-      'Raw passthrough (e.g. orca emulator exec --command "tap 0.5 0.7" or "ca-debug blended on")',
+      'Raw passthrough (e.g. sevmind emulator exec --command "tap 0.5 0.7" or "ca-debug blended on")',
     rootHelp: {
       section: 'Mobile Emulator (iOS Simulator / Android)',
       args: '--command',
       summary: 'Raw serve-sim subcommand passthrough (no "serve-sim" prefix)'
     },
-    usage: 'orca emulator exec --command <cmd> [--device <id>] [--worktree <selector>] [--json]',
+    usage: 'sevmind emulator exec --command <cmd> [--device <id>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'command', 'device', 'emulator', 'worktree']
   },
   {
@@ -198,7 +200,7 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
     destructive: true,
     summary: 'Stop helper for device',
     rootHelp: { section: 'Mobile Emulator (iOS Simulator / Android)' },
-    usage: 'orca emulator kill [--device <id>] [--worktree <selector>] [--close-tab] [--json]',
+    usage: 'sevmind emulator kill [--device <id>] [--worktree <selector>] [--close-tab] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'device', 'emulator', 'worktree', 'close-tab'],
     booleanFlags: ['close-tab'],
     notes: [CLOSE_TAB_NOTE]
@@ -208,7 +210,7 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
     destructive: true,
     summary: 'Stop helper and shut down the simulator device',
     usage:
-      'orca emulator shutdown [--device <id>] [--emulator <id>] [--worktree <selector>] [--close-tab] [--json]',
+      'sevmind emulator shutdown [--device <id>] [--emulator <id>] [--worktree <selector>] [--close-tab] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'device', 'emulator', 'worktree', 'close-tab'],
     booleanFlags: ['close-tab'],
     notes: [CLOSE_TAB_NOTE]
@@ -220,7 +222,7 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
       section: 'Mobile Emulator (iOS Simulator / Android)',
       summary: 'List open emulator tabs'
     },
-    usage: 'orca emulator tabs [--worktree <selector>|all] [--json]',
+    usage: 'sevmind emulator tabs [--worktree <selector>|all] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'worktree']
   },
   {
@@ -231,26 +233,27 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
       section: 'Mobile Emulator (iOS Simulator / Android)',
       summary: 'Close the emulator tab'
     },
-    usage: 'orca emulator close-tab [<tabId>] [--worktree <selector>] [--json]',
+    usage: 'sevmind emulator close-tab [<tabId>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'tab', 'worktree'],
     valueFlags: ['tab'],
     positionalArgs: ['tab'],
     notes: [
-      'Works like closing the tab in Orca: unless someone else still watches the session, it ends and a device Orca booted shuts down.',
+      'Works like closing the tab in SevMind: unless someone else still watches the session, it ends and a device SevMind booted shuts down.',
       'If any of the tabs is pinned, nothing is closed (tab_pinned).'
     ]
   },
   {
     path: ['emulator', 'install'],
     summary: 'Install an app onto the target device (Android .apk, iOS simulator .app)',
-    usage: 'orca emulator install <path> [--reinstall] [--device <id>] [--json]',
+    usage: 'sevmind emulator install <path> [--reinstall] [--device <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'device', 'emulator', 'worktree', 'path', 'reinstall'],
     positionalArgs: ['path']
   },
   {
     path: ['emulator', 'launch'],
     summary: 'Launch an app by Android package (and optional activity) or iOS bundle id',
-    usage: 'orca emulator launch <package|bundleId> [--activity <name>] [--device <id>] [--json]',
+    usage:
+      'sevmind emulator launch <package|bundleId> [--activity <name>] [--device <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'device', 'emulator', 'worktree', 'package', 'activity'],
     positionalArgs: ['package']
   },
@@ -258,7 +261,7 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
     path: ['emulator', 'permissions'],
     summary: 'Grant/revoke an Android runtime permission, or reset all runtime grants',
     usage:
-      'orca emulator permissions <grant|revoke> <package> <permission> [--device <id>] [--json]\n       orca emulator permissions reset [--device <id>] [--json]',
+      'sevmind emulator permissions <grant|revoke> <package> <permission> [--device <id>] [--json]\n       sevmind emulator permissions reset [--device <id>] [--json]',
     allowedFlags: [
       ...GLOBAL_FLAGS,
       'device',
@@ -273,13 +276,13 @@ export const EMULATOR_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['emulator', 'ax'],
     summary: 'Dump the accessibility tree with 0..1 frames (Android uiautomator; iOS serve-sim AX)',
-    usage: 'orca emulator ax [--device <id>] [--worktree <selector>] [--json]',
+    usage: 'sevmind emulator ax [--device <id>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'device', 'emulator', 'worktree']
   },
   {
     path: ['emulator', 'logcat'],
     summary: 'Capture a one-shot logcat dump from the Android device',
-    usage: 'orca emulator logcat [--lines <n>] [--device <id>] [--worktree <selector>] [--json]',
+    usage: 'sevmind emulator logcat [--lines <n>] [--device <id>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'device', 'emulator', 'worktree', 'lines']
   }
 ]

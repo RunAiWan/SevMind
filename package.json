@@ -1,12 +1,13 @@
 {
   "name": "orca",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "SevMind — Multi-agent AI development workspace",
   "homepage": "https://github.com/RunAiWan/SevMind",
   "author": "RunAiWan",
   "bin": {
     "orca": "./out/cli/index.js",
-    "orca-dev": "./config/scripts/development/launch/orca-dev.mjs"
+    "orca-dev": "./config/scripts/development/launch/orca-dev.mjs",
+    "sevmind": "./out/cli/index.js"
   },
   "main": "./out/main/index.js",
   "imports": {
@@ -446,6 +447,7 @@
   },
   "packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3",
   "desktopName": "orca-ide.desktop",
+  "productName": "SevMind",
   "reactDoctor": {
     "ignore": {
       "overrides": [

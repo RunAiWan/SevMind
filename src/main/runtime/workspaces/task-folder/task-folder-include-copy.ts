@@ -12,12 +12,13 @@ import { realpathAcrossWslDriveMount } from '../../../wsl/filesystem/wsl-unc-dri
 export async function readWorktreeIncludeFromOrcaYaml(
   repoPath: string
 ): Promise<string[] | undefined> {
-  try {
-    const raw = await fs.readFile(path.join(repoPath, 'orca.yaml'), 'utf8')
-    return parseOrcaYaml(raw)?.worktree?.include
-  } catch {
-    return undefined
+  for (const filename of ['sevmind.yaml', 'orca.yaml']) {
+    try {
+      const raw = await fs.readFile(path.join(repoPath, filename), 'utf8')
+      return parseOrcaYaml(raw)?.worktree?.include
+    } catch {}
   }
+  return undefined
 }
 
 function isPathInsideRoot(rootDir: string, candidatePath: string): boolean {
@@ -110,7 +111,7 @@ export async function copyWorktreeIncludedFiles(
   return copied
 }
 
-/** Companion checkouts get the same `.worktreeinclude` copy as a regular workspace, plus the `orca.yaml` list. */
+/** Companion checkouts get the same `.worktreeinclude` copy as a regular workspace, plus the `sevmind.yaml` list. */
 export async function copyCompanionIncludedFiles(
   sourceRepoPath: string,
   checkoutPath: string

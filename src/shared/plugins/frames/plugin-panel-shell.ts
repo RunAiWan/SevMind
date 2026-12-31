@@ -30,9 +30,9 @@ export const PLUGIN_PANEL_CSP =
   "style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'"
 
 /** Renderer fills theme/tokens before mounting srcdoc; main cannot know the active presentation values. */
-export const PANEL_SHELL_TOKENS_PLACEHOLDER = '/*__ORCA_PANEL_TOKENS__*/'
-export const PANEL_SHELL_COLOR_SCHEME_PLACEHOLDER = '__ORCA_COLOR_SCHEME__'
-const PANEL_SHELL_TOKENS_STYLE_ID = 'orca-design-tokens'
+export const PANEL_SHELL_TOKENS_PLACEHOLDER = '/*__SEVMIND_PANEL_TOKENS__*/'
+export const PANEL_SHELL_COLOR_SCHEME_PLACEHOLDER = '__SEVMIND_COLOR_SCHEME__'
+const PANEL_SHELL_TOKENS_STYLE_ID = 'sevmind-design-tokens'
 
 export type PluginFrameSurface = 'panel' | 'editor'
 
@@ -40,7 +40,7 @@ export type PluginFrameSurface = 'panel' | 'editor'
  *  a declarative host page also gets Orca's boot script a way to post `ui.*` events. */
 type FrameTransport = 'parent' | 'guest' | 'declarative-guest'
 
-/** The frozen `window.orca` every frame gets before plugin code runs: the public frame API.
+/** The frozen `window.sevmind` every frame gets before plugin code runs: the public frame API.
  *  The envelope underneath is internal. `api` and `has` start from this host's table, so they work
  *  synchronously; `hello` confirms them and carries the theme. */
 function frameApiScript(surface: PluginFrameSurface, transport: FrameTransport): string {
@@ -55,7 +55,7 @@ function frameApiScript(surface: PluginFrameSurface, transport: FrameTransport):
     editor: EDITOR_METHODS,
     viewStateMaxChars: CUSTOM_EDITOR_VIEW_STATE_MAX_CHARS,
     // Iframes get no user-gesture API at all: Orca cannot verify their gestures. A components
-    // panel's hidden guest never has activation; its `orca` module routes these through the
+    // panel's hidden guest never has activation; its `sevmind` module routes these through the
     // press grant with host.call instead.
     user: transport === 'guest' ? PLUGIN_FRAME_USER_METHODS : null,
     tokensStyleId: PANEL_SHELL_TOKENS_STYLE_ID,
@@ -95,7 +95,7 @@ function frameApiScript(surface: PluginFrameSurface, transport: FrameTransport):
       if (event.source === parent) receive(event.data)
     })
   }
-  function post(message) { send(Object.assign({ orca: C.protocol }, message)) }
+  function post(message) { send(Object.assign({ sevmind: C.protocol }, message)) }
   function failure(error) {
     var e = new Error(String(error && error.message || 'host call failed'))
     e.code = C.codes.indexOf(error && error.code) >= 0 ? error.code : 'action_failed'
@@ -110,7 +110,7 @@ function frameApiScript(surface: PluginFrameSurface, transport: FrameTransport):
     }) : []
   }
   function on(name, fn) {
-    if (typeof fn !== 'function') throw new TypeError('orca.on needs a handler')
+    if (typeof fn !== 'function') throw new TypeError('sevmind.on needs a handler')
     var set = listeners.get(name) || new Set()
     listeners.set(name, set)
     var entry = function (payload) { return fn(payload) }
@@ -164,7 +164,7 @@ function frameApiScript(surface: PluginFrameSurface, transport: FrameTransport):
     emit('theme', { colorScheme: theme.colorScheme })
   }
   function receive(m) {
-    if (!m || m.orca !== C.protocol) return
+    if (!m || m.sevmind !== C.protocol) return
     if (m.kind === 'res') {
       var settle = pending.get(m.id)
       if (settle) { pending.delete(m.id); settle(m) }
@@ -199,7 +199,7 @@ function frameApiScript(surface: PluginFrameSurface, transport: FrameTransport):
       })
     }
   }
-  var orca = {
+  var sevmind = {
     host: Object.freeze({
       call: call,
       has: function (method) { return methods.indexOf(method) >= 0 }
@@ -207,10 +207,10 @@ function frameApiScript(surface: PluginFrameSurface, transport: FrameTransport):
     on: on
   }
 ${PLUGIN_FRAME_FACADES_SCRIPT}  if (C.user) {
-    orca.shell = Object.freeze({
+    sevmind.shell = Object.freeze({
       openExternal: function (url) { return userCall(C.user.openExternal, { url: String(url) }) }
     })
-    orca.files = Object.freeze({
+    sevmind.files = Object.freeze({
       saveAs: function (options) {
         var o = options || {}
         var data = ArrayBuffer.isView(o.data)
@@ -225,8 +225,8 @@ ${PLUGIN_FRAME_FACADES_SCRIPT}  if (C.user) {
       }
     })
   }
-  Object.defineProperty(orca, 'api', { get: function () { return api }, enumerable: true })
-  Object.defineProperty(orca, 'locale', {
+  Object.defineProperty(sevmind, 'api', { get: function () { return api }, enumerable: true })
+  Object.defineProperty(sevmind, 'locale', {
     get: function () { return locale || navigator.language }, enumerable: true
   })
 ${PLUGIN_FRAME_DOCUMENT_SCRIPT}  if (C.surface === 'editor') {
@@ -238,7 +238,7 @@ ${PLUGIN_FRAME_DOCUMENT_SCRIPT}  if (C.surface === 'editor') {
       } })
     }, true)
   }
-  Object.defineProperty(window, 'orca', { value: Object.freeze(orca), writable: false, configurable: false })
+  Object.defineProperty(window, 'sevmind', { value: Object.freeze(sevmind), writable: false, configurable: false })
   if (C.declarativePost) {
     // One-shot for Orca's boot script, which deletes it before importing the plugin module.
     Object.defineProperty(window, C.declarativePost, { configurable: true, value: function (event, payload) {

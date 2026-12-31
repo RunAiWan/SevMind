@@ -8,7 +8,7 @@ import {
 import { isSecretUnavailableError } from './protected-secret-async-cache'
 
 export type SavedCredentialUnreadable =
-  /** Desktop safeStorage and orcad host keys cannot decrypt each other's files in ~/.orca. */
+  /** Desktop safeStorage and orcad host keys cannot decrypt each other's files in ~/.sevmind. */
   'sealed-elsewhere' | 'unreadable'
 
 export type SavedCredentialFile = {

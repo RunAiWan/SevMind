@@ -13,15 +13,15 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
   it('matches Codex POSIX and Windows hook commands and keeps real-home planning idempotent', () => {
     const matchesCodex = createManagedCommandMatcher('codex-hook.sh')
     const posixCommand = buildCodexHookCommand(
-      '/Users/dev/.orca/agent-hooks/codex-hook.sh',
+      '/Users/dev/.sevmind/agent-hooks/codex-hook.sh',
       'darwin'
     )
     const windowsBare = buildCodexHookCommand(
-      'C:\\Users\\dev\\.orca\\agent-hooks\\codex-hook.cmd',
+      'C:\\Users\\dev\\.sevmind\\agent-hooks\\codex-hook.cmd',
       'win32'
     )
     const windowsSpaced = buildCodexHookCommand(
-      'C:\\Users\\Jane & Doe\\.orca\\agent-hooks\\codex-hook.cmd',
+      'C:\\Users\\Jane & Doe\\.sevmind\\agent-hooks\\codex-hook.cmd',
       'win32',
       { SystemRoot: 'C:\\Windows' }
     )
@@ -77,27 +77,30 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
     const matchesCursor = createManagedCommandMatcher('cursor-hook.sh')
     const matchesCopilot = createManagedCommandMatcher('copilot-hook.sh')
 
-    const codexPosix = buildCodexHookCommand('/Users/dev/.orca/agent-hooks/codex-hook.sh', 'darwin')
+    const codexPosix = buildCodexHookCommand(
+      '/Users/dev/.sevmind/agent-hooks/codex-hook.sh',
+      'darwin'
+    )
     expect(matchesCodex(`${codexPosix}; echo user`)).toBe(false)
     expect(
       matchesCodex(
-        'if [ -n "${MY_USER_VAR-}" ] && [ -f "/Users/dev/.orca/agent-hooks/codex-hook.sh" ]; then /bin/sh "/Users/dev/.orca/agent-hooks/codex-hook.sh"; fi'
+        'if [ -n "${MY_USER_VAR-}" ] && [ -f "/Users/dev/.sevmind/agent-hooks/codex-hook.sh" ]; then /bin/sh "/Users/dev/.sevmind/agent-hooks/codex-hook.sh"; fi'
       )
     ).toBe(false)
     expect(
       matchesCodex(
-        'C:\\Windows\\System32\\cmd.exe --% /d /v:off /c @"C:/Users/dev/.orca/agent-hooks/codex-hook.cmd" & echo user'
+        'C:\\Windows\\System32\\cmd.exe --% /d /v:off /c @"C:/Users/dev/.sevmind/agent-hooks/codex-hook.cmd" & echo user'
       )
     ).toBe(false)
     expect(
       matchesCopilot(
-        'C:/Windows/System32/cmd.exe /d /c C:/Users/dev/.orca/agent-hooks/copilot-hook.cmd SessionStart & echo user'
+        'C:/Windows/System32/cmd.exe /d /c C:/Users/dev/.sevmind/agent-hooks/copilot-hook.cmd SessionStart & echo user'
       )
     ).toBe(false)
     expect(
       matchesCursor(
         `/bin/sh -c ${quoteStartupArg(
-          getCursorPosixManagedCommand('/Users/dev/.orca/agent-hooks/cursor-hook.sh', 'stop'),
+          getCursorPosixManagedCommand('/Users/dev/.sevmind/agent-hooks/cursor-hook.sh', 'stop'),
           'posix'
         )}; echo user`
       )

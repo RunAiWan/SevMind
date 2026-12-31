@@ -57,8 +57,8 @@ describe('plugin Git connection errors', () => {
   })
 
   it.each([
-    ['manifest', 'no orca-plugin.json found in /tmp/notes', 'No readable orca-plugin.json'],
-    ['invalid manifest', 'invalid manifest: id', 'orca-plugin.json is invalid'],
+    ['manifest', 'no sevmind-plugin.json found in /tmp/notes', 'No readable sevmind-plugin.json'],
+    ['invalid manifest', 'invalid manifest: id', 'sevmind-plugin.json is invalid'],
     ['version', 'plugin requires Orca 9.0.0', 'This plugin requires a different Orca version'],
     ['unsafe path', 'symlink escapes the plugin', 'The plugin contains an unsafe file path'],
     ['size', 'plugin repository exceeds the download size limit', "The plugin exceeds Orca's"],

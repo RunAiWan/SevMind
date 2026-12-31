@@ -87,7 +87,7 @@ async function startPluginChatThread(
     fail(
       requestId,
       'action_failed',
-      error instanceof Error ? error.message : 'Orca could not start a new chat.'
+      error instanceof Error ? error.message : 'SevMind could not start a new chat.'
     )
   )
   if (typeof started !== 'boolean') {

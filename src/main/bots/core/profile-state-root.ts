@@ -1,9 +1,13 @@
-// Shared profile state root: standard setups share `~/.orca`, isolated profiles stay under `<userData>`.
+// Shared profile state root: standard setups share `~/.sevmind`, isolated profiles stay under `<userData>`.
 import { homedir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { getAppEnvironment, hasAppEnvironment } from '#shared/app-lifecycle/app-environment'
 import { normalizeRuntimePathForComparison } from '#shared/file-access/cross-platform-path'
 import { getCanonicalUserDataPath } from '../../persistence/loading-store/user-data-path'
+import {
+  migrateLegacyUserDirectory,
+  SEVMIND_USER_DIR_NAME
+} from '../../credentials/orca-user-directory'
 
 export type ProfileStatePaths = {
   userData: string
@@ -12,7 +16,7 @@ export type ProfileStatePaths = {
   xdgDataHome?: string
 }
 
-// A shared-home SSH server's per-machine data root, `~/.orca-<machine key prefix>`.
+// A shared-home SSH server's per-machine data root, `~/.sevmind-<machine key prefix>`.
 const MACHINE_DATA_ROOT = /^\.orca-[a-f0-9]{8}$/u
 
 function defaultAppDataPath(home: string): string {
@@ -28,7 +32,9 @@ function defaultAppDataPath(home: string): string {
 function resolveProfileStatePaths(userDataPath?: string): ProfileStatePaths {
   const home = homedir()
   const hasEnv = hasAppEnvironment()
-  const userData = userDataPath ?? (hasEnv ? getCanonicalUserDataPath() : join(home, '.orca'))
+  migrateLegacyUserDirectory()
+  const userData =
+    userDataPath ?? (hasEnv ? getCanonicalUserDataPath() : join(home, SEVMIND_USER_DIR_NAME))
   const appData = hasEnv ? getAppEnvironment().getPath('appData') : defaultAppDataPath(home)
   return {
     userData,
@@ -38,7 +44,7 @@ function resolveProfileStatePaths(userDataPath?: string): ProfileStatePaths {
   }
 }
 
-/** `~/.orca` for every profile a real setup runs on (desktop, shared dev, orcad's defaults,
+/** `~/.sevmind` for every profile a real setup runs on (desktop, shared dev, orcad's defaults,
  *  shared-home servers), `<userData>` for any other data folder so isolated runs stay self-contained. */
 export function profileStateRoot(paths: ProfileStatePaths = resolveProfileStatePaths()): string {
   // Case-folded: app.setName can recase a default profile's path on case-insensitive disks.
@@ -47,6 +53,7 @@ export function profileStateRoot(paths: ProfileStatePaths = resolveProfileStateP
   const standardProfiles = [
     join(paths.appData, 'orca'),
     join(paths.appData, 'orca-dev'),
+    join(paths.home, SEVMIND_USER_DIR_NAME),
     join(paths.home, '.orca'),
     ...(paths.xdgDataHome ? [join(paths.xdgDataHome, 'Orca')] : [])
   ].map(comparable)
@@ -54,18 +61,18 @@ export function profileStateRoot(paths: ProfileStatePaths = resolveProfileStateP
     comparable(dirname(paths.userData)) === comparable(paths.home) &&
     MACHINE_DATA_ROOT.test(basename(userData))
   return standardProfiles.includes(userData) || machineDataRoot
-    ? join(paths.home, '.orca')
+    ? join(paths.home, SEVMIND_USER_DIR_NAME)
     : paths.userData
 }
 
-/** Connector state folder: `~/.orca/<connector>` on standard profiles, `<userData>/<connector>` otherwise. */
+/** Connector state folder: `~/.sevmind/<connector>` on standard profiles, `<userData>/<connector>` otherwise. */
 export function connectorStateFolder(
   connector: string,
   userDataPath?: string,
   paths?: Omit<ProfileStatePaths, 'userData'>
 ): string {
   const resolved = paths
-    ? { ...paths, userData: userDataPath ?? join(paths.home, '.orca') }
+    ? { ...paths, userData: userDataPath ?? join(paths.home, SEVMIND_USER_DIR_NAME) }
     : resolveProfileStatePaths(userDataPath)
   return join(profileStateRoot(resolved), connector)
 }

@@ -1,4 +1,4 @@
-/** Refuse WSL Add if a known paired server shares the distro orcad's public E2EE key; otherwise one install gets two desktop owners. Other desktops and data dirs outside ~/.orca are unobservable; deploy admission still guards them. */
+/** Refuse WSL Add if a known paired server shares the distro orcad's public E2EE key; otherwise one install gets two desktop owners. Other desktops and data dirs outside ~/.sevmind are unobservable; deploy admission still guards them. */
 import { errorMessage } from '#shared/errors/error-message'
 import { listEnvironments } from '#shared/remote-runtime/host-store/runtime-environment-store'
 import { E2EE_KEYPAIR_FILENAME } from '#shared/remote-runtime/host-store/runtime-e2ee-keypair-file'

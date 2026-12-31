@@ -1,5 +1,6 @@
 import { hasDeclarativePluginContributions } from '../../../shared/plugins/approval/plugin-consent-fingerprint'
 import {
+  LEGACY_PLUGIN_MANIFEST_FILENAME,
   PLUGIN_MANIFEST_FILENAME,
   type PluginManifest
 } from '../../../shared/plugins/manifest/plugin-manifest'
@@ -21,6 +22,7 @@ export function hashDeclarativePluginContent(
   }
   const bound = [
     PLUGIN_MANIFEST_FILENAME,
+    LEGACY_PLUGIN_MANIFEST_FILENAME,
     ...manifest.contributes.vmRecipes.map(({ path }) => path)
   ]
   return hashPluginTree(rootDir, {

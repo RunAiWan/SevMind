@@ -10,7 +10,7 @@ export type WorktreeAtRiskLocalFiles = {
   complete: boolean
   /** Tracked edits are among them or could not be ruled out: uncommitted work, not ignored files. */
   trackedEdits?: true
-  /** The checkout's orca.yaml names an Archive script its removal won't run; absent on older hosts. */
+  /** The checkout's sevmind.yaml names an Archive script its removal won't run; absent on older hosts. */
   archiveHookOnlyInCheckout?: true
 }
 

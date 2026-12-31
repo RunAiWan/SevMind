@@ -42,10 +42,10 @@ function buildLegacyPowerShellHook(scriptPath: string, response: string): string
 
 describe('Cursor Windows hook command routing', () => {
   it.each([
-    ['spaced', 'C:\\Users\\Jane Doe\\.orca\\agent-hooks\\cursor-hook.cmd', false],
-    ['metacharacter', 'C:\\Users\\a&b^c\\.orca\\agent-hooks\\cursor-hook.cmd', false],
-    ['unicode', 'C:\\Users\\Жанна\\.orca\\agent-hooks\\cursor-hook.cmd', true],
-    ['unc', '\\\\server\\share\\.orca\\agent-hooks\\cursor-hook.cmd', false]
+    ['spaced', 'C:\\Users\\Jane Doe\\.sevmind\\agent-hooks\\cursor-hook.cmd', false],
+    ['metacharacter', 'C:\\Users\\a&b^c\\.sevmind\\agent-hooks\\cursor-hook.cmd', false],
+    ['unicode', 'C:\\Users\\Жанна\\.sevmind\\agent-hooks\\cursor-hook.cmd', true],
+    ['unc', '\\\\server\\share\\.sevmind\\agent-hooks\\cursor-hook.cmd', false]
   ] as const)(
     'falls back to UTF-8 PowerShell with gate fallbackStdout for %s profiles',
     (_kind, core, expectProcessPolicy) => {
@@ -90,11 +90,11 @@ describe('CursorHookService Windows upgrade, refresh, and cleanup', () => {
       CURSOR_WINDOWS_PROMPT_WRAPPER_FILE_NAME
     )
     const legacyPrompt = buildLegacyPowerShellHook(
-      'C:\\Users\\dev\\.orca\\agent-hooks\\cursor-hook.cmd',
+      'C:\\Users\\dev\\.sevmind\\agent-hooks\\cursor-hook.cmd',
       '{"continue":true}'
     )
     const legacyTool = buildLegacyPowerShellHook(
-      'C:\\Users\\dev\\.orca\\agent-hooks\\cursor-hook.cmd',
+      'C:\\Users\\dev\\.sevmind\\agent-hooks\\cursor-hook.cmd',
       '{}'
     )
 

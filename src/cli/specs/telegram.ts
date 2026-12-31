@@ -8,7 +8,7 @@ import {
 const AS_BOT =
   "Run it from a bot's chat or one of its automation runs; it acts as that bot's own Telegram bot locally on this host."
 const PLACE =
-  'A place or message is `owner`, a person by exact @username/name/id, or a ref from `orca telegram find` or `post` (telegram:<botId>:<chatId>[:<threadId>][:<messageId>]). A group takes its ref or id, not its name.'
+  'A place or message is `owner`, a person by exact @username/name/id, or a ref from `sevmind telegram find` or `post` (telegram:<botId>:<chatId>[:<threadId>][:<messageId>]). A group takes its ref or id, not its name.'
 
 export const TELEGRAM_COMMAND_SPECS: CommandSpec[] = buildChatAppCommandSpecs({
   source: 'telegram',
@@ -16,16 +16,16 @@ export const TELEGRAM_COMMAND_SPECS: CommandSpec[] = buildChatAppCommandSpecs({
   verbs: {
     find: {
       summary: 'List reachable Telegram people and groups matching an optional query',
-      usage: 'orca telegram find [<name|@username|id>] [--workspace <ref>] [--json]',
+      usage: 'sevmind telegram find [<name|@username|id>] [--workspace <ref>] [--json]',
       notes: [
         AS_BOT,
         'Lists only the owner, seen people on Who can ask, and groups it is in with its owner or that are on Who can ask, once it has seen a message there. Telegram does not let bots message anyone who has not messaged the bot first.',
-        'Pass --workspace with a ref from `orca bot connectors` when the bot has more than one Telegram bot.'
+        'Pass --workspace with a ref from `sevmind bot connectors` when the bot has more than one Telegram bot.'
       ]
     },
     read: {
-      summary: 'Download a file from a Telegram message Orca listed',
-      usage: 'orca telegram read <message> --download <file id> [--out <path>] [--json]',
+      summary: 'Download a file from a Telegram message SevMind listed',
+      usage: 'sevmind telegram read <message> --download <file id> [--out <path>] [--json]',
       extraFlags: ['download', 'out'],
       notes: [
         AS_BOT,
@@ -37,7 +37,7 @@ export const TELEGRAM_COMMAND_SPECS: CommandSpec[] = buildChatAppCommandSpecs({
     post: {
       summary:
         'Post a message in Telegram to the owner, an allowed person or a group you are both in as this bot',
-      usage: 'orca telegram post <place|owner|@person> (<text> | --text-file <path|->) [--json]',
+      usage: 'sevmind telegram post <place|owner|@person> (<text> | --text-file <path|->) [--json]',
       notes: [
         AS_BOT,
         PLACE,

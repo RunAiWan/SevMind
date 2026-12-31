@@ -17,7 +17,7 @@ it.each([
   vi.stubGlobal('ORCA_CHAT_APP_PLUGINS', 'main')
   const { settlePluginCliCandidate } = await import('./plugin-cli-install')
   const { testPluginManifest } = await import('../plugin-service.test-fixture')
-  const base = { id: 'chat', engines: { orca: `>=${PLUGIN_CHAT_APPS_SINCE}` } }
+  const base = { id: 'chat', engines: { sevmind: `>=${PLUGIN_CHAT_APPS_SINCE}` } }
   const chatApps = [{ id: 'chat', name: 'Chat', chatApi: 'trial-2' }]
   const installed = {
     pluginKey: KEY,

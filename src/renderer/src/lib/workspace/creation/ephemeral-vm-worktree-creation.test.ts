@@ -37,7 +37,7 @@ it.each(['declined', 'inspection-failed'])(
         ephemeralVm: {
           provision: async () => ({
             ok: false,
-            error: 'Recipe vm changed in orca.yaml and needs approval before running.',
+            error: 'Recipe vm changed in sevmind.yaml and needs approval before running.',
             errorCode: 'recipeTrustMismatch',
             stderr: ''
           })
@@ -49,7 +49,7 @@ it.each(['declined', 'inspection-failed'])(
 
     expect(useAppStore.getState().pendingWorktreeCreations['creation-1']).toMatchObject({
       status: 'error',
-      error: 'Recipe vm changed in orca.yaml and needs approval before running.',
+      error: 'Recipe vm changed in sevmind.yaml and needs approval before running.',
       request: { quickPrompt: 'Add a dark theme' }
     })
   }

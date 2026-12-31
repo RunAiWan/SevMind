@@ -46,14 +46,14 @@ async function writePluginSource(
 ): Promise<void> {
   const panelEntry = options.panelEntry ?? 'panel.html'
   await writeFile(
-    join(root, 'orca-plugin.json'),
+    join(root, 'sevmind-plugin.json'),
     JSON.stringify({
       manifestVersion: 1,
       id: options.id ?? 'demo',
       publisher: 'samples',
       name: 'Demo',
       version: options.version ?? '1.0.0',
-      engines: { orca: '>=1.0.0' },
+      engines: { sevmind: '>=1.0.0' },
       pluginApi: 1,
       contributes: {
         panels: [{ id: 'panel', title: 'Panel', entry: panelEntry }],

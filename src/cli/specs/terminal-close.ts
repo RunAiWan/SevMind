@@ -11,7 +11,7 @@ export const TERMINAL_CLOSE_COMMAND_SPEC: CommandSpec = {
     summary: 'Close one terminal, its whole tab with --tab, or all in a worktree'
   },
   usage:
-    'orca terminal close ([--terminal <handle>] [--tab] | --worktree <selector> --all) [--json]',
+    'sevmind terminal close ([--terminal <handle>] [--tab] | --worktree <selector> --all) [--json]',
   allowedFlags: [...GLOBAL_FLAGS, 'terminal', 'tab', 'worktree', 'all'],
   notes: [
     'Without --all, closes one terminal pane/session; add --tab to close its whole tab.',
@@ -21,8 +21,8 @@ export const TERMINAL_CLOSE_COMMAND_SPEC: CommandSpec = {
     'If --all cannot confirm that every process stopped, treat them as possibly still running: do not report them stopped or retry against another host.'
   ],
   examples: [
-    'orca terminal close --terminal term_abc123',
-    'orca terminal close --terminal term_abc123 --tab --json',
-    'orca terminal close --worktree active --all --json'
+    'sevmind terminal close --terminal term_abc123',
+    'sevmind terminal close --terminal term_abc123 --tab --json',
+    'sevmind terminal close --worktree active --all --json'
   ]
 }

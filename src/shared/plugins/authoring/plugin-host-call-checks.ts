@@ -229,7 +229,7 @@ function firstPer(calls: HostCall[], keyOf: (call: HostCall) => string): HostCal
 const thisHostApi = `Host API ${PLUGIN_HOST_API_MAJOR}.${PLUGIN_HOST_API_MINOR}`
 
 /**
- * Host calls this Orca or the declared `engines.orca` cannot serve. Why errors only for unknown
+ * Host calls this Orca or the declared `engines.sevmind` cannot serve. Why errors only for unknown
  * and proposed methods: those fail on every released Orca, while a floor or surface miss may sit
  * behind a guard or in code that surface never runs, which a text scan cannot see. An unknown call
  * is a warning once the plugin calls `orca.host.has` at all; a proposed one needs a literal guard.
@@ -240,7 +240,7 @@ export async function pluginHostCallFindings(
   read: PluginCodeReader
 ): Promise<PluginHostCallFindings> {
   const { calls, guarded, detects, notes } = await scanHostCalls(manifest, read)
-  const declared = manifest.engines.orca.slice(2)
+  const declared = manifest.engines.sevmind.slice(2)
   // Why: on Orca before `host.has`, the guard throws, so it protects nothing.
   const guardWorks = satisfiesOrcaEngineRange(declared, `>=${PLUGIN_HOST_HAS_SINCE}`)
   const errors: string[] = []
@@ -284,7 +284,7 @@ export async function pluginHostCallFindings(
       !(guardWorks && guarded.has(call.name))
     ) {
       warnings.push(
-        `engines.orca: must be at least >=${needs}, because ${call.file} calls host method "${call.name}", which needs Orca ${needs}; or guard the call with orca.host.has('${call.name}')${guardWorks ? '' : ` and engines.orca >=${PLUGIN_HOST_HAS_SINCE}, where orca.host.has arrived`}`
+        `engines.sevmind: must be at least >=${needs}, because ${call.file} calls host method "${call.name}", which needs Orca ${needs}; or guard the call with orca.host.has('${call.name}')${guardWorks ? '' : ` and engines.sevmind >=${PLUGIN_HOST_HAS_SINCE}, where orca.host.has arrived`}`
       )
     }
   }

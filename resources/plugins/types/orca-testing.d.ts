@@ -1,5 +1,5 @@
 // Test kit for components panels: `orca plugin test` runs *.test.ts(x) files in plain Node.
-declare module 'orca/testing' {
+declare module 'sevmind/testing' {
   import type {
     JsonValue,
     OrcaEvents,
@@ -10,15 +10,15 @@ declare module 'orca/testing' {
     PluginRequestOutput,
     PluginRequests,
     Undeclared
-  } from 'orca'
+  } from 'sevmind'
   import type {
     OrcaWorkerApi,
     PluginEventName,
     PluginEvents,
     PluginHookName,
     PluginHooks
-  } from 'orca/worker'
-  import type { EditorContent, OrcaFrameApi } from 'orca/frame'
+  } from 'sevmind/worker'
+  import type { EditorContent, OrcaFrameApi } from 'sevmind/frame'
 
   /** One element of the drawn panel. Actions take it, or a query that finds it. */
   export type TestElement = {

@@ -1,10 +1,10 @@
 // Author typings for what a plugin reaches outside its own UI: shell and files, events, the panel
 // ↔ worker contract and the plugin's own storage, settings and secrets. Merges into module 'orca'
-// (orca.d.ts), which components panels import; 'orca/host' re-exports the shared types for frames
+// (orca.d.ts), which components panels import; 'sevmind/host' re-exports the shared types for frames
 // and workers. Mirrors declarative-sdk.ts, plugin-panel-shell-facades.ts and
 // plugin-worker-orca-api.ts.
 
-declare module 'orca' {
+declare module 'sevmind' {
   /** Needs a press on one of the panel's controls; see "User gestures". */
   export const shell: {
     openExternal(url: string): Promise<HostMethods['shell.openExternal']['result']>
@@ -28,7 +28,7 @@ declare module 'orca' {
    * Your panel ↔ worker contract, declared once with declaration merging and imported by both
    * sides, so requests and their answers are typed end to end:
    *
-   *     declare module 'orca' {
+   *     declare module 'sevmind' {
    *       interface PluginRequests { 'todos.list': { input: { done?: boolean }; output: Todo[] } }
    *       interface PluginPanelEvents { 'todos.changed': { count: number } }
    *     }

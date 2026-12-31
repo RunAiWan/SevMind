@@ -7,7 +7,7 @@ Retry a failed or stopped attempt on the same Task; `--spec` would create a new
 one. Placement is not inherited:
 
 ```text
-ORCA orchestration worker-start --task <task_id> --retry-of <dispatch_id> --worktree <placement> --agent <agent>
+sevmind orchestration worker-start --task <task_id> --retry-of <dispatch_id> --worktree <placement> --agent <agent>
 ```
 
 An attempt that ran on a paired server may be retried on that server, or here
@@ -21,7 +21,7 @@ changes; the same start against an unchanged failure (an unreachable host)
 fails the same way, so report it instead.
 
 Never retry, replace or restart work the user cancelled, such as a Task with
-result `cancelled`, unless the user asks for it again; Orca does not refuse it.
+result `cancelled`, unless the user asks for it again; SevMind does not refuse it.
 
 `worker-stop` exits 1 with `stop_unknown` when it cannot prove the agent
 stopped; check `worker-show` before acting again.
@@ -41,15 +41,15 @@ current coordinator reopen the **same Task**. Use `worker-list` above to find
 every retained attempt, then inspect each:
 
 ```text
-ORCA orchestration worker-show --dispatch <dispatch_id>
-ORCA orchestration worker-read --dispatch <dispatch_id>
+sevmind orchestration worker-show --dispatch <dispatch_id>
+sevmind orchestration worker-read --dispatch <dispatch_id>
 ```
 
 Silence, a startup timeout, or `unverifiable` liveness alone never proves exit or
 authorizes autonomous stop, abandon, retry, or release.
 
 For explicit user cancellation of an unsettled attempt, including an unknown
-start, request `ORCA orchestration worker-stop --dispatch <dispatch_id>`.
+start, request `sevmind orchestration worker-stop --dispatch <dispatch_id>`.
 Prior exit is not required: guarded stop can attempt cancellation of an exact
 owned live agent or one with exact identity but unverifiable liveness. Respect
 identity, custody, and Keep open refusals; never close or reuse an unknown or
@@ -59,11 +59,11 @@ blocker; do not blindly repeat stop, retry, or start fresh. After a confirmed
 stop, record the cancellation:
 
 ```text
-ORCA orchestration task-update --id <task_id> --status failed --result cancelled --run <owning_run_id>
+sevmind orchestration task-update --id <task_id> --status failed --result cancelled --run <owning_run_id>
 ```
 
 For explicit intentional abandonment, use
-`ORCA orchestration worker-abandon --dispatch <dispatch_id>` to fence and
+`sevmind orchestration worker-abandon --dispatch <dispatch_id>` to fence and
 settle the assignment while retaining possibly-live resources. This does not
 cancel physical work or prove exit; never silently substitute it for cancellation.
 Afterwards `worker-stop` cannot stop that agent, which may keep changing files;
@@ -73,7 +73,7 @@ is settled; never reuse an unproven or still-busy predecessor.
 
 An already-failed start can still own a live terminal; stop/abandon does not close
 it. For reclaimable failed-start terminals you are replacing, use
-`ORCA orchestration worker-release --dispatch <dispatch_id>`; follow the
+`sevmind orchestration worker-release --dispatch <dispatch_id>`; follow the
 receipt's exact recovery action for `release_pending` or `release_unknown`, never
 `terminal close`. Preserve the selected proven reusable agent with
 `worker-keep-open` by its Dispatch ID; preserve user-taken-over and unproven
@@ -83,8 +83,8 @@ predecessor's terminal.
 Reopen and start the same Task in its owning Run:
 
 ```text
-ORCA orchestration task-update --id <task_id> --status ready --run <owning_run_id>
-ORCA orchestration worker-start --task <task_id> --run <owning_run_id> --worktree <placement> --agent <agent>
+sevmind orchestration task-update --id <task_id> --status ready --run <owning_run_id>
+sevmind orchestration worker-start --task <task_id> --run <owning_run_id> --worktree <placement> --agent <agent>
 ```
 
 This fresh series starts at zero. The broken Dispatch and its failure count stay
@@ -94,13 +94,13 @@ To reuse a proven existing agent whose previous work is settled, replace the
 start command with:
 
 ```text
-ORCA orchestration worker-start --task <task_id> --run <owning_run_id> --terminal <agent_terminal_handle>
+sevmind orchestration worker-start --task <task_id> --run <owning_run_id> --terminal <agent_terminal_handle>
 ```
 
 It starts in that terminal's workspace; omit `--agent`, `--model`, `--effort`, and
 new-worktree creation. Follow [Placement and remote execution](placement-and-remote.md)
 for execution-host selection and Dispatch-addressed follow-ups. After starting
-independent work, end your turn; Orca wakes you. Follow a receipt's `next` action.
+independent work, end your turn; SevMind wakes you. Follow a receipt's `next` action.
 
 ## Discard one cancelled worker's draft
 
@@ -117,4 +117,4 @@ when all of this is proven; otherwise keep it and report what is missing:
   the branch. `worker-list` with `scope.source: bound` shows only your own Run.
 
 Check again right before removing, then remove only that worktree with
-`ORCA worktree rm`. Delete its branch only when the user asked for that too.
+`sevmind worktree rm`. Delete its branch only when the user asked for that too.

@@ -30,7 +30,7 @@ import { localDiskSftp } from '../../agent-hooks/installation/remote/local-disk-
 import { AntigravityHookService } from './hook-service'
 
 const configPath = (): string => join(home.dir, '.gemini', 'config', 'hooks.json')
-const oldCommand = '/old/.orca/agent-hooks/antigravity-hook.sh'
+const oldCommand = '/old/.sevmind/agent-hooks/antigravity-hook.sh'
 
 function seed(raw: string): void {
   mkdirSync(dirname(configPath()), { recursive: true })
@@ -147,7 +147,7 @@ describe('Antigravity startup hook refresh', () => {
           )
         )
         const guard =
-          "if (Test-Path -LiteralPath 'C:/old/.orca/agent-hooks/antigravity-hook.ps1' -PathType Leaf) { & 'C:/old/.orca/agent-hooks/antigravity-hook.ps1'; exit $LASTEXITCODE }; exit 0"
+          "if (Test-Path -LiteralPath 'C:/old/.sevmind/agent-hooks/antigravity-hook.ps1' -PathType Leaf) { & 'C:/old/.sevmind/agent-hooks/antigravity-hook.ps1'; exit $LASTEXITCODE }; exit 0"
         const command = `powershell -NoProfile -EncodedCommand ${Buffer.from(guard, 'utf16le').toString('base64')}`
         seed(
           `{ "orca-status": { "PreToolUse": [{ "matcher": "*", "hooks": [{"type":"command", "command": ${JSON.stringify(command)}}] }] } }\n`
@@ -266,18 +266,21 @@ describe('Antigravity startup hook refresh', () => {
     try {
       const service = new AntigravityHookService()
       const legacyReadToEnd = wrapWindowsHookCommand(
-        'C:\\Users\\Jane Doe\\.orca\\agent-hooks\\antigravity-pre-tool-use.cmd'
+        'C:\\Users\\Jane Doe\\.sevmind\\agent-hooks\\antigravity-pre-tool-use.cmd'
       )
       const [psExe, ...psArgs] = legacyReadToEnd.split(' ')
       const safeGuardScript =
-        "if (Test-Path -LiteralPath 'C:/Users/Jane Doe/.orca/agent-hooks/antigravity-pre-tool-use.cmd' -PathType Leaf) { & 'C:/Users/Jane Doe/.orca/agent-hooks/antigravity-pre-tool-use.cmd'; exit $LASTEXITCODE }; exit 0"
+        "if (Test-Path -LiteralPath 'C:/Users/Jane Doe/.sevmind/agent-hooks/antigravity-pre-tool-use.cmd' -PathType Leaf) { & 'C:/Users/Jane Doe/.sevmind/agent-hooks/antigravity-pre-tool-use.cmd'; exit $LASTEXITCODE }; exit 0"
       const safePsArgs = [
         '-NoProfile',
         '-EncodedCommand',
         Buffer.from(safeGuardScript, 'utf16le').toString('base64')
       ]
       const customPsArgs = [...psArgs, '--custom']
-      const orphanedCmdArgs = ['/c', 'C:\\Users\\alice\\.orca\\agent-hooks\\antigravity-stop.cmd']
+      const orphanedCmdArgs = [
+        '/c',
+        'C:\\Users\\alice\\.sevmind\\agent-hooks\\antigravity-stop.cmd'
+      ]
       const foreignCmdArgs = ['/c', 'C:\\team\\agent-hooks\\antigravity-stop.cmd']
 
       seed(

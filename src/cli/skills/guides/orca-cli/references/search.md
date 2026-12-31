@@ -1,18 +1,18 @@
 # Search past agent sessions
 
-`ORCA search` runs a full-text search over the agent sessions indexed on one Orca host: this machine, or the paired server named by `--environment` or `--pairing-code`. There is no all-computers search.
+`sevmind search` runs a full-text search over the agent sessions indexed on one SevMind host: this machine, or the paired server named by `--environment` or `--pairing-code`. There is no all-computers search.
 
 Common commands:
 
 ```text
-ORCA search "exact sentence an agent said" --json
-ORCA search "resolveTerminalPath" --scope conversation --json
-ORCA search "blank restore" --agent codex --since 2026-09-01T00:00:00Z --json
-ORCA search "blank restore" --path /abs/worktree --sort newest --limit 50 --json
-ORCA search "blank restore" --cursor <cursor> --json
-ORCA search "blank restore" --environment <environmentId> --json
-ORCA search "blank restore" --fresh --debug --json
-ORCA search --index-status --json
+sevmind search "exact sentence an agent said" --json
+sevmind search "resolveTerminalPath" --scope conversation --json
+sevmind search "blank restore" --agent codex --since 2026-09-01T00:00:00Z --json
+sevmind search "blank restore" --path /abs/worktree --sort newest --limit 50 --json
+sevmind search "blank restore" --cursor <cursor> --json
+sevmind search "blank restore" --environment <environmentId> --json
+sevmind search "blank restore" --fresh --debug --json
+sevmind search --index-status --json
 ```
 
 Search rules:

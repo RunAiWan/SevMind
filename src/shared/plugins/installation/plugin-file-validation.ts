@@ -1,11 +1,16 @@
 import {
+  LEGACY_PLUGIN_CATALOG_FILENAME,
   PLUGIN_CATALOG_FILENAME,
   PLUGIN_CATALOG_RELEASE_LIMIT,
   pluginCatalogEntrySchema,
   pluginCatalogSchema,
   pluginCatalogVersionError
 } from '../catalog/plugin-catalog'
-import { PLUGIN_MANIFEST_FILENAME, parsePluginManifest } from '../manifest/plugin-manifest'
+import {
+  LEGACY_PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAME,
+  parsePluginManifest
+} from '../manifest/plugin-manifest'
 import { pluginCatalogReleaseSchema } from '../catalog/plugin-catalog-release'
 import {
   OFFICIAL_PLUGIN_PUBLISHER,
@@ -40,7 +45,7 @@ export function validatePluginFile(
   raw: unknown,
   readCatalogFile?: PluginCatalogFileReader
 ): string[] {
-  if (fileName === PLUGIN_MANIFEST_FILENAME) {
+  if (fileName === PLUGIN_MANIFEST_FILENAME || fileName === LEGACY_PLUGIN_MANIFEST_FILENAME) {
     const parsed = parsePluginManifest(raw)
     if (!parsed.ok) {
       return [parsed.error]
@@ -51,7 +56,7 @@ export function validatePluginFile(
         : reservedPublisherError(parsed.manifest.publisher)
     return reserved ? [`publisher: ${reserved}`] : []
   }
-  if (fileName === PLUGIN_CATALOG_FILENAME) {
+  if (fileName === PLUGIN_CATALOG_FILENAME || fileName === LEGACY_PLUGIN_CATALOG_FILENAME) {
     return validatePluginCatalog(raw, readCatalogFile)
   }
   return [
@@ -62,7 +67,7 @@ export function validatePluginFile(
 export const PLUGIN_FILE_BYTE_ORDER_MARK_ERROR =
   'file starts with a UTF-8 BOM: save as UTF-8 without BOM; older Orca releases cannot read it'
 
-/** Parses orca-plugin.json or orca-catalog.json text the way Orca loads it; throws on invalid JSON. */
+/** Parses sevmind-plugin.json or sevmind-catalog.json text the way Orca loads it; throws on invalid JSON. */
 export function parsePluginFileText(text: string): { raw: unknown; errors: string[] } {
   const json = withoutByteOrderMark(text)
   const errors = json === text ? [] : [PLUGIN_FILE_BYTE_ORDER_MARK_ERROR]
@@ -82,7 +87,7 @@ export function pluginManifestWarnings(raw: unknown): string[] {
   }
   return [
     ...warnings,
-    `publisher is deprecated and ignored: Orca derives it from the repository owner, like a Go module path. Remove it once engines.orca is at least >=${PLUGIN_DERIVED_PUBLISHER_SINCE}; until then it must equal the repository owner`
+    `publisher is deprecated and ignored: Orca derives it from the repository owner, like a Go module path. Remove it once engines.sevmind is at least >=${PLUGIN_DERIVED_PUBLISHER_SINCE}; until then it must equal the repository owner`
   ]
 }
 

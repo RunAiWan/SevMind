@@ -73,8 +73,12 @@ test('zh 检测到 repair does not double the 已 the value already carries', ()
     '已检测到 {{detected}} 个 · {{count}} 个服务器'
   )
   assert.equal(
-    repairZh('hooks.detected', '<yaml>orca.yaml</yaml> detected', '检测到 <yaml>orca.yaml</yaml>'),
-    '已检测 <yaml>orca.yaml</yaml>'
+    repairZh(
+      'hooks.detected',
+      '<yaml>sevmind.yaml</yaml> detected',
+      '检测到 <yaml>sevmind.yaml</yaml>'
+    ),
+    '已检测 <yaml>sevmind.yaml</yaml>'
   )
   assert.equal(repairZh('hooks.missing', 'No hooks detected', '未检测到钩子'), '未检测到钩子')
 })

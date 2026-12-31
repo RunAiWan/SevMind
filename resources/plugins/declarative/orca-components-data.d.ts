@@ -1,8 +1,8 @@
 // Orca components panel catalog 2 (since Orca 1.4.247): data and content components. Part of the
 // `orca` module with orca.d.ts, orca-components.d.ts and orca-components-layout.d.ts.
 
-declare module 'orca' {
-  import type { IconName, Leaf, MaxHeight, OrcaComponent, Tone } from 'orca'
+declare module 'sevmind' {
+  import type { IconName, Leaf, MaxHeight, OrcaComponent, Tone } from 'sevmind'
 
   export type TableColumn = {
     /** Names the cell in each row's `cells`. */

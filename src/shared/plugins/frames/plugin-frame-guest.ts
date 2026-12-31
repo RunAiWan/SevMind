@@ -3,26 +3,26 @@ import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils'
 
 /**
  * Desktop plugin frames run as `<webview>` guests, one partition (session, process, storage) per
- * plugin, served from `orca-plugin-frame://<host>/<path>` (the key, `n`-prefixed when all digits).
+ * plugin, served from `sevmind-plugin-frame://<host>/<path>` (the key, `n`-prefixed when all digits).
  * Main and renderer derive the same key.
  * See docs/reference/plugin-isolated-frames.md.
  */
 
-export const PLUGIN_FRAME_SCHEME = 'orca-plugin-frame'
-export const PLUGIN_FRAME_PARTITION_PREFIX = 'persist:orca-plugin-'
+export const PLUGIN_FRAME_SCHEME = 'sevmind-plugin-frame'
+export const PLUGIN_FRAME_PARTITION_PREFIX = 'persist:sevmind-plugin-'
 /** `sendToHost` / `webview.send` channel carrying the `{orca:1, …}` envelopes. */
-export const PLUGIN_FRAME_IPC_CHANNEL = 'orca-plugin-frame'
+export const PLUGIN_FRAME_IPC_CHANNEL = 'sevmind-plugin-frame'
 /** Preload → host only: modifier chords from trusted keydowns, the one source of a guest save. */
-export const PLUGIN_FRAME_KEY_CHANNEL = 'orca-plugin-frame-key'
+export const PLUGIN_FRAME_KEY_CHANNEL = 'sevmind-plugin-frame-key'
 /** One-shot main-world handoff from the guest preload to Orca's injected frame shell. */
-export const PLUGIN_FRAME_TRANSPORT_GLOBAL = '__orcaPluginFrameTransport'
+export const PLUGIN_FRAME_TRANSPORT_GLOBAL = '__sevmindPluginFrameTransport'
 /** One-shot main-world hook letting Orca's declarative boot script post `ui.*` events. */
-export const PLUGIN_DECLARATIVE_POST_GLOBAL = '__orcaDeclarativePost'
+export const PLUGIN_DECLARATIVE_POST_GLOBAL = '__sevmindDeclarativePost'
 /** Orca-served files under the reserved prefix (plugin-frame-protocol.ts). */
 export const PLUGIN_DECLARATIVE_HOST_FILE = 'declarative-host.html'
-export const PLUGIN_DECLARATIVE_RUNTIME_FILE = 'orca-runtime.mjs'
+export const PLUGIN_DECLARATIVE_RUNTIME_FILE = 'sevmind-runtime.mjs'
 /** Paths under this prefix are reserved for files Orca ships; plugin files there are never served. */
-export const PLUGIN_FRAME_RESERVED_SEGMENT = '__orca'
+export const PLUGIN_FRAME_RESERVED_SEGMENT = '__sevmind'
 
 const FRAME_KEY_PATTERN = /^[0-9a-f]{16}$/
 

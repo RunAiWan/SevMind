@@ -13,7 +13,7 @@ export const DISCORD_COMMAND_SPECS: CommandSpec[] = buildChatAppCommandSpecs({
     read: {
       summary: 'Read recent messages in a Discord channel, thread, or DM, oldest first',
       usage:
-        'orca discord read <place> [--limit <n>] [--before <ref>] [--download <file id> [--out <path>]] [--json]',
+        'sevmind discord read <place> [--limit <n>] [--before <ref>] [--download <file id> [--out <path>]] [--json]',
       extraFlags: ['download', 'out'],
       notes: [
         AS_BOT,

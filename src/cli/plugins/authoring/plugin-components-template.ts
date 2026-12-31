@@ -8,7 +8,7 @@ import {
 } from './plugin-template-files'
 import { PLUGIN_TYPES_DIR } from './plugin-type-files'
 
-const PANEL_TSX = `import { atom, Badge, Button, Heading, Row, Stack, Text, read, set, update } from 'orca'
+const PANEL_TSX = `import { atom, Badge, Button, Heading, Row, Stack, Text, read, set, update } from 'sevmind'
 
 const count = atom(0)
 
@@ -35,7 +35,7 @@ export default function Panel() {
 `
 
 const PANEL_TEST_TSX = `// \`orca plugin test .\` runs this in Node with the same runtime and checks Orca uses.
-import { assert, mount, test } from 'orca/testing'
+import { assert, mount, test } from 'sevmind/testing'
 import * as panel from './panel'
 
 test('counts presses and resets', async () => {
@@ -59,7 +59,7 @@ export function components(input: PluginTemplateInput): PluginTemplate {
     description:
       'Right-sidebar panel written in TSX with Orca components, no build step (needs --approve to load)',
     files: {
-      'orca-plugin.json': manifest(input, 'A sidebar panel built from Orca components.', {
+      'sevmind-plugin.json': manifest(input, 'A sidebar panel built from Orca components.', {
         execution: 'sandboxed-ui',
         pluginApi: 1,
         contributes: {

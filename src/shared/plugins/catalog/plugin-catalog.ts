@@ -21,13 +21,15 @@ import {
 } from '../manifest/plugin-schema-field-docs'
 
 /**
- * The plugin catalog (`orca-catalog.json`). The name never changes; `catalogVersion` does, and
+ * The plugin catalog (`sevmind-catalog.json`). The name never changes; `catalogVersion` does, and
  * only for a change older clients cannot ignore. Everything below is tolerant by design: a
  * catalog only lists, and installing re-checks the exact bytes, so an older client keeps
  * whatever it can understand instead of losing the whole catalog. CI and `validate` are the
  * strict checks.
  */
-export const PLUGIN_CATALOG_FILENAME = 'orca-catalog.json'
+export const PLUGIN_CATALOG_FILENAME = 'sevmind-catalog.json'
+/** Legacy upstream catalog filename accepted from existing marketplace repositories. */
+export const LEGACY_PLUGIN_CATALOG_FILENAME = 'orca-catalog.json'
 export const PLUGIN_CATALOG_VERSION = 2
 export const PLUGIN_CATALOG_RELEASE_LIMIT = 32
 
@@ -86,7 +88,7 @@ export const pluginCatalogEntrySchema = lazyZodSchema(() =>
         .refine((releases) => releases.length > 0, 'needs at least one release this Orca can read')
         .meta({
           ...pluginFieldDoc(
-            `Installable releases, newest first. Orca installs the first one whose \`minimumOrca\` it meets, so keep older releases listed when you raise \`engines.orca\`. At most ${PLUGIN_CATALOG_RELEASE_LIMIT}.`,
+            `Installable releases, newest first. Orca installs the first one whose \`minimumOrca\` it meets, so keep older releases listed when you raise \`engines.sevmind\`. At most ${PLUGIN_CATALOG_RELEASE_LIMIT}.`,
             NEXT
           ),
           minItems: 1,
@@ -171,7 +173,7 @@ export const pluginCatalogSchema = lazyZodSchema(() =>
   })
 )
 
-/** Cooperative async runtime parse of `orca-catalog.json`, yielding to the event loop across slices. */
+/** Cooperative async runtime parse of `sevmind-catalog.json`, yielding to the event loop across slices. */
 export async function parsePluginCatalogAsync(
   raw: unknown,
   options?: AsyncCatalogParseOptions

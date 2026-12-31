@@ -74,7 +74,7 @@ async function initRepo(path: string): Promise<void> {
   await writeFile(join(path, 'seed.txt'), 'seed\n')
   await git(['add', '-A'], path)
   await git(['commit', '-qm', 'seed'], path)
-  await writeFile(join(path, 'orca.yaml'), 'scripts:\n  archive: exit 1\n')
+  await writeFile(join(path, 'sevmind.yaml'), 'scripts:\n  archive: exit 1\n')
 }
 
 function createTestContext(

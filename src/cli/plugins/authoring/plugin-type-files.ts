@@ -9,9 +9,9 @@ import { parseJsonWithoutByteOrderMark } from '../../../shared/text/byte-order-m
 import { pluginAppRoot } from './plugin-test-runner'
 
 /** Plugin-relative folder `orca plugin types` owns; dev hashing and loading skip it. */
-export const PLUGIN_TYPES_DIR = '.orca/types'
+export const PLUGIN_TYPES_DIR = '.sevmind/types'
 
-/** Host, frame (`window.orca`), worker (`orca/worker`) and test kit (`orca/testing`) typings,
+/** Host, frame (`window.sevmind`), worker (`sevmind/worker`) and test kit (`sevmind/testing`) typings,
  *  and chat apps (`orca/chat`) while they are switched on, under resources/plugins/types. */
 const PLUGIN_SURFACE_TYPINGS = [
   { dir: 'orca-host', file: 'orca-host.d.ts' },
@@ -34,7 +34,7 @@ const TYPES_TSCONFIG = {
     allowImportingTsExtensions: true,
     isolatedModules: true,
     jsx: 'react-jsx',
-    jsxImportSource: 'orca',
+    jsxImportSource: 'sevmind',
     lib: ['ES2022', 'DOM'],
     // tsc 7 reaches `orca` via the symlinked path and the typeRoots via the realpath, so a plugin
     // under a symlink (macOS /tmp) loads the typings twice (TS2300 duplicate identifiers).
@@ -70,7 +70,7 @@ async function readOrcaPluginTypings(typingsRoot: string): Promise<string> {
   return parts.join('\n')
 }
 
-/** Every typings file `orca plugin types` writes, keyed by its `.orca/types` folder. */
+/** Every typings file `orca plugin types` writes, keyed by its `.sevmind/types` folder. */
 export async function readOrcaAuthorTypings(): Promise<Record<string, string>> {
   const typingsRoot = defaultTypingsRoot()
   const typings: Record<string, string> = { orca: await readOrcaPluginTypings(typingsRoot) }
@@ -80,19 +80,19 @@ export async function readOrcaAuthorTypings(): Promise<Record<string, string>> {
   if (PLUGIN_CHAT_APPS_ENABLED) {
     typings['orca-worker'] = typings['orca-worker']!.replace(
       'export type OrcaWorkerApi = {',
-      "export type OrcaWorkerApi = import('orca/chat').ChatWorkerApi & {"
+      "export type OrcaWorkerApi = import('sevmind/chat').ChatWorkerApi & {"
     )
   }
   return typings
 }
 
-/** Writes `.orca/types/<folder>/index.d.ts` per typings file, a `tsconfig.json` listing them, and
+/** Writes `.sevmind/types/<folder>/index.d.ts` per typings file, a `tsconfig.json` listing them, and
  *  a `.gitignore` that ignores `.orca/`. */
 export async function writePluginTypeFiles(pluginDir: string): Promise<string[]> {
   const typings = await readOrcaAuthorTypings()
-  const files: Record<string, string> = { '.orca/.gitignore': '*\n' }
+  const files: Record<string, string> = { '.sevmind/.gitignore': '*\n' }
   for (const [dir, text] of Object.entries(typings)) {
-    await mkdir(join(pluginDir, '.orca', 'types', dir), { recursive: true })
+    await mkdir(join(pluginDir, '.sevmind', 'types', dir), { recursive: true })
     files[`${PLUGIN_TYPES_DIR}/${dir}/index.d.ts`] = GENERATED_NOTE + text
   }
   if (PLUGIN_CHAT_APPS_ENABLED) {
@@ -113,14 +113,14 @@ export async function writePluginTypeFiles(pluginDir: string): Promise<string[]>
 /** A folder gets typings on dev load when it has them, its tsconfig wants them, or it has a
  *  TS/TSX entry or a components panel. */
 export async function pluginFolderWantsTypes(pluginDir: string): Promise<boolean> {
-  if (existsSync(join(pluginDir, '.orca', 'types'))) {
+  if (existsSync(join(pluginDir, '.sevmind', 'types'))) {
     return true
   }
   const tsconfig = await readFile(join(pluginDir, 'tsconfig.json'), 'utf8').catch(() => '')
   if (tsconfig.includes(PLUGIN_TYPES_DIR)) {
     return true
   }
-  const raw = await readFile(join(pluginDir, 'orca-plugin.json'), 'utf8').catch(() => null)
+  const raw = await readFile(join(pluginDir, 'sevmind-plugin.json'), 'utf8').catch(() => null)
   let parsed: unknown = null
   try {
     parsed = raw === null ? null : parseJsonWithoutByteOrderMark(raw)

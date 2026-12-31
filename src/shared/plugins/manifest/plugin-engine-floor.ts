@@ -79,7 +79,7 @@ function walk(
   return current
 }
 
-/** The release a manifest must at least declare in engines.orca, and the field that needs it. */
+/** The release a manifest must at least declare in engines.sevmind, and the field that needs it. */
 export function pluginEngineFloor(
   schema: z.core.$ZodType,
   manifest: unknown
@@ -89,23 +89,23 @@ export function pluginEngineFloor(
   return floor ? { version: floor.version, field: formatPluginSchemaPath(floor.path) } : null
 }
 
-/** Why enforced: an older Orca reports "requires Orca >=X" only when engines.orca covers every
+/** Why enforced: an older Orca reports "requires Orca >=X" only when engines.sevmind covers every
  *  field the plugin uses, so authors may not under-declare it. */
 export function validatePluginEngineFloor(
   schema: z.core.$ZodType,
-  manifest: { engines: { orca: string } },
+  manifest: { engines: { sevmind: string } },
   ctx: RefinementCtx
 ): void {
   // Why: an unreadable range already has its own issue; a floor message on top is noise.
-  if (!orcaEngineRangeSchema.safeParse(manifest.engines.orca).success) {
+  if (!orcaEngineRangeSchema.safeParse(manifest.engines.sevmind).success) {
     return
   }
   const floor = pluginEngineFloor(schema, manifest)
-  const declared = manifest.engines.orca.slice(2)
+  const declared = manifest.engines.sevmind.slice(2)
   if (floor && !satisfiesOrcaEngineRange(declared, `>=${floor.version}`)) {
     ctx.addIssue({
       code: 'custom',
-      path: ['engines', 'orca'],
+      path: ['engines', 'sevmind'],
       message: `must be at least >=${floor.version}, because ${floor.field} needs Orca ${floor.version}`
     })
   }

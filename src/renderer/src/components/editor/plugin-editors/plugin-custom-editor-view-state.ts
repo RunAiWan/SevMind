@@ -65,7 +65,7 @@ export function createCustomEditorViewStateLane(
       const fits =
         json === null ||
         (typeof json === 'string' && json.length <= CUSTOM_EDITOR_VIEW_STATE_MAX_CHARS)
-      if (fits && data.orca === PLUGIN_PROTOCOL_VERSION) {
+      if (fits && data.sevmind === PLUGIN_PROTOCOL_VERSION) {
         held = json
         commitWithinBudget()
       }

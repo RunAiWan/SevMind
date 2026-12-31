@@ -41,7 +41,7 @@ export function getRepositoryGitHooksSearchParts(
     orcaYamlApproval: {
       title: t(
         'components.settings.RepositoryHooksSection.orcaYamlApprovalTitle',
-        'orca.yaml scripts'
+        'sevmind.yaml scripts'
       ),
       description: t(
         'components.settings.RepositoryHooksSection.orcaYamlApprovalDescription',
@@ -50,7 +50,7 @@ export function getRepositoryGitHooksSearchParts(
       keywords: searchKeywords(
         [
           repo.displayName,
-          ['auto.components.settings.repository.search.603c68b68c', 'orca.yaml'],
+          ['auto.components.settings.repository.search.603c68b68c', 'sevmind.yaml'],
           ['components.settings.RepositoryHooksSection.keywordApprove', 'approve'],
           ['components.settings.RepositoryHooksSection.keywordApproval', 'approval'],
           ['components.settings.RepositoryHooksSection.keywordTrust', 'trust'],
@@ -76,7 +76,7 @@ export function getRepositoryGitHooksSearchParts(
           ['auto.components.settings.repository.search.a31b43a7f8', 'setup script'],
           ['auto.components.settings.repository.search.491b05d6e6', 'setup command'],
           ['auto.components.settings.repository.search.6b80f7d3c8', 'local settings scripts'],
-          ['auto.components.settings.repository.search.9cad92fe77', 'orca.yaml hooks'],
+          ['auto.components.settings.repository.search.9cad92fe77', 'sevmind.yaml hooks'],
           ['auto.components.settings.repository.search.bf460fded8', 'yaml']
         ],
         t
@@ -94,7 +94,7 @@ export function getRepositoryGitHooksSearchParts(
           ['auto.components.settings.repository.search.fbfd2386e8', 'archive script'],
           ['auto.components.settings.repository.search.a1a4c51d58', 'archive command'],
           ['auto.components.settings.repository.search.6b80f7d3c8', 'local settings scripts'],
-          ['auto.components.settings.repository.search.9cad92fe77', 'orca.yaml hooks'],
+          ['auto.components.settings.repository.search.9cad92fe77', 'sevmind.yaml hooks'],
           ['auto.components.settings.repository.search.bf460fded8', 'yaml']
         ],
         t
@@ -104,7 +104,7 @@ export function getRepositoryGitHooksSearchParts(
       title: t('auto.components.settings.repository.search.cc11699c3d', 'Advanced'),
       description: t(
         'auto.components.settings.repository.search.d141897c90',
-        'Command source and orca.yaml details.'
+        'Command source and sevmind.yaml details.'
       ),
       keywords: searchKeywords(
         [
@@ -112,7 +112,7 @@ export function getRepositoryGitHooksSearchParts(
           ['auto.components.settings.repository.search.19f58d6d89', 'advanced'],
           ['auto.components.settings.repository.search.ed269fad69', 'command source'],
           ['auto.components.settings.repository.search.0432d2fb7c', 'local'],
-          ['auto.components.settings.repository.search.603c68b68c', 'orca.yaml'],
+          ['auto.components.settings.repository.search.603c68b68c', 'sevmind.yaml'],
           ['auto.components.settings.repository.search.fcb8fa8144', 'shared'],
           ['auto.components.settings.repository.search.1d90a6cfbb', 'both'],
           ['auto.components.settings.repository.search.f1e1bfa89f', 'source'],
@@ -154,7 +154,7 @@ export function getRepositoryGitHooksSearchParts(
       ),
       description: t(
         'auto.components.settings.repository.search.d42d1e49c0',
-        'File-based linked-issue command configured via orca.yaml and optional local override.'
+        'File-based linked-issue command configured via sevmind.yaml and optional local override.'
       ),
       keywords: searchKeywords(
         [
@@ -164,7 +164,7 @@ export function getRepositoryGitHooksSearchParts(
           ['auto.components.settings.repository.search.ec70364df2', 'workflow'],
           ['auto.components.settings.commit.message.ai.search.3766941527', 'agent'],
           ['auto.components.settings.repository.search.9dc60d7f6d', 'github'],
-          ['auto.components.settings.repository.search.603c68b68c', 'orca.yaml'],
+          ['auto.components.settings.repository.search.603c68b68c', 'sevmind.yaml'],
           ['auto.components.settings.repository.search.bc7e504b8e', '.orca/issue-command']
         ],
         t

@@ -1,6 +1,6 @@
 /**
  * Entry of the guest `orca` module (also `orca/jsx-runtime` and `orca/jsx-dev-runtime`). Bundled
- * to resources/plugins/declarative/orca-runtime.mjs by config/scripts/plugin-build/declarative-runtime/build-plugin-declarative-runtime.mjs.
+ * to resources/plugins/declarative/sevmind-runtime.mjs by config/scripts/plugin-build/declarative-runtime/build-plugin-declarative-runtime.mjs.
  * Orca's host page installs the runtime, imports the panel module and boots it.
  */
 import { installPluginSourceMapHook } from './declarative-source-maps'
@@ -29,8 +29,8 @@ function isOrcaBridge(value: unknown): value is OrcaBridge {
 }
 
 function globalBridge(): OrcaBridge | null {
-  const scope: object = globalThis
-  const candidate: unknown = 'orca' in scope ? scope.orca : undefined
+  const scope = globalThis as Record<string, unknown>
+  const candidate: unknown = 'sevmind' in scope ? scope.sevmind : scope.orca
   return isOrcaBridge(candidate) ? candidate : null
 }
 
@@ -42,7 +42,7 @@ function documentColorScheme(): OrcaColorScheme | undefined {
   return root.classList.contains('light') ? 'light' : 'dark'
 }
 
-/** Starts the runtime; `bridge` defaults to the preload's `window.orca`. Replaces any earlier one. */
+/** Starts the runtime; `bridge` defaults to the preload's `window.sevmind`. Replaces any earlier one. */
 export function installOrcaDeclarativeRuntime(
   options: Pick<OrcaRuntimeOptions, 'post'> & Partial<OrcaRuntimeOptions>
 ): OrcaDeclarativeRuntime {

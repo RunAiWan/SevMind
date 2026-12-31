@@ -138,12 +138,13 @@ async function readLocalOrcaYamlSecrets(
   if (!repo?.path || getRepoRoutingConnectionId(repo)) {
     return undefined
   }
-  try {
-    const raw = await fs.readFile(path.join(repo.path, 'orca.yaml'), 'utf8')
-    return parseOrcaYaml(raw)?.secrets
-  } catch {
-    return undefined
+  for (const filename of ['sevmind.yaml', 'orca.yaml']) {
+    try {
+      const raw = await fs.readFile(path.join(repo.path, filename), 'utf8')
+      return parseOrcaYaml(raw)?.secrets
+    } catch {}
   }
+  return undefined
 }
 
 function filterDeclarationsForPrincipal(

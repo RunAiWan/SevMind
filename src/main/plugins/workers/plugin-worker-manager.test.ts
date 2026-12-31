@@ -169,7 +169,7 @@ describe('PluginWorkerManager', () => {
           manifest: testPluginManifest({
             id: 'chat',
             main: 'worker.js',
-            engines: { orca: `>=${PLUGIN_CHAT_APPS_SINCE}` },
+            engines: { sevmind: `>=${PLUGIN_CHAT_APPS_SINCE}` },
             contributes
           }),
           contentHash: 'hash',

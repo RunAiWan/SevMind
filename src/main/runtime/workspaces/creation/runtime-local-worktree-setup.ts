@@ -91,8 +91,8 @@ export async function prepareRuntimeLocalWorktreeSetup(args: {
   }
   if (lacksApproval) {
     const skipped = isFolderRepo(repo)
-      ? 'orca.yaml setup skipped for this folder workspace because it was not approved; approve it in Orca or pass --setup run to run it.'
-      : 'orca.yaml setup skipped because it was not approved; approve it in Orca or pass --setup run to run it.'
+      ? 'sevmind.yaml setup skipped for this folder workspace because it was not approved; approve it in Orca or pass --setup run to run it.'
+      : 'sevmind.yaml setup skipped because it was not approved; approve it in Orca or pass --setup run to run it.'
     warning = warning ? `${warning} Also ${skipped}` : skipped
   }
   let defaultTabs: CreateWorktreeResult['defaultTabs']
@@ -148,7 +148,7 @@ export async function prepareRuntimeLocalWorktreeSetup(args: {
       })
     }
   } else if (hooks?.scripts.setup && runDecision !== 'skip') {
-    const skipped = `orca.yaml setup hook skipped for ${worktreePath}; pass --setup run to run it.`
+    const skipped = `sevmind.yaml setup hook skipped for ${worktreePath}; pass --setup run to run it.`
     warning = warning ? `${warning} Also ${skipped}` : skipped
     console.warn(`[hooks] ${skipped}`)
   }

@@ -7,7 +7,7 @@ import { isSafeUnicodeWindowsBatchHookPath, wrapWindowsHookCommand } from './win
 const SAFE_WINDOWS_CMD_FILE_PATH = /^[A-Za-z]:\\(?:[A-Za-z0-9_.~-]+\\)*[A-Za-z0-9_.~-]+$/
 const SAFE_WINDOWS_CMD_EXE_PATH = /^[A-Za-z]:\\(?:[A-Za-z0-9_.~-]+\\)*System32\\cmd\.exe$/i
 const SAFE_ORCA_MANAGED_WINDOWS_CMD_PATH =
-  /^[A-Za-z]:\\(?:[A-Za-z0-9_.~-]+\\)*\.orca\\agent-hooks\\[A-Za-z0-9_.~-]+$/i
+  /^[A-Za-z]:\\(?:[A-Za-z0-9_.~-]+\\)*\.sevmind\\agent-hooks\\[A-Za-z0-9_.~-]+$/i
 const ORCA_AGENT_HOOKS_SEGMENT = /(?:^|[\\/])\.orca[\\/]agent-hooks[\\/][^\\/\s"']+$/i
 
 const GUARDED_CMD_PATTERN =
@@ -17,7 +17,7 @@ const UNQUOTED_GUARDED_CMD_PATTERN =
 
 const SAFE_WINDOWS_CMD_EXE_FORWARD_PATH = /^[A-Za-z]:\/(?:[A-Za-z0-9_.~-]+\/)*System32\/cmd\.exe$/i
 const SAFE_ORCA_MANAGED_WINDOWS_ARGV_PATH =
-  /^[A-Za-z]:\\(?:[^\\/"'%&|^()<>!;,=\p{Cc}]+\\)*\.orca\\agent-hooks\\[^\\/"'%&|^()<>!;,=\p{Cc}]+$/iu
+  /^[A-Za-z]:\\(?:[^\\/"'%&|^()<>!;,=\p{Cc}]+\\)*\.sevmind\\agent-hooks\\[^\\/"'%&|^()<>!;,=\p{Cc}]+$/iu
 const CURSOR_PROMPT_FALLBACK = '{"continue":true}'
 const CURSOR_PROMPT_WRAPPER_SUFFIX = '\\cursor-before-submit-prompt-hook.cmd'
 const PANE_CHECK_SOURCE = `if not defined ORCA_PANE_KEY if not defined ${ORCA_SCRUB_SAFE_PANE_ENV}`
@@ -190,9 +190,9 @@ export function parseWindowsGuardedCmdHookCommandDetails(
 }
 
 /**
- * True when an already-matched managed Windows command points into Orca's `.orca/agent-hooks`
+ * True when an already-matched managed Windows command points into Orca's `.sevmind/agent-hooks`
  * directory and lacks a non-hanging missing-script guard that agy can launch (so startup refresh
- * repairs it even after `~/.orca/agent-hooks` has been removed).
+ * repairs it even after `~/.sevmind/agent-hooks` has been removed).
  */
 export function shouldRepairOrphanedWindowsHookCommand(command: string): boolean {
   const trimmed = command.trim()

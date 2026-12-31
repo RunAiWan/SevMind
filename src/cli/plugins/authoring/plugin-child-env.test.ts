@@ -50,7 +50,7 @@ const CHECK_MANIFEST = {
   name: 'Env probe',
   version: '0.1.0',
   description: 'Reads the env the check child runs with',
-  engines: { orca: '>=1.4.246' },
+  engines: { sevmind: '>=1.4.246' },
   execution: 'trusted-worker',
   pluginApi: 1,
   main: 'src/worker.ts',
@@ -83,7 +83,7 @@ describe('plugin child env', () => {
     AGENT_ENV.forEach((name) => vi.stubEnv(name, '/real/agent-home'))
     try {
       await mkdir(join(dir, 'src'), { recursive: true })
-      await writeFile(join(dir, 'orca-plugin.json'), JSON.stringify(CHECK_MANIFEST))
+      await writeFile(join(dir, 'sevmind-plugin.json'), JSON.stringify(CHECK_MANIFEST))
       await writeFile(join(dir, 'src', 'worker.ts'), CHECK_WORKER)
       await writeFile(join(dir, 'src', 'panel.tsx'), CHECK_PANEL)
       const [check] = await checkPluginPanels(dir, { appRoot: process.cwd() })

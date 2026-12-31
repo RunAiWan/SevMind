@@ -12,11 +12,17 @@ export function pluginManifestCompatibilityError(raw: unknown, hostVersion: stri
   }
   const engines = 'engines' in raw ? raw.engines : undefined
   const range =
-    typeof engines === 'object' && engines !== null && 'orca' in engines ? engines.orca : undefined
+    typeof engines === 'object' && engines !== null
+      ? 'sevmind' in engines
+        ? engines.sevmind
+        : 'orca' in engines
+          ? engines.orca
+          : undefined
+      : undefined
   // Why only the leading floor: a later range grammar (`>=1.6.0 <2`) must still name the gap here.
   const floor = typeof range === 'string' ? /^\s*(>=\d+\.\d+\.\d+)/.exec(range)?.[1] : undefined
   if (typeof range === 'string' && floor && !satisfiesOrcaEngineRange(hostVersion, floor)) {
-    return `requires Orca ${range} (this is ${hostVersion})`
+    return `requires SevMind ${range} (this is ${hostVersion})`
   }
   const version = 'manifestVersion' in raw ? raw.manifestVersion : undefined
   if (
@@ -24,7 +30,7 @@ export function pluginManifestCompatibilityError(raw: unknown, hostVersion: stri
     Number.isInteger(version) &&
     version > PLUGIN_MANIFEST_VERSION_CURRENT
   ) {
-    return `requires Orca support for manifest format ${version} (this is ${hostVersion})`
+    return `requires SevMind support for manifest format ${version} (this is ${hostVersion})`
   }
   return null
 }

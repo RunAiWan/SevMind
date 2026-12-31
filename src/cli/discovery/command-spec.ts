@@ -10,7 +10,7 @@ export type CommandSpec = {
   destructive?: boolean
   hidden?: boolean
   summary: string
-  // Lists the command in `orca --help`.
+  // Lists the command in `sevmind --help`.
   rootHelp?: RootHelpRow
   usage: string
   allowedFlags: string[]

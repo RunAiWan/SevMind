@@ -1,4 +1,12 @@
-const { chmodSync, existsSync, readdirSync, readFileSync, writeFileSync } = require('node:fs')
+const {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync
+} = require('node:fs')
 const { execFileSync } = require('node:child_process')
 const { join, resolve } = require('node:path')
 const {
@@ -14,6 +22,10 @@ const {
 const {
   MACOS_FOLDER_USAGE_DESCRIPTIONS
 } = require('./scripts/desktop-distribution/macos/macos-folder-usage-descriptions.cjs')
+const {
+  ensureBundledProviderExec,
+  finalizePackagedProviderExec
+} = require('./provider-exec-resources.cjs')
 
 const projectDir = resolve(__dirname, '..')
 const hasAppleSigning = Boolean(process.env.CSC_LINK && process.env.CSC_KEY_PASSWORD)
@@ -34,11 +46,165 @@ const commonExtraResources = [
   ...existingResource('resources/plugins/launch', 'plugins/launch'),
   ...existingResource('resources/plugins', 'plugins', ['declarative/*.d.ts', 'types/*.d.ts']),
   ...existingResource('resources/native-chat-visuals', 'native-chat-visuals'),
+  ...existingResource('resources/skills', 'skills'),
+  ...existingResource('node_modules/agent-browser/skills/agent-browser', 'skills/agent-browser'),
+  ...existingResource('node_modules/agent-browser/skill-data', 'skill-data'),
+  ...existingResource('out/relay/wsl', 'relay/wsl'),
+  ...existingResource('out/orcad-template', 'orcad-template'),
   ...existingResource(
     'src/shared/text/emojibase-en-shortcodes.json',
     'node_modules/emojibase-data/en/shortcodes/emojibase.json'
   )
 ]
+
+function createPlatformRustHelperResources(platform) {
+  const exe = platform === 'win32' ? '.exe' : ''
+  return [
+    {
+      from: `native/orca-sidecar/.build/${platform}-\${arch}`,
+      to: 'bin',
+      filter: [`orca-sidecar${exe}`]
+    },
+    {
+      from: `native/orca-terminal-host/.build/${platform}-\${arch}`,
+      to: 'bin',
+      filter: [`orca-terminal-host${exe}`]
+    }
+  ]
+}
+
+function createMacHelperExtraFiles() {
+  const helpers = [
+    ['native/notification-status-macos/.build/release/orca-notification-status', 'MacOS/orca-notification-status'],
+    ['native/keyboard-layout-macos/.build/release/orca-keyboard-layout', 'MacOS/orca-keyboard-layout'],
+    ['native/process-footprint-macos/.build/release/orca-process-footprint', 'MacOS/orca-process-footprint'],
+    ['native/socket-owner-macos/.build/release/orca-socket-owner', 'MacOS/orca-socket-owner'],
+    ['native/provider-exec/.build/darwin-${arch}/orca-provider-exec', 'MacOS/orca-provider-exec'],
+    ['native/process-query-macos/.build/darwin-${arch}/orca-process-query', 'MacOS/orca-process-query']
+  ]
+  return helpers.map(([from, to]) => ({ from, to }))
+}
+
+async function buildSevMindPackagingHelpers(context) {
+  const platform = context.electronPlatformName
+  const arch = normalizeElectronArchitecture(context.arch)
+  if (platform !== 'win32') {
+    ensureBundledProviderExec(platform, context.arch)
+  }
+  const tasks = [
+    import('./scripts/native-build/build-journal-file-lock.mjs').then(({ buildJournalFileLock }) => {
+      const lockName = platform === 'win32' ? 'journal-file-lock.exe' : 'journal-file-lock'
+      buildJournalFileLock(
+        join(projectDir, 'native/journal-file-lock/.build', arch, lockName),
+        arch,
+        { glibcFloor: platform === 'linux' ? 'desktop' : false }
+      )
+    }),
+    ...(platform === 'darwin'
+      ? [
+          import('./scripts/native-build/macos/build-process-query-macos.mjs').then(
+            ({ buildProcessQueryMacos }) => buildProcessQueryMacos({ target: `darwin-${arch}` })
+          )
+        ]
+      : []),
+    ...(platform !== 'win32'
+      ? [
+          import('./scripts/native-build/build-worktree-cow-clone.mjs').then(
+            ({ buildWorktreeCowClone }) => {
+              buildWorktreeCowClone(
+                join(projectDir, 'native/worktree-cow-clone/.build', arch, 'orca-worktree-cow-clone'),
+                arch,
+                { glibcFloor: platform === 'linux' ? 'desktop' : false }
+              )
+            }
+          )
+        ]
+      : [])
+  ]
+  await Promise.all(tasks)
+
+  // Rust helpers need a cargo toolchain. CI runners provide it; local macOS builds may
+  // reuse prebuilt binaries already staged under native/*/.build instead of failing.
+  const rustTasks = [
+    import('./scripts/native-build/build-orca-sidecar.mjs').then(({ buildOrcaSidecar }) => {
+      const sidecarName = platform === 'win32' ? 'orca-sidecar.exe' : 'orca-sidecar'
+      buildOrcaSidecar(
+        join(projectDir, 'native/orca-sidecar/.build', `${platform}-${arch}`, sidecarName),
+        arch,
+        { platform, optional: true }
+      )
+    }),
+    import('./scripts/native-build/build-orca-terminal-host.mjs').then(
+      ({ buildOrcaTerminalHost }) => {
+        const binName = platform === 'win32' ? 'orca-terminal-host.exe' : 'orca-terminal-host'
+        buildOrcaTerminalHost(
+          join(projectDir, 'native/orca-terminal-host/.build', `${platform}-${arch}`, binName),
+          arch,
+          { platform, optional: process.env.CI !== 'true' }
+        )
+      }
+    )
+  ]
+  try {
+    await Promise.all(rustTasks)
+  } catch (error) {
+    if (process.env.CI === 'true') {
+      throw error
+    }
+    console.warn('[sevmind] Rust helper build skipped locally:', error?.message ?? error)
+  }
+  // Local macOS machines without cargo can reuse the helper binaries shipped by an
+  // installed Orca.app so an unpacked SevMind build still launches providers/terminals.
+  if (platform === 'darwin' && process.platform === 'darwin') {
+    for (const name of ['orca-sidecar', 'orca-terminal-host']) {
+      const output = join(projectDir, 'native', name, '.build', `darwin-${arch}`, name)
+      const fallback = join('/Applications/Orca.app/Contents/Resources/bin', name)
+      if (!existsSync(output) && existsSync(fallback)) {
+        mkdirSync(join(output, '..'), { recursive: true })
+        copyFileSync(fallback, output)
+        chmodSync(output, 0o755)
+        console.log(`[sevmind] staged local ${name} helper from Orca.app`)
+      }
+    }
+  }
+}
+
+function finalizeSevMindNativeHelpers(resourcesDir, platform) {
+  const helperNames =
+    platform === 'win32'
+      ? ['journal-file-lock.exe', 'orca-worktree-cow-clone.exe', 'orca-sidecar.exe', 'orca-terminal-host.exe']
+      : ['journal-file-lock', 'orca-worktree-cow-clone', 'orca-sidecar', 'orca-terminal-host']
+  for (const filename of helperNames) {
+    const helperPath = join(resourcesDir, 'bin', filename)
+    if (existsSync(helperPath)) {
+      try {
+        chmodSync(helperPath, 0o755)
+      } catch {}
+    }
+  }
+  if (platform === 'darwin') {
+    finalizePackagedProviderExec(resourcesDir, 'darwin')
+    const processQuery = join(resourcesDir, '..', 'MacOS', 'orca-process-query')
+    if (existsSync(processQuery)) {
+      try {
+        chmodSync(processQuery, 0o755)
+      } catch {}
+    }
+    for (const filename of [
+      'orca-keyboard-layout',
+      'orca-notification-status',
+      'orca-process-footprint',
+      'orca-socket-owner'
+    ]) {
+      const helperPath = join(resourcesDir, '..', 'MacOS', filename)
+      if (existsSync(helperPath)) {
+        try {
+          chmodSync(helperPath, 0o755)
+        } catch {}
+      }
+    }
+  }
+}
 
 const macUsageDescriptions = {
   NSAppleEventsUsageDescription:
@@ -144,7 +310,7 @@ module.exports = {
     '!out/e2e-native{,/**/*}',
     '!out/relay{,/**/*}',
     '!electron.vite.config.{js,ts,mjs,cjs}',
-    '!{.oxlintrc.json,.oxfmtrc.json,components.json,orca.yaml,pnpm-workspace.yaml}',
+    '!{.oxlintrc.json,.oxfmtrc.json,components.json,sevmind.yaml,pnpm-workspace.yaml}',
     '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,CHANGELOG.md,README.md}',
     '!{.env,.env.*,.npmrc,pnpm-lock.yaml}',
     '!tsconfig.json',
@@ -187,9 +353,9 @@ module.exports = {
     'out/main/filesystem/macos-tree-clone.js',
     'out/main/orca-profiles/profile-index-store.js',
     'out/main/persistence/profile-state/**',
-    'out/main/plugins/artifacts/plugin-artifact-validation.js',
-    'out/main/plugins/artifacts/plugin-content-hash.js',
-    'out/main/plugins/artifacts/plugin-host-call-validation.js',
+    'out/main/plugins/artifacts/*.js',
+    'out/main/plugins/media/*.js',
+    'out/main/plugins/installation/*.js',
     'out/main/plugins/catalog/plugin-catalog-release-entry.js',
     'out/main/environment-doctor/environment-doctor.js',
     'out/main/environment-doctor/environment-doctor-host.js',
@@ -228,6 +394,7 @@ module.exports = {
     'out/mobile-web/**',
     'resources/**'
   ],
+  beforePack: buildSevMindPackagingHelpers,
   beforeBuild: rebuildSevMindNativeDeps,
   npmRebuild: true,
   afterPack: async (context) => {
@@ -244,6 +411,7 @@ module.exports = {
     prunePackagedRuntimeNodeModules(resourcesDir, context.electronPlatformName, arch)
     prunePackagedUnusedSharedFiles(resourcesDir)
     finalizePackagedRipgrep(resourcesDir)
+    finalizeSevMindNativeHelpers(resourcesDir, context.electronPlatformName)
     stampPackagedCliVersion(resourcesDir, context.packager.appInfo.version)
 
     for (const filename of readdirSync(resourcesDir)) {
@@ -273,11 +441,27 @@ module.exports = {
     identity: hasAppleSigning ? undefined : null,
     extraResources: [
       ...commonExtraResources,
+      {
+        from: 'native/journal-file-lock/.build/${arch}',
+        to: 'bin',
+        filter: ['journal-file-lock']
+      },
+      {
+        from: 'native/worktree-cow-clone/.build/${arch}',
+        to: 'bin',
+        filter: ['orca-worktree-cow-clone']
+      },
+      ...createPlatformRustHelperResources('darwin'),
+      ...existingResource('native/computer-use-macos/.build/release/Orca Computer Use.app', 'Orca Computer Use.app'),
+      ...existingResource('native/menu-bar-macos/.build/release/Orca Menu Bar.app', 'Orca Menu Bar.app'),
+      ...existingResource('resources/build/Assets.car', 'Assets.car'),
       ...createPackagedRuntimeNodeModuleResources('darwin'),
       ...existingResource('resources/darwin/bin/orca', 'bin/orca'),
+      ...existingResource('resources/darwin/bin/sevmind', 'bin/sevmind'),
       ...existingResource('node_modules/@agent-browser/cli-darwin-arm64/bin/agent-browser', 'agent-browser-darwin-arm64'),
       ...existingResource('node_modules/@agent-browser/cli-darwin-x64/bin/agent-browser', 'agent-browser-darwin-x64')
     ],
+    extraFiles: createMacHelperExtraFiles(),
     target: [
       { target: 'dmg', arch: ['arm64'] },
       { target: 'zip', arch: ['arm64'] }
@@ -298,10 +482,30 @@ module.exports = {
     verifyUpdateCodeSignature: false,
     extraResources: [
       ...commonExtraResources,
+      {
+        from: 'native/journal-file-lock/.build/${arch}',
+        to: 'bin',
+        filter: ['journal-file-lock.exe']
+      },
+      {
+        from: 'native/worktree-cow-clone/.build/${arch}',
+        to: 'bin',
+        filter: ['orca-worktree-cow-clone.exe']
+      },
+      ...createPlatformRustHelperResources('win32'),
       ...(existsSync(join(projectDir, 'node_modules/@vscode/windows-process-tree/package.json'))
         ? createPackagedRuntimeNodeModuleResources('win32')
         : []),
       ...existingResource('resources/win32/bin/orca.cmd', 'bin/orca.cmd'),
+      ...existingResource('resources/win32/bin/sevmind.cmd', 'bin/sevmind.cmd'),
+      ...existingResource('native/windows-cli-launcher/.build/orca.exe', 'bin/orca.exe'),
+      ...existingResource('native/windows-cli-launcher/.build/orca.exe', 'bin/sevmind.exe'),
+      ...existingResource(
+        'native/windows-cli-launcher/.build/orca-administrator-restart.exe',
+        'bin/orca-administrator-restart.exe'
+      ),
+      ...existingResource('native/windows-agent-hook/.build/orca-agent-hook.exe', 'bin/orca-agent-hook.exe'),
+      ...existingResource('native/computer-use-windows/runtime.ps1', 'computer-use-windows/runtime.ps1'),
       ...existingResource(
         'node_modules/@agent-browser/cli-win32-x64-msvc/bin/agent-browser.exe',
         'agent-browser-win32-x64.exe'

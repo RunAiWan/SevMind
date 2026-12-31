@@ -108,7 +108,9 @@ describe('archive hook warning state machine', () => {
       expect(first.skipArchive).toBe(true)
       expect(first.warn({ archiveHookSkipped: { reason: 'skipped' } })).toBe(true)
       const lastToastCall = toastWarningSpy.mock.calls.at(-1)
-      expect(lastToastCall?.[0]).toBe("Archive script didn't run: orca.yaml hasn't been approved.")
+      expect(lastToastCall?.[0]).toBe(
+        "Archive script didn't run: sevmind.yaml hasn't been approved."
+      )
       const toastOpts = lastToastCall?.[1]
       expect(toastOpts?.description).toBe('Or run the archive script manually from the repository.')
       expect(toastOpts?.action?.label).toBe('Review & approve')
@@ -182,7 +184,7 @@ describe('archive hook warning state machine', () => {
     }
   })
 
-  it('fails closed when the reviewed repo owner disappears while orca.yaml read is pending', async () => {
+  it('fails closed when the reviewed repo owner disappears while sevmind.yaml read is pending', async () => {
     const { promise: checkStarted, resolve: markCheckStarted } = Promise.withResolvers<void>()
     const { promise: pendingCheck, resolve: resolveCheck } = Promise.withResolvers<unknown>()
     const checkHooks = vi.fn(() => {

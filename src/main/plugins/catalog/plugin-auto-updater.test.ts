@@ -17,7 +17,7 @@ async function pass(contributes: object, wentBack = false) {
     manifest: testPluginManifest({
       id: 'chat',
       main: 'worker.js',
-      engines: { orca: `>=${PLUGIN_CHAT_APPS_SINCE}` },
+      engines: { sevmind: `>=${PLUGIN_CHAT_APPS_SINCE}` },
       version,
       contributes
     }),

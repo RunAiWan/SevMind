@@ -38,11 +38,11 @@ export function showHookSkippedWarningToast(args: {
 
 export function showOrcaYamlReviewInspectionError(): void {
   toast.error(
-    translate('worktree.archiveTrust.inspectionFailed', "Couldn't load orca.yaml for approval."),
+    translate('worktree.archiveTrust.inspectionFailed', "Couldn't load sevmind.yaml for approval."),
     {
       description: translate(
         'worktree.archiveTrust.inspectionFailedDescription',
-        'Check that the repository host is reachable and orca.yaml is valid, then try again.'
+        'Check that the repository host is reachable and sevmind.yaml is valid, then try again.'
       )
     }
   )

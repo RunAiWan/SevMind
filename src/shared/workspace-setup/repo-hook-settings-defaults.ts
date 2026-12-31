@@ -32,7 +32,7 @@ function applyImportedSetup(
   return {
     ...defaults,
     ...current,
-    // Why: leave local-only implicit so clearing the imported script falls back to orca.yaml.
+    // Why: leave local-only implicit so clearing the imported script falls back to sevmind.yaml.
     commandSourcePolicy:
       current?.commandSourcePolicy === 'local-only'
         ? 'local-only'

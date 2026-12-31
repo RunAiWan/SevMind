@@ -44,8 +44,18 @@ export const VM_HANDLERS: Record<string, CommandHandler> = {
   }
 }
 
+function resolveRepoConfigPath(repoPath: string): string {
+  for (const name of ['sevmind.yaml', 'orca.yaml']) {
+    const candidate = join(repoPath, name)
+    if (existsSync(candidate)) {
+      return candidate
+    }
+  }
+  return join(repoPath, 'sevmind.yaml')
+}
+
 function doctorRecipe(repoPath: string, recipeId: string): DoctorResult {
-  const yamlPath = join(repoPath, 'orca.yaml')
+  const yamlPath = resolveRepoConfigPath(repoPath)
   if (!existsSync(yamlPath)) {
     return {
       recipeId,
@@ -55,8 +65,8 @@ function doctorRecipe(repoPath: string, recipeId: string): DoctorResult {
         {
           id: 'orca_yaml.exists',
           status: 'fail',
-          message: `No orca.yaml found at ${yamlPath}`,
-          remediation: 'Add environmentRecipes to the repo orca.yaml.'
+          message: `No sevmind.yaml found at ${yamlPath}`,
+          remediation: 'Add environmentRecipes to the repo sevmind.yaml.'
         }
       ]
     }
@@ -66,8 +76,10 @@ function doctorRecipe(repoPath: string, recipeId: string): DoctorResult {
   const parseCheck: EphemeralVmRecipeDoctorCheck = {
     id: 'orca_yaml.parse',
     status: hooks ? 'pass' : 'fail',
-    message: hooks ? 'orca.yaml parsed successfully.' : 'orca.yaml has no supported Orca config.',
-    ...(hooks ? {} : { remediation: 'Add an environmentRecipes entry to orca.yaml.' })
+    message: hooks
+      ? 'sevmind.yaml parsed successfully.'
+      : 'sevmind.yaml has no supported Orca config.',
+    ...(hooks ? {} : { remediation: 'Add an environmentRecipes entry to sevmind.yaml.' })
   }
   const result = doctorEphemeralVmRecipe({
     repoPath,
@@ -257,7 +269,7 @@ function buildProvisionFailureRemediation(stderr: string, stdout: string): strin
 }
 
 function loadRecipe(repoPath: string, recipeId: string): OrcaVmRecipe | null {
-  const hooks = parseOrcaYaml(readTextFile(join(repoPath, 'orca.yaml')))
+  const hooks = parseOrcaYaml(readTextFile(resolveRepoConfigPath(repoPath)))
   return hooks?.environmentRecipes?.find((entry) => entry.id === recipeId) ?? null
 }
 

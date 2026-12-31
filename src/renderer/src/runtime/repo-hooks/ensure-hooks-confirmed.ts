@@ -109,7 +109,7 @@ export function confirmCreatedWorktreeSetupContent(
   })
 }
 
-/** Prompt to review and approve a repo's orca.yaml script from a post-delete toast or settings. */
+/** Prompt to review and approve a repo's sevmind.yaml script from a post-delete toast or settings. */
 export function reviewOrcaYamlApproval(
   getState: () => AppState,
   repoId: string,
@@ -164,7 +164,7 @@ export function reviewOrcaYamlApproval(
       if (paired.pairing && !paired.pairing.isCurrent()) {
         return skipHookApproval('inspection-failed')
       }
-      // Why: malformed or empty orca.yaml returns status='ok' with hasHooks=true, hooks=null; fail closed on Approve.
+      // Why: malformed or empty sevmind.yaml returns status='ok' with hasHooks=true, hooks=null; fail closed on Approve.
       if (result.status === 'error' || (result.hasHooks && !result.hooks)) {
         return skipHookApproval('inspection-failed')
       }
@@ -206,7 +206,7 @@ export async function ensureHooksApproved(
   runtimeOwnerEnvironmentId?: string | null,
   isCancelled: () => boolean = NEVER_CANCEL_TRUST_CHECK,
   signal?: AbortSignal,
-  /** Setup for a create: read orca.yaml at the ref it checks out, not the project checkout. */
+  /** Setup for a create: read sevmind.yaml at the ref it checks out, not the project checkout. */
   createSource?: SetupHooksCreateSource,
   context: HookTrustContext = 'workspace',
   review?: 'automation',

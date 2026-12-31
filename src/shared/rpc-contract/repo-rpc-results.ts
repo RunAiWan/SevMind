@@ -18,7 +18,7 @@ export type HookCheckResult = {
   hasHooks: boolean
   hooks: OrcaHooks | null
   mayNeedUpdate: boolean
-  /** `orca.yaml` is there but broken or unreadable; older hosts omit it. */
+  /** `sevmind.yaml` is there but broken or unreadable; older hosts omit it. */
   unreadable?: true
   /** A background check refused because the repo's WSL distro is stopped or didn't answer. */
   unavailable?: 'wsl-distro-stopped' | 'wsl-distro-unverifiable'
@@ -42,7 +42,7 @@ type RepoHooksResult = {
   hasHooksFile: boolean
   hooks: OrcaHooks | null
   setupRunPolicy: SetupRunPolicy
-  source: 'orca.yaml' | 'legacy' | null
+  source: 'sevmind.yaml' | 'legacy' | null
   setupConfig?: SetupConfig | null
   setupTrust?: HookScriptTrust
   /** Null when no trust is needed; older hosts omit it. */

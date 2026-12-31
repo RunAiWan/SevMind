@@ -14,7 +14,7 @@ const example = JSON.parse(
   readFileSync(
     join(
       import.meta.dirname,
-      '../../../cli/plugins/authoring/__fixtures__/chat-app-examples/orca-plugin.json'
+      '../../../cli/plugins/authoring/__fixtures__/chat-app-examples/sevmind-plugin.json'
     ),
     'utf8'
   )
@@ -162,7 +162,7 @@ describe('chat apps switched on', () => {
     const { execution: _, ...rest } = example
     const format1 = { ...rest, manifestVersion: 1, pluginApi: 1, publisher: 'acme' }
     for (const manifest of [example, format1]) {
-      const parsed = parsePluginManifest({ ...manifest, engines: { orca: '>=1.4.291' } })
+      const parsed = parsePluginManifest({ ...manifest, engines: { sevmind: '>=1.4.291' } })
       expect(parsed.ok ? null : parsed.error).toContain('because contributes.chatApps')
       expect(parsePluginManifest(manifest).ok).toBe(true)
     }

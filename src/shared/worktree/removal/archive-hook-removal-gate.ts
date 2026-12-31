@@ -33,7 +33,7 @@ export type ArchiveHookFailure = {
 export type ArchiveHookOverride = ArchiveHookFailure & { overridden: true }
 
 /** Why a configured archive hook was not attempted before deletion finished. `checkout-only`: the
- *  project root, which removal reads, has no orca.yaml; the deleted checkout's named the script. */
+ *  project root, which removal reads, has no sevmind.yaml; the deleted checkout's named the script. */
 export type ArchiveHookSkipReason =
   | 'skipped'
   | 'checkout-missing'

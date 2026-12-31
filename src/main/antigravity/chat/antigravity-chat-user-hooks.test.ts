@@ -133,7 +133,7 @@ it("drops Orca's managed entries, keeps a user entry in orca-status and enabled:
   mkdirSync(chatHome, { recursive: true })
 
   const sourcePath = join(userConfig, 'hooks.json')
-  const managedScript = '/home/user/.orca/agent-hooks/antigravity-hook.sh'
+  const managedScript = '/home/user/.sevmind/agent-hooks/antigravity-hook.sh'
   const rawSource = JSON.stringify(
     {
       'orca-status': {

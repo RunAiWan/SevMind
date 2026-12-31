@@ -11,7 +11,7 @@ import { PLUGIN_TYPES_DIR } from './plugin-type-files'
 const PROTOCOL_TS = `// The panel <-> worker contract, declared once: src/panel.tsx and src/worker.ts both read it.
 export {}
 
-declare module 'orca' {
+declare module 'sevmind' {
   interface PluginRequests {
     /** The total the worker keeps in storage. */
     'counter.get': { output: { total: number } }
@@ -27,7 +27,7 @@ declare module 'orca' {
 
 const PANEL_CHECK_TS = `// \`orca plugin check\` renders the panel once per scenario, each with the worker on a fresh
 // host. Seed what the worker reads so check shows more than the first state.
-import { defineCheck } from 'orca/testing'
+import { defineCheck } from 'sevmind/testing'
 
 export default defineCheck({
   fresh: {},
@@ -38,7 +38,7 @@ export default defineCheck({
 const WORKER_TS = `// The plugin's own worker. Orca starts it on the panel's first plugin.request and transpiles
 // this file when it loads: no build step. A save restarts it and drops its in-memory state, so
 // the total lives in orca.storage (the storage:own capability).
-import type { OrcaWorkerApi } from 'orca/worker'
+import type { OrcaWorkerApi } from 'sevmind/worker'
 
 const TOTAL = 'total'
 
@@ -74,7 +74,7 @@ import {
   Text,
   update,
   type PanelContext
-} from 'orca'
+} from 'sevmind'
 
 /** What the worker last reported; null until it answers. */
 const total = atom<number | null>(null)
@@ -117,7 +117,7 @@ export default function Panel() {
 `
 
 const PANEL_TEST_TSX = `// \`orca plugin test .\` runs this in Node with the same runtime and checks Orca uses.
-import { assert, mockHost, mount, test } from 'orca/testing'
+import { assert, mockHost, mount, test } from 'sevmind/testing'
 import * as panel from './panel'
 
 test('shows the worker total and adds the step', async () => {
@@ -149,7 +149,7 @@ test('shows the worker total and adds the step', async () => {
 `
 
 const WORKER_TEST_TS = `// Runs src/worker.ts's activate(orca) with the orca object Orca passes, over a mock host.
-import { assert, mockHost, mountWorker, test } from 'orca/testing'
+import { assert, mockHost, mountWorker, test } from 'sevmind/testing'
 import * as main from './worker'
 
 test('adds to the stored total and tells open panels', async () => {
@@ -170,7 +170,7 @@ export function workerPanel(input: PluginTemplateInput): PluginTemplate {
     description:
       'Components panel backed by its own TypeScript worker: requests, posts and storage, no build step (needs --approve to load)',
     files: {
-      'orca-plugin.json': manifest(input, 'A sidebar panel and the worker that answers it.', {
+      'sevmind-plugin.json': manifest(input, 'A sidebar panel and the worker that answers it.', {
         execution: 'trusted-worker',
         pluginApi: 1,
         main: 'src/worker.ts',

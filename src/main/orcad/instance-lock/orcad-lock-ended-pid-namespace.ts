@@ -192,7 +192,7 @@ export type OrcadEndedNamespaceReclaimHooks = Pick<
   pidNamespaceView?: OrcadEndedPidNamespaceHooks['pidNamespaceView']
 }
 
-/** The app's WSL connection serves only `~/.orca`, so no other data root's lock is reclaimed by it. */
+/** The app's WSL connection serves only `~/.sevmind`, so no other data root's lock is reclaimed by it. */
 async function isAppManagedWslDataRoot(dataRoot: string): Promise<boolean> {
   try {
     return (await realpath(dataRoot)) === (await realpath(join(homedir(), '.orca')))
@@ -228,6 +228,6 @@ export async function foreignNamespaceRefusal(
         'A hand-started `orca serve` or an SSH connection into this distro does not; for those, ' +
         'connect once from the Orca app, or delete the lock once you are sure nothing runs Orca ' +
         'for this profile.'
-    : `${restarted} The Orca app uses only ~/.orca in this distro, so connecting from it does not ` +
+    : `${restarted} The Orca app uses only ~/.sevmind in this distro, so connecting from it does not ` +
         'clear this lock. Delete the lock once you are sure nothing runs Orca for this profile.'
 }

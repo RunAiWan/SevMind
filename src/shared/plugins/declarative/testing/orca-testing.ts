@@ -34,12 +34,12 @@ export type { HookDecision, TestWorker, WorkerModule } from './testing-worker'
 export type { TestPanel, PanelIssue, PersistedState } from './testing-panel'
 export type { TestElement, TestQuery, TreeSnapshot } from './testing-tree'
 
-/** The nearest orca-plugin.json, from the working directory up; null when there is none. */
+/** The nearest sevmind-plugin.json, from the working directory up; null when there is none. */
 function nearestManifest(): Record<string, unknown> | null {
   for (let dir = process.cwd(); ; dir = dirname(dir)) {
     try {
       const manifest = parseJsonWithoutByteOrderMark(
-        readFileSync(join(dir, 'orca-plugin.json'), 'utf8')
+        readFileSync(join(dir, 'sevmind-plugin.json'), 'utf8')
       )
       return isPlainRecord(manifest) ? manifest : null
     } catch {

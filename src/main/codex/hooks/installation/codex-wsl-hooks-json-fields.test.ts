@@ -25,7 +25,7 @@ beforeEach(() => {
     configPath: join(home, 'hooks.json'),
     tomlPath: join(home, 'config.toml'),
     scriptPath: join(home, '.orca', 'agent-hooks', 'codex-hook.sh'),
-    commandScriptPath: '/home/dev/.codex/.orca/agent-hooks/codex-hook.sh',
+    commandScriptPath: '/home/dev/.codex/.sevmind/agent-hooks/codex-hook.sh',
     trustConfigPath: '/home/dev/.codex/hooks.json',
     wslDistro: 'Ubuntu',
     linuxRuntimeHome: '/home/dev/.codex'

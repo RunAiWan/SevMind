@@ -220,7 +220,7 @@ export function createSecondaryFullWindowOpener(deps: {
     const trimmedTitle = params.title?.trim()
     const resolvedTitle = trimmedTitle
       ? translateMain('menu.windowTitleFormat', '{{title}} — SevMind', { title: trimmedTitle })
-      : 'Orca'
+      : 'SevMind'
     const win = openAppWindow({
       kind: params.kind,
       windowKey: params.windowKey,

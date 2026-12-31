@@ -133,11 +133,11 @@ async function readManifestDir(
   const pluginKey = qualifiedPluginKey(manifest)
   logPluginManifestWarnings(rootDir, pluginKey, parsed.warnings ?? [])
   const manifestPaths = isDev ? recordPluginDevManifest(rootDir, manifest) : undefined
-  if (!satisfiesOrcaEngineRange(hostVersion, manifest.engines.orca)) {
+  if (!satisfiesOrcaEngineRange(hostVersion, manifest.engines.sevmind)) {
     return {
       pluginKey,
       rootDir,
-      error: `requires Orca ${manifest.engines.orca} (this is ${hostVersion})`,
+      error: `requires SevMind ${manifest.engines.sevmind} (this is ${hostVersion})`,
       isDev
     }
   }

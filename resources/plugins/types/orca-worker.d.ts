@@ -1,8 +1,8 @@
 // Author typings for the `orca` object a `trusted-worker` plugin's `activate(orca)` receives.
-// Type-only: `import type { OrcaWorkerApi } from 'orca/worker'`; there is no runtime module.
+// Type-only: `import type { OrcaWorkerApi } from 'sevmind/worker'`; there is no runtime module.
 // Mirrors src/main/plugins/workers/plugin-host-runtime.ts (checked by plugin-worker-typings.test.ts).
 
-declare module 'orca/worker' {
+declare module 'sevmind/worker' {
   import type {
     Disposable,
     HostApi,
@@ -20,7 +20,7 @@ declare module 'orca/worker' {
     SettingsApi,
     StorageApi,
     Undeclared
-  } from 'orca/host'
+  } from 'sevmind/host'
 
   export type {
     Disposable,
@@ -31,7 +31,7 @@ declare module 'orca/worker' {
     PluginEvents,
     PluginHookName,
     PluginHooks
-  } from 'orca/host'
+  } from 'sevmind/host'
 
   /** `signal` aborts when Orca stops waiting for the command. */
   export type CommandContext = { signal: AbortSignal }

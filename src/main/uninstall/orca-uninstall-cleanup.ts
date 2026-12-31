@@ -92,7 +92,7 @@ export async function buildOrcaUninstallPlan(host: OrcaUninstallHost): Promise<O
     detail: null
   }))
   const cli = await host.getCliStatus().catch(() => null)
-  const scripts = join(host.homeDir, '.orca', 'agent-hooks')
+  const scripts = join(host.homeDir, '.sevmind', 'agent-hooks')
   const scriptsMissing = await access(scripts).catch(() => true)
   return {
     installKind: host.identity.installKind,
@@ -241,11 +241,13 @@ async function runHookScripts(
     return { ...entry, state: 'kept-shared', detail: stillUsedByAgentsDetail(names) }
   }
   try {
-    const dir = join(host.homeDir, '.orca', 'agent-hooks')
-    await rm(dir, { recursive: true, force: true })
-    const orcaDir = join(host.homeDir, '.orca')
-    if ((await readdir(orcaDir).catch(() => ['?'])).length === 0) {
-      await rmdir(orcaDir)
+    for (const dirName of ['.sevmind', '.orca']) {
+      const dir = join(host.homeDir, dirName, 'agent-hooks')
+      await rm(dir, { recursive: true, force: true })
+      const rootDir = join(host.homeDir, dirName)
+      if ((await readdir(rootDir).catch(() => ['?'])).length === 0) {
+        await rmdir(rootDir)
+      }
     }
     return { ...entry, state: 'removed', detail: null }
   } catch (error) {

@@ -65,6 +65,7 @@ export function isSharedDirectoryName(name: string): boolean {
     !PRIVATE_DIRECTORIES.has(name) &&
     !isMemoryDirectoryName(name) &&
     !name.startsWith('.orca') &&
+    !name.startsWith('.sevmind') &&
     !name.endsWith(MERGE_PENDING_SUFFIX)
   )
 }

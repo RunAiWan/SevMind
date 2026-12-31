@@ -27,7 +27,7 @@ describe('companion-setup-script', () => {
     const root = await makeTempDir('orca-comp-setup-')
     const checkoutPath = path.join(root, 'web')
     await fs.mkdir(checkoutPath)
-    const yaml = path.join(checkoutPath, 'orca.yaml')
+    const yaml = path.join(checkoutPath, 'sevmind.yaml')
     const config = 'scripts:\r\n  setup: echo web\r\ndefaultTabs:\r\n  - command: echo test\r\n'
     await fs.writeFile(yaml, config)
     const anchorRepo = { id: 'api', displayName: 'API', path: '/src/api' }
@@ -68,13 +68,13 @@ describe('companion-setup-script', () => {
     expect(await resolve('web')).toEqual({ steps: [], unapprovedMembers: ['Web'] })
   })
 
-  it('skips companion orca.yaml when anchor policy is local-only', async () => {
+  it('skips companion sevmind.yaml when anchor policy is local-only', async () => {
     const root = await makeTempDir('orca-comp-localonly-')
     const apiCheckout = path.join(root, 'acme-api')
     const webCheckout = path.join(root, 'acme-web')
     await fs.mkdir(apiCheckout, { recursive: true })
     await fs.mkdir(webCheckout, { recursive: true })
-    await fs.writeFile(path.join(webCheckout, 'orca.yaml'), 'scripts:\n  setup: echo hi\n')
+    await fs.writeFile(path.join(webCheckout, 'sevmind.yaml'), 'scripts:\n  setup: echo hi\n')
 
     const result = await resolveTrustedCompanionSetupSteps({
       anchorRepo: {

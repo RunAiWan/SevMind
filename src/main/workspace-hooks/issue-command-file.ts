@@ -1,4 +1,4 @@
-// .orca/issue-command is local; orca.yaml supplies the tracked project default.
+// .orca/issue-command is local; sevmind.yaml supplies the tracked project default.
 import { createHash } from 'node:crypto'
 import { lstat, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { isAbsolute, join, relative, sep } from 'node:path'
@@ -177,7 +177,7 @@ function gitWslDistro(gitOptions: IssueCommandGitOptions): string | undefined {
   }
 }
 
-/** Empty content removes the local override so the shared orca.yaml command applies. */
+/** Empty content removes the local override so the shared sevmind.yaml command applies. */
 export async function writeIssueCommand(
   repoPath: string,
   content: string,

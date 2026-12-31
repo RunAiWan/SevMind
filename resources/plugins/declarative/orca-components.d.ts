@@ -2,8 +2,8 @@
 // module with orca.d.ts, orca-components-layout.d.ts and orca-components-data.d.ts; checked by
 // plugin-declarative-typings.test.ts.
 
-declare module 'orca' {
-  import type { OrcaComponent, OrcaNode } from 'orca'
+declare module 'sevmind' {
+  import type { OrcaComponent, OrcaNode } from 'sevmind'
 
   export type Gap = 'none' | 'xs' | 'sm' | 'md' | 'lg'
   export type Align = 'start' | 'center' | 'end' | 'stretch'

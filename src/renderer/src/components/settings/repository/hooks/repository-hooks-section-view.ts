@@ -37,7 +37,7 @@ export function repositoryYamlHooksState({
   return mayNeedUpdate ? 'update-available' : 'invalid'
 }
 
-/** Which shared orca.yaml scripts exist, and how they combine with this repo's local scripts. */
+/** Which shared sevmind.yaml scripts exist, and how they combine with this repo's local scripts. */
 export function repositoryHookPolicyView({
   hookSettingsDraft,
   yamlHooks,

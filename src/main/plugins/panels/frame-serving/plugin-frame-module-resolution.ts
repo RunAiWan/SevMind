@@ -15,8 +15,11 @@ export type PluginFileExists = (relativePath: string) => Promise<boolean>
 /** Maps an alternate spelling to the verified plugin-relative path on disk, or null. */
 export type PluginFileAliasResolver = (relativePath: string) => Promise<string | null>
 
-const isOrcaSpecifier = (specifier: string): boolean =>
-  specifier === 'orca' || specifier.startsWith('orca/')
+const isSevMindSpecifier = (specifier: string): boolean =>
+  specifier === 'sevmind' ||
+  specifier.startsWith('sevmind/') ||
+  specifier === 'orca' ||
+  specifier.startsWith('orca/')
 
 // Why kept: URLs are not bare names; the guest CSP decides whether they load.
 const isUrlSpecifier = (specifier: string): boolean => /^[a-z][a-z0-9+.-]*:/i.test(specifier)
@@ -37,13 +40,13 @@ export async function resolvePluginModuleSpecifier(
   exists: PluginFileExists,
   resolveAlias?: PluginFileAliasResolver
 ): Promise<PluginModuleSpecifierResolution> {
-  if (isOrcaSpecifier(specifier) || isUrlSpecifier(specifier)) {
+  if (isSevMindSpecifier(specifier) || isUrlSpecifier(specifier)) {
     return { kind: 'keep' }
   }
   if (!specifier.startsWith('./') && !specifier.startsWith('../') && !specifier.startsWith('/')) {
     return {
       kind: 'refuse',
-      reason: `cannot import "${specifier}": plugins load without a bundler, so only "orca" and relative files can be imported. Copy the package's ESM files into the plugin and import them by a relative path.`
+      reason: `cannot import "${specifier}": plugins load without a bundler, so only "sevmind" and relative files can be imported. Copy the package's ESM files into the plugin and import them by a relative path.`
     }
   }
   const [pathPart] = specifier.split(/[?#]/, 1)

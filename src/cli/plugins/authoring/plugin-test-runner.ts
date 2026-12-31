@@ -11,7 +11,15 @@ import { selectPluginTestNode, type PluginTestNode } from './plugin-test-node'
 /** Plugin test files `orca plugin test` runs. */
 export const PLUGIN_TEST_FILE = /\.test\.(?:tsx?|mts|jsx?|mjs)$/i
 // Not plugin sources: dependencies, Orca's own generated files, VCS and build output.
-const SKIPPED_DIRS = new Set(['node_modules', '.orca', '.git', 'dist', 'out', 'coverage'])
+const SKIPPED_DIRS = new Set([
+  'node_modules',
+  '.sevmind',
+  '.orca',
+  '.git',
+  'dist',
+  'out',
+  'coverage'
+])
 
 /** The app this CLI belongs to: `<Resources>/app.asar.unpacked` when packaged, the server's folder
  *  when orcad bundles the CLI into one `out/cli/index.js` or compiles it in, else the checkout. */
@@ -25,7 +33,7 @@ export const pluginAppRoot = (): string =>
 export function pluginTestingFiles(appRoot = pluginAppRoot()) {
   const dir = join(appRoot, 'resources', 'plugins', 'declarative')
   return {
-    runtime: join(dir, 'orca-runtime.mjs'),
+    runtime: join(dir, 'sevmind-runtime.mjs'),
     testing: join(dir, 'orca-testing.mjs'),
     hooks: join(dir, 'orca-test-hooks.mjs'),
     register: join(dir, 'orca-test-register.mjs')
@@ -81,14 +89,14 @@ export default {
   ],
   resolve: {
     alias: [
-      { find: /^orca$/, replacement: ${path(files.runtime)} },
-      { find: /^orca\\/jsx-(?:dev-)?runtime$/, replacement: ${path(files.runtime)} },
-      { find: /^orca\\/testing$/, replacement: ${path(files.testing)} }
+      { find: /^(?:orca|sevmind)$/, replacement: ${path(files.runtime)} },
+      { find: /^(?:orca|sevmind)\\/jsx-(?:dev-)?runtime$/, replacement: ${path(files.runtime)} },
+      { find: /^(?:orca|sevmind)\\/testing$/, replacement: ${path(files.testing)} }
     ]
   },
   test: {
     include: ['**/*.test.{ts,tsx,mts,js,jsx,mjs}'],
-    exclude: ['**/node_modules/**', '**/.orca/**'],
+    exclude: ['**/node_modules/**', '**/.sevmind/**', '**/.orca/**'],
     // One runtime instance for the panel and the kit: never let vite-node externalize them.
     server: { deps: { inline: [/resources[\\\\/]plugins[\\\\/]declarative/] } }
   }
@@ -112,11 +120,11 @@ export async function runPluginTests(options: {
   const node = options.node ?? (await selectPluginTestNode())
   let args: string[]
   if (selected.runner === 'vitest' && selected.entry) {
-    const configDir = join(options.dir, '.orca', 'test')
+    const configDir = join(options.dir, '.sevmind', 'test')
     await mkdir(configDir, { recursive: true })
     // `.orca/` is Orca's generated folder; it keeps itself out of Git.
-    if (!existsSync(join(options.dir, '.orca', '.gitignore'))) {
-      await writeFile(join(options.dir, '.orca', '.gitignore'), '*\n')
+    if (!existsSync(join(options.dir, '.sevmind', '.gitignore'))) {
+      await writeFile(join(options.dir, '.sevmind', '.gitignore'), '*\n')
     }
     const config = join(configDir, 'vitest.config.mjs')
     await writeFile(config, pluginVitestConfig(testing))

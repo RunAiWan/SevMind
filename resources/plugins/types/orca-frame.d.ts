@@ -1,7 +1,7 @@
 // Author typings for `window.orca` in plugin panels and custom editors (`sandboxed-ui`).
 // Mirrors src/shared/plugins/frames/plugin-panel-shell.ts (checked by plugin-frame-typings.test.ts).
 
-declare module 'orca/frame' {
+declare module 'sevmind/frame' {
   import type {
     Disposable,
     HostApi,
@@ -12,7 +12,7 @@ declare module 'orca/frame' {
     SecretsApi,
     SettingsApi,
     StorageApi
-  } from 'orca/host'
+  } from 'sevmind/host'
 
   export type FrameTheme = { colorScheme: 'light' | 'dark' }
   /** `bytes` documents come from editors whose manifest sets `"contentKind": "bytes"`. */
@@ -33,7 +33,7 @@ declare module 'orca/frame' {
   /** Payloads of `orca.on(event, handler)`: frame events, and workspace and agent events (each
    *  needs the read capability of its domain: `workspace:read` or `agent:read`). */
   export type FrameEvents = PluginEvents & {
-    /** The `--orca-*` variables and the `light`/`dark` class on `<html>` already changed. */
+    /** The `--sevmind-*` variables and the `light`/`dark` class on `<html>` already changed. */
     theme: FrameTheme
     /** Custom editors: a new document; `orca.document.onDidChange` is the usual way to listen. */
     'editor.document': EditorDocument

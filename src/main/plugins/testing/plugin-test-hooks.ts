@@ -32,9 +32,14 @@ type LoadResult = {
 type NextLoad = (url: string, context: unknown) => Promise<LoadResult>
 
 const ORCA_FILES: Record<string, string> = {
-  orca: './orca-runtime.mjs',
-  'orca/jsx-runtime': './orca-runtime.mjs',
-  'orca/jsx-dev-runtime': './orca-runtime.mjs',
+  sevmind: './sevmind-runtime.mjs',
+  'sevmind/jsx-runtime': './sevmind-runtime.mjs',
+  'sevmind/jsx-dev-runtime': './sevmind-runtime.mjs',
+  // Legacy aliases for plugins authored against upstream naming.
+  orca: './sevmind-runtime.mjs',
+  'orca/jsx-runtime': './sevmind-runtime.mjs',
+  'orca/jsx-dev-runtime': './sevmind-runtime.mjs',
+  'sevmind/testing': './orca-testing.mjs',
   'orca/testing': './orca-testing.mjs'
 }
 const SOURCE_EXTENSION = /\.(?:tsx?|mts|jsx)$/i
@@ -62,7 +67,7 @@ const isFile = (path: string): boolean => existsSync(path) && statSync(path).isF
 function workerEntryUrl(): string | null {
   try {
     const manifest = parseJsonWithoutByteOrderMark(
-      readFileSync(`${pluginRoot}${sep}orca-plugin.json`, 'utf8')
+      readFileSync(`${pluginRoot}${sep}sevmind-plugin.json`, 'utf8')
     )
     const main =
       typeof manifest === 'object' && manifest !== null && 'main' in manifest ? manifest.main : null

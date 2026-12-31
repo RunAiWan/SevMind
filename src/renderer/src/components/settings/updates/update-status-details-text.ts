@@ -49,7 +49,7 @@ export function detailsText(
       return status.state === 'not-available' && status.unsupportedSystemUpdate
         ? t(
             'macosUpdateRequirement.settingsStatus',
-            'Orca {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.',
+            'SevMind {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.',
             {
               version: status.unsupportedSystemUpdate.version,
               macos: status.unsupportedSystemUpdate.minimumMacosVersion

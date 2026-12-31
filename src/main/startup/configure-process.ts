@@ -226,6 +226,8 @@ export function configureDevUserDataPath(isDev: boolean): void {
   }
 
   if (!isDev) {
+    // Isolate SevMind's packaged profile from upstream Orca's userData directory.
+    app.setPath('userData', join(app.getPath('appData'), 'SevMind'))
     return
   }
   const overrideUserDataPath = process.env.ORCA_DEV_USER_DATA_PATH

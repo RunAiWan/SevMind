@@ -15,10 +15,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { isAgentRowUnvisited } from '@/components/sidebar/workspace-card/activity/worktree-card-agent-ack-inputs'
 import { CopyTabIdMenuItem } from '@/components/tab-bar/pane-actions/CopyTabIdMenuItem'
 import { resolveAgentRowMenuTab, type AgentRowMenuTarget } from './agent-row-menu-target'
-import {
-  openThreadIndex,
-  useUnifiedThreads
-} from '@/components/sidebar/threads/unified/unified-threads-store'
+import { useUnifiedThreads } from '@/components/sidebar/threads/unified/unified-threads-store'
 
 export function AgentRowAwareMenuContent({
   agentRow,
@@ -94,18 +91,7 @@ function AgentRowMenuItems({
       useAppStore.getState().acknowledgedAgentsByPaneKey[agent.paneKey] ?? 0
     )
   )
-  const [thread] = useState(() => {
-    const state = useUnifiedThreads.getState()
-    const pick = (rows: readonly (typeof state.threads)[number][]) =>
-      rows.find((row) => row.paneKey === agent.paneKey)
-    const row =
-      openThreadIndex(state.threads).get(agent.paneKey) ??
-      pick(state.archived) ??
-      pick(state.closed) ??
-      pick(state.terminals) ??
-      pick(state.snoozed.map((entry) => entry.thread))
-    return row ? state.present(row) : undefined
-  })
+  const removable = agent.rowSource !== 'subagent' && agent.paneKey !== ''
   // Only rows that can show unread emphasis get the toggle; sub-agent and turnless rows never do.
   const markable = isAgentRowUnvisited(agent, 0)
   const { dismissAs, onArchive } = useRowArchive(agent.paneKey)
@@ -146,10 +132,12 @@ function AgentRowMenuItems({
           ) : null}
         </DropdownMenuItem>
       ) : null}
-      {thread && !thread.plainTerminal ? (
+      {removable ? (
         <DropdownMenuItem
           variant="destructive"
-          onSelect={select(() => useUnifiedThreads.getState().actions?.remove(thread))}
+          onSelect={select(() =>
+            useUnifiedThreads.getState().actions?.removePaneKey?.(agent.paneKey)
+          )}
         >
           <Trash2 className="size-3.5" />
           {t('threads.delete', 'Delete thread')}

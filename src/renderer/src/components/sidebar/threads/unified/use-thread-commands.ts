@@ -296,6 +296,25 @@ function threadCommands(profile: Owner['profile']) {
       }
     },
     remove: (thread) => void current()?.deleteThread(thread),
+    removePaneKey: (paneKey) => {
+      const owner = current()
+      if (!owner) {
+        return
+      }
+      const state = useUnifiedThreads.getState()
+      const row =
+        owner.history.threads.find((thread) => thread.paneKey === paneKey) ??
+        owner.history.doneThreads.find((thread) => thread.paneKey === paneKey) ??
+        owner.history.terminals.find((thread) => thread.paneKey === paneKey) ??
+        state.threads.find((thread) => thread.paneKey === paneKey) ??
+        state.archived.find((thread) => thread.paneKey === paneKey) ??
+        state.closed.find((thread) => thread.paneKey === paneKey) ??
+        state.terminals.find((thread) => thread.paneKey === paneKey) ??
+        state.snoozed.find((entry) => entry.thread.paneKey === paneKey)?.thread
+      if (row) {
+        void owner.deleteThread(state.present(row))
+      }
+    },
     restore: (paneKey) => void restore(paneKey),
     async snooze(thread, until) {
       const owner = current()

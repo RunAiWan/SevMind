@@ -15,6 +15,8 @@ export type UnifiedThreadActions = {
   archive: (paneKey: string, options?: { undoToast?: boolean }) => void
   restore: (paneKey: string) => void
   remove: (thread: SidebarThread) => void
+  /** Delete by pane key when the menu only knows the agent row's pane. */
+  removePaneKey?: (paneKey: string) => void
   /** Resolves true if saved without an intervening wake. */
   snooze: (thread: SidebarThread, until: number) => Promise<boolean>
   wake: (paneKey: string) => void
